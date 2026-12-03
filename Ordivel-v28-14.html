@@ -908,7 +908,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .ev-list-item[data-lp]>svg:last-child{color:var(--c-line-ctl);flex:none}
 .ev-btn-primary:active,.ev-btn-ghost:active,.ev-chip-btn:active,.ev-filters button:active,.ev-week button:active,.ev-qd button:active,.ev-icon-btn:active,.ev-tilebtn:active,.ev-check:active{transform:scale(.95)}
 /* ============ v27h: มาตรฐาน — WCAG 2.2 AA (โฟกัสเห็นชัด 2.4.7/2.4.11 · เป้าแตะ 2.5.8 · คอนทราสต์ 1.4.3 · ลดการเคลื่อนไหว 2.3.3) ============ */
-:focus-visible{outline:3px solid var(--c-accent);outline-offset:3px;border-radius:12px}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:3px}/* v28-14: ไม่บังคับ border-radius ให้วงแหวนตามรูปทรงปุ่มจริง */
 .ev-group .cnt{color:var(--c-text)}
 button,[role="button"],[data-act]{min-height:24px}
 .ev-hd{display:contents}
@@ -2367,6 +2367,30 @@ html[data-perf="lite"] .ev-sheet-foot{box-shadow:var(--e1)!important}
 .ev-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important}
 .ev-sheet-body>.ev-sheet-foot{position:static;padding:20px 0 0!important;background:none!important;box-shadow:none!important;border:0}
 @media (prefers-reduced-motion:reduce){.ev-sheet,.ev-sheet[data-open="true"]{transition:opacity .12s linear!important}}
+
+/* ============ v28-14: กรอบห่อรายการ (การ์ดที่มีหัวข้อตามด้วยรายการ) ============
+   มี 2 โครงสร้าง: หน้ารายการ = section > .ev-sec-head + ul, หน้าสถิติและรายละเอียด = section > h2.ev-group + ul
+   แต่ละแถวเป็นการ์ดแยกใบอยู่แล้ว กรอบห่อจึงไม่ต้องมีเงา/รัศมีของตัวเอง (เดิมบรรทัด 2297 ใส่เงา e2 ทุก .ev-card ทำให้ดูเป็นการ์ดซ้อนการ์ด)
+   หัวข้อกลุ่มมีระยะซ้าย 16px เท่าข้อความในแถว ไม่แตะสี ไม่แตะ #auth */
+.ev-card:has(>.ev-sec-head+ul),.ev-card:has(>.ev-group+ul),.ev-flat{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.ev-card:has(>.ev-sec-head+ul)>.ev-sec-head,.ev-flat>.ev-sec-head{margin:0 0 12px;padding:0 16px}
+.ev-card:has(>.ev-sec-head+ul)>.ev-sec-head .ev-group,.ev-flat>.ev-sec-head .ev-group{margin:0;padding:0}
+.ev-card:has(>.ev-group+ul)>.ev-group{margin:0 0 12px;padding:0 16px}
+
+/* ============ v28-14: สถานะแถว done / next มองเห็นได้ (บั๊กเดิมตั้งแต่ v29zh ที่ !important ของพื้นการ์ดทับสถานะ) ============
+   done = พื้น --c-fill ไม่มีเงา, next = พื้น --c-accent-soft  (ใช้โทเคนเดิมที่โค้ดตั้งใจไว้แล้วที่บรรทัด 895 และ 1887) ไม่เพิ่มสี */
+.ev-flat>ul.ev-cards>.ev-list-item[data-state="done"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-state="done"],.ev-card:has(>.ev-group+ul)>ul>.ev-list-item[data-state="done"]{background-color:var(--c-fill)!important;box-shadow:none!important}
+.ev-flat>ul.ev-cards>.ev-list-item[data-next="true"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-next="true"]{background-color:var(--c-accent-soft)!important;box-shadow:none!important}
+
+/* ============ v28-14: หน้า AI อยู่กลางคอลัมน์ที่จอกว้าง ============
+   แถบหัว/พื้นที่แชท/ช่องพิมพ์เป็น position:absolute + left:0;right:0 + max-width:var(--col-max) (บรรทัด 149, 1720-1722) กล่องแบบนี้
+   ต้องมี margin-inline:auto จึงจะอยู่กลาง ไม่เช่นนั้นเกาะซ้ายสุด (วัดได้ L0 R340 ที่ 820 ขณะหน้าอื่น L170 R170) ที่ 390 ไม่เปลี่ยน */
+.ev-page[data-page="ai"] .ev-aibar,.ev-page[data-page="ai"] #aiScroll,.ev-page[data-page="ai"] .ev-composer-wrap{margin-inline:auto!important}
+
+/* ============ v28-14: ปุ่มบันทึกใน bottom sheet ติดล่างเสมอ (ไม่ต้องเลื่อนไปหา) ============
+   เดิมบรรทัด 2368 ตั้ง .ev-sheet-foot เป็น static ปุ่มจึงอยู่ท้ายเนื้อหา ฟอร์มกิจวัตร/คาบเรียนต้องเลื่อนถึงก่อนบันทึก
+   ใช้ sticky ใน #sheetBody (ตัวเลื่อน) ใช้พื้น --c-bg และเงา e1 เดิม ไม่เพิ่มสี ไม่เปลี่ยน DOM */
+.ev-sheet-body>.ev-sheet-foot{position:sticky!important;bottom:0;z-index:2;margin:0 calc(-1*var(--s2,16px));padding:14px var(--s2,16px) calc(14px + env(safe-area-inset-bottom,0px))!important;background:var(--c-bg)!important;box-shadow:0 -1px 0 var(--c-line)!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2579,7 +2603,7 @@ const refreshInert=()=>LAYERS.forEach((l,i)=>l.el.toggleAttribute('inert',i<LAYE
 function pushLayer(layer){layer.opener=document.activeElement;LAYERS.push(layer);refreshInert();lock(true);
  try{history.pushState({ev:LAYERS.length},'');layer.pushed=true}catch(e){console.warn('history',e)}
  layer.el.hidden=false;void layer.el.offsetWidth;layer.el.dataset.open='true';if(layer.kind==='sheet'){scrim.dataset.open='true'}
- setTimeout(()=>{let t;if(layer.kind==='sheet'){layer.el.tabIndex=-1;layer.el.style.outline='0';t=layer.el}else t=layer.el.querySelector('[autofocus],input,button:not(.ev-icon-btn)')||layer.el;t.focus?.({preventScroll:true})},60)}
+ setTimeout(()=>{let t;if(layer.kind==='sheet'){layer.el.tabIndex=-1;layer.el.style.outline='0';t=layer.el}else{t=layer.el.querySelector('[autofocus],input')||layer.el;if(t===layer.el){layer.el.tabIndex=-1;layer.el.style.outline='0'}}/* v28-14: ไม่โฟกัสปุ่มแรกอัตโนมัติ (เดิมโฟกัสปุ่มเมนู AI ทำให้เกิดวงแหวนสี่เหลี่ยมรอบปุ่มกลม) โฟกัสเลเยอร์เองเหมือน sheet */t.focus?.({preventScroll:true})},60)}
 function popLayer(){const l=LAYERS.pop();if(!l)return;l.el.dataset.open='false';l.el.style.transform='';l.el.dataset.drag='false';
  if(!LAYERS.some(x=>x.kind==='sheet')){scrim.dataset.open='false';scrim.style.opacity='';scrim.style.transition=''}refreshInert();
  setTimeout(()=>{if(l.el.dataset.open==='false'){l.el.hidden=true;if(l.remove)l.el.remove()}},LAYER_ANIM_MS);if(!LAYERS.length)lock(false);
