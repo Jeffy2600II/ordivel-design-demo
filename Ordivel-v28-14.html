@@ -2391,6 +2391,12 @@ html[data-perf="lite"] .ev-sheet-foot{box-shadow:var(--e1)!important}
    เดิมบรรทัด 2368 ตั้ง .ev-sheet-foot เป็น static ปุ่มจึงอยู่ท้ายเนื้อหา ฟอร์มกิจวัตร/คาบเรียนต้องเลื่อนถึงก่อนบันทึก
    ใช้ sticky ใน #sheetBody (ตัวเลื่อน) ใช้พื้น --c-bg และเงา e1 เดิม ไม่เพิ่มสี ไม่เปลี่ยน DOM */
 .ev-sheet-body>.ev-sheet-foot{position:sticky!important;bottom:0;z-index:2;margin:0 calc(-1*var(--s2,16px));padding:14px var(--s2,16px) calc(14px + env(safe-area-inset-bottom,0px))!important;background:var(--c-bg)!important;box-shadow:0 -1px 0 var(--c-line)!important}
+
+/* ============ v28-14: พื้นที่แตะอย่างน้อย 44x44 ของปุ่มโดดเดี่ยว (ไม่เปลี่ยนขนาดที่เห็น) ============
+   ใช้ ::before ขยายพื้นที่แตะรอบปุ่ม ปุ่มที่อยู่ในรางแถบสลับ (.ev-seg button) ไม่แตะ เพราะมี overflow:hidden ตัดข้อความ ::before จะถูกตัดทิ้ง
+   และรางสูง 44 อยู่แล้ว ปุ่มชิดกันห้ามทับกัน ไม่แตะสี */
+.ev-check[data-act="check"],.ev-link-btn,.ev-avatar,.ev-ai-pill,.ev-roundbtn,.ev-icon-btn,.ev-mini,button[data-act="inc"],button[data-act="dec"]{position:relative}
+.ev-check[data-act="check"]::before,.ev-link-btn::before,.ev-avatar::before,.ev-ai-pill::before,.ev-roundbtn::before,.ev-icon-btn::before,.ev-mini::before,button[data-act="inc"]::before,button[data-act="dec"]::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
