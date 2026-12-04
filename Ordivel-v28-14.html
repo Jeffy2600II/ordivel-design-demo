@@ -2373,6 +2373,7 @@ html[data-perf="lite"] .ev-sheet-foot{box-shadow:var(--e1)!important}
    แต่ละแถวเป็นการ์ดแยกใบอยู่แล้ว กรอบห่อจึงไม่ต้องมีเงา/รัศมีของตัวเอง (เดิมบรรทัด 2297 ใส่เงา e2 ทุก .ev-card ทำให้ดูเป็นการ์ดซ้อนการ์ด)
    หัวข้อกลุ่มมีระยะซ้าย 16px เท่าข้อความในแถว ไม่แตะสี ไม่แตะ #auth */
 .ev-card:has(>.ev-sec-head+ul),.ev-card:has(>.ev-group+ul),.ev-flat{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html[data-perf="lite"] .ev-card:not([data-tone="soft"]):not([data-tone="warn"]):has(>.ev-sec-head+ul),html[data-perf="lite"] .ev-card:not([data-tone="soft"]):not([data-tone="warn"]):has(>.ev-group+ul),html[data-perf="lite"] .ev-flat{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}/* v28-14: โหมดเครื่องช้า (lite) มีกฎ !important ที่เจาะจงกว่า ต้องมีชุดคู่กัน */
 .ev-card:has(>.ev-sec-head+ul)>.ev-sec-head,.ev-flat>.ev-sec-head{margin:0 0 12px;padding:0 16px}
 .ev-card:has(>.ev-sec-head+ul)>.ev-sec-head .ev-group,.ev-flat>.ev-sec-head .ev-group{margin:0;padding:0}
 .ev-card:has(>.ev-group+ul)>.ev-group{margin:0 0 12px;padding:0 16px}
