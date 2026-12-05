@@ -2586,8 +2586,8 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
   radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
   conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0)}
 }
-.ev-legend i[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0);position:relative}
-.ev-legend i[data-s="part"]::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c-surface)}
+.ev-legend i[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-line) 0);position:relative;flex:none}
+.ev-legend i[data-s="part"]::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--c-fill-neutral)}
 .ev-daycard .ev-wk [data-today="true"] .ev-dot:not([data-s="full"]):not([data-s="part"]){background:var(--c-fill-neutral)!important;box-shadow:0 0 0 2px var(--c-surface),0 0 0 4px var(--c-text);color:var(--c-text)}
 .ev-daycard .ev-wk [data-today="true"]{font-weight:700;color:var(--c-text)}
 </style>
