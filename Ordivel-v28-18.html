@@ -2566,6 +2566,20 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-stat-grid>.ev-stile:first-child{min-height:0;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:2px}
 .ev-stat-grid>.ev-stile:first-child i{grid-row:1/3;width:44px;height:44px}
 .ev-stat-grid>.ev-stile:first-child i svg{width:22px;height:22px}
+
+/* ============ v28-18: หน้าสถิติ การ์ด "แต่ละวัน" ออกแบบใหม่ (Master สั่ง ออกแบบอย่างหนัก) ============
+   ปัญหาจากภาพ 457px: (1) "วันนี้" เป็นวงว่างขอบน้ำเงินจาง ดูเหมือนยังไม่ทำ (2) ทำบางส่วน = เขียวจางกลืนพื้น โดยเฉพาะมืด
+   (3) ไม่มีบรรทัดสรุป ต้องนับวงเอง  แก้: หัวการ์ดมีตัวเลขสรุปใหญ่ | ทำบางส่วน = วงแหวนครึ่งเส้น (conic-gradient เดียวกับวงอื่น) | วันนี้ที่ยังไม่ทำ = พื้นเทากลาง+ตัวหนา+วงนอกเดิม
+   ไม่เพิ่มสี ใช้ --c-ok --c-fill-neutral --c-text ที่มีอยู่ */
+.ev-daysum{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ev-daysum-n b{font:700 30px/1 var(--font);letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:var(--c-text)}
+.ev-daysum-n small{font:600 14px/1 var(--font);color:var(--c-muted);margin-left:2px}
+.ev-daysum-t{margin:2px 0 14px}
+.ev-daycard .ev-dot[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0)!important;position:relative;color:var(--c-text)}
+.ev-daycard .ev-dot[data-s="part"]::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c-surface)}
+.ev-daycard .ev-dot[data-s="part"]>*{position:relative}
+.ev-daycard .ev-wk [data-today="true"] .ev-dot:not([data-s="full"]):not([data-s="part"]){background:var(--c-fill-neutral)!important;box-shadow:0 0 0 2px var(--c-surface),0 0 0 4px var(--c-text);color:var(--c-text)}
+.ev-daycard .ev-wk [data-today="true"]{font-weight:700;color:var(--c-text)}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2956,7 +2970,7 @@ const VIEWS={
   return `${hdr}<div class="ev-main" style="padding-bottom:12px">${seg('period',[['week','7 วันล่าสุด'],['month','4 สัปดาห์ล่าสุด']],UI.period)}</div>
   <main class="ev-main"><section class="ev-card ev-sum" data-tone="ink"><div class="ev-sum-num"><span data-count="${cur.f}">0</span><small>/${cur.t} วัน</small></div><div class="ev-sum-lab">วันที่ทำครบทุกกิจวัตร ใน ${lbl}ที่ผ่านมา</div>${cmp?`<div class="ev-next">${cmp}</div>`:''}</section>
   <div class="ev-stat-grid u-grid">${[['flame',`${best}<small> วัน</small>`,'ต่อเนื่องสูงสุด'],['check',`${tdDone}<small> / ${td.length}</small>`,'วันนี้ทำแล้ว'],['chart',`${tot}<small> ครั้ง</small>`,`ทำได้ใน ${isM?'4 สัปดาห์':'7 วัน'}`]].map(([ic,v,l])=>`<div class="ev-stile" data-k="${ic}"><i>${ic==='flame'?FLAME:icon(ic)}</i><b>${v}</b><span>${l}</span></div>`).join('')}</div>
-  <section class="ev-card"><h2 class="ev-group" style="padding-top:0">แต่ละวัน</h2>${grid}</section>
+  <section class="ev-card ev-daycard"><div class="ev-daysum"><h2 class="ev-group" style="padding:0">แต่ละวัน</h2><span class="ev-daysum-n"><b>${cur.f}</b><small>/${cur.t} วัน</small></span></div><p class="ev-hint ev-daysum-t">${cur.t?`ทำครบทุกอย่าง ${cur.f} จาก ${cur.t} วัน`:'ยังไม่มีวันที่ครบกำหนด'}</p>${grid}</section>
   ${wdc}
   ${ins}<section class="ev-card"><h2 class="ev-group" style="padding-top:0">กิจวัตรของคุณ</h2><ul>${hs.map(row).join('')}</ul></section></main>`}};
 
