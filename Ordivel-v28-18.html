@@ -2590,6 +2590,13 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-legend i[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-line-ctl) 0);flex:none}
 .ev-daycard .ev-wk [data-today="true"] .ev-dot:not([data-s="full"]):not([data-s="part"]){background:var(--c-fill-neutral)!important;box-shadow:0 0 0 2px var(--c-surface),0 0 0 4px var(--c-text);color:var(--c-text)}
 .ev-daycard .ev-wk [data-today="true"]{font-weight:700;color:var(--c-text)}
+
+/* ============ v28-18 (ข้อ K Master สั่งเพิ่ม motion จุดที่ยังไม่มี): สลับช่วงสถิติ 7 วัน/4 สัปดาห์ ===========
+   วัดแล้ว: เดิมเนื้อหาเปลี่ยนทันที (opacity คงที่ 1, ความสูงกริดคงที่) ต้นเหตุ: html[data-settled] ... {animation:none!important} (บรรทัด 750) ปิดอนิเมชันเข้าหลังเปิดแอปเสร็จ
+   ไม่ปลดกฎนั้น (จะกะพริบทุก re-render เช่นกดติ๊ก) เล่นเฉพาะเมื่อ #app มี data-swap (ตั้งโดย action period 520ms) ใช้ keyframe rise และเส้นโค้ง --ease เดิมของแอป ไม่สร้างใหม่
+   ครอบเฉพาะเนื้อหาใต้แถบสลับ ไม่แตะแถบสลับเอง (ไม่ให้ปุ่มที่เพิ่งกดกะพริบ) */
+html[data-settled] #app[data-swap] main.ev-main>.ev-card,html[data-settled] #app[data-swap] main.ev-main>.ev-stat-grid{animation:rise .38s var(--ease) both!important}
+@media (prefers-reduced-motion:reduce){html[data-settled] #app[data-swap] main.ev-main>*{animation:none!important}}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -3448,7 +3455,7 @@ const ACTIONS={
  'add-type':id=>{haptic();openForm(id);return NR},
  'h-task':id=>hApply(it=>{it.log[it.start]=id==='1'?1:0}),
  'cal-prev':()=>calMove(-1),'cal-next':()=>calMove(1),
- period:id=>{UI.period=id},
+ period:id=>{UI.period=id;/* v28-18: เล่น rise เฉพาะตอนสลับช่วง (กฎ data-settled ปิดอนิเมชันเข้าตอน re-render ปกติ ต้องไม่ปลดทั้งหมด) */const a=document.getElementById('app');if(a&&!matchMedia('(prefers-reduced-motion:reduce)').matches){a.dataset.swap='1';clearTimeout(a._swT);a._swT=setTimeout(()=>{delete a.dataset.swap},520)}},
  'cal-view':id=>{UI.calView=id;UI.calDate=parse(UI.calSel);return},
  'cal-nav':id=>{FCS.main?.[id]?.();return NR},
  wk:id=>{UI.weekOff+=+id;UI.weekDir=+id},today:()=>{UI.date=TODAY;UI.weekOff=0},
