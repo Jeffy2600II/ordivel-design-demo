@@ -2552,6 +2552,20 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    v17 ที่รายงานว่าแก้แล้วนั้นแก้ผิดจุด (ราง/ปุ่ม+/แถวการ์ดเสร็จ ไม่ใช่ตัวนี้) ตรวจใหม่ด้วยสแกนสีทุกหน้า
    ไม่แตะ: ป้าย "ถัดไป" (.ev-chip น้ำเงินเต็ม = ปุ่ม/ป้ายสัญลักษณ์), สีตัวอักษรเวลา, แคปซูลแท็บที่เลือกในแถบนำทาง (.ev-nav .pill = สัญญาณ active) */
 .ev-nextrow{background:var(--c-fill-neutral)!important;box-shadow:none!important}
+
+/* ============ v28-18: หน้าสถิติ กริดสถิติออกแบบใหม่ (Master สั่ง ออกแบบอย่างหนัก ใส่ใจเท่าหน้าอื่น) ============
+   ปัญหาจากภาพ/ตัวเลข: ตัวเลข 22px เล็กกว่าพื้นที่การ์ดมาก (ช่อง 202x124) ทุกช่องพื้นขาวหน้าตาเดียวกัน ไม่มีลำดับความสำคัญ
+   หลัก: ตัวเลขเป็นพระเอก (Apple Fitness/Strava) | ข้อมูลเชิงสัดส่วน (วันนี้ทำแล้ว) ใช้วงแหวนความคืบหน้า | ไอคอนเล็กรอง พื้นเทากลาง
+   ไม่เปลี่ยนโทเคนสี ใช้ --c-fill-neutral / --c-ok / --c-text ที่มีอยู่ */
+.ev-stile{position:relative;display:grid;align-content:space-between;gap:8px}
+.ev-stile b{font:700 34px/1 var(--font);letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--c-text)}
+.ev-stile b small{font:600 14px/1 var(--font);letter-spacing:0;color:var(--c-muted);margin-left:2px}
+.ev-stile>span:not(.ev-srg){font:500 13px/1.3 var(--font);color:var(--c-muted)}
+.ev-stat-grid>.ev-stile i,.ev-stat-grid>.ev-stile:nth-child(n) i{width:32px;height:32px;border-radius:50%;background:var(--c-fill-neutral)!important;color:var(--c-text)!important;display:grid;place-items:center}
+.ev-stile i svg{width:17px;height:17px}
+.ev-stat-grid>.ev-stile:first-child{min-height:0;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:2px}
+.ev-stat-grid>.ev-stile:first-child i{grid-row:1/3;width:44px;height:44px}
+.ev-stat-grid>.ev-stile:first-child i svg{width:22px;height:22px}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2941,7 +2955,7 @@ const VIEWS={
   const row=h=>{const s=periodStats(h,n),st=streak(h);return `<li class="ev-list-item" data-act="detail" data-lp="1" data-id="${h.id}" data-date="${TODAY}" data-key="s-${h.id}"><span class="ev-srg" style="--p:${s.t?Math.round(s.ok/s.t*100):0}" aria-hidden="true"><b>${s.t?s.ok:'–'}</b><small>${s.t?'/'+s.t:''}</small></span><div class="grow"><b>${esc(h.title)}</b><span class="ev-sub">${s.t?`ทำ ${s.ok} จาก ${s.t} วัน`:'ไม่มีกำหนดในช่วงนี้'}${st?` · ต่อเนื่อง ${st} วัน`:''}</span><div class="ev-trail" data-m="${isM}">${days.map(({ds})=>{const k=dayState(h,ds);return `<i data-s="${k==='done'?'full':k==='skip'?'off':k}"></i>`}).join('')}</div></div>${icon('chev')}</li>`};
   return `${hdr}<div class="ev-main" style="padding-bottom:12px">${seg('period',[['week','7 วันล่าสุด'],['month','4 สัปดาห์ล่าสุด']],UI.period)}</div>
   <main class="ev-main"><section class="ev-card ev-sum" data-tone="ink"><div class="ev-sum-num"><span data-count="${cur.f}">0</span><small>/${cur.t} วัน</small></div><div class="ev-sum-lab">วันที่ทำครบทุกกิจวัตร ใน ${lbl}ที่ผ่านมา</div>${cmp?`<div class="ev-next">${cmp}</div>`:''}</section>
-  <div class="ev-stat-grid u-grid">${[['flame',`${best}<small> วัน</small>`,'ต่อเนื่องสูงสุด'],['check',`${tdDone}<small> / ${td.length}</small>`,'วันนี้ทำแล้ว'],['chart',`${tot}<small> ครั้ง</small>`,`ทำได้ใน ${isM?'4 สัปดาห์':'7 วัน'}`]].map(([ic,v,l])=>`<div class="ev-stile"><i>${ic==='flame'?FLAME:icon(ic)}</i><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="ev-stat-grid u-grid">${[['flame',`${best}<small> วัน</small>`,'ต่อเนื่องสูงสุด'],['check',`${tdDone}<small> / ${td.length}</small>`,'วันนี้ทำแล้ว'],['chart',`${tot}<small> ครั้ง</small>`,`ทำได้ใน ${isM?'4 สัปดาห์':'7 วัน'}`]].map(([ic,v,l])=>`<div class="ev-stile" data-k="${ic}"><i>${ic==='flame'?FLAME:icon(ic)}</i><b>${v}</b><span>${l}</span></div>`).join('')}</div>
   <section class="ev-card"><h2 class="ev-group" style="padding-top:0">แต่ละวัน</h2>${grid}</section>
   ${wdc}
   ${ins}<section class="ev-card"><h2 class="ev-group" style="padding-top:0">กิจวัตรของคุณ</h2><ul>${hs.map(row).join('')}</ul></section></main>`}};
