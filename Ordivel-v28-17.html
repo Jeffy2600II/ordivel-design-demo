@@ -2382,7 +2382,9 @@ html[data-perf="lite"] .ev-card:not([data-tone="soft"]):not([data-tone="warn"]):
    ใช้ ::before ขยายพื้นที่แตะรอบปุ่ม ปุ่มที่อยู่ในรางแถบสลับ (.ev-seg button) ไม่แตะ เพราะมี overflow:hidden ตัดข้อความ ::before จะถูกตัดทิ้ง
    และรางสูง 44 อยู่แล้ว ปุ่มชิดกันห้ามทับกัน ไม่แตะสี */
 .ev-check[data-act="check"],.ev-link-btn,.ev-avatar,.ev-ai-pill,.ev-roundbtn,.ev-icon-btn,.ev-mini,button[data-act="inc"],button[data-act="dec"]{position:relative}
-.ev-check[data-act="check"]::before,.ev-link-btn::before,.ev-avatar::before,.ev-ai-pill::before,.ev-roundbtn::before,.ev-icon-btn::before,.ev-mini::before,button[data-act="inc"]::before,button[data-act="dec"]::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.ev-check[data-act="check"]::before,.ev-link-btn::before,.ev-avatar::before,.ev-ai-pill::before,.ev-roundbtn::before,.ev-icon-btn::before,.ev-mini::before,button[data-act="inc"]:not(.ev-tilebtn)::before,button[data-act="dec"]::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.ev-tilebtn[data-act="inc"]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+/* v28-17: v28-14 ตั้ง button[data-act="inc"]::before ทับ ::before วงแหวนของ .ev-tilebtn (inset:5px) ทำให้วงแหวนหาย แยกออก ใช้ ::after ขยายพื้นที่แตะแทน */
 
 /* ============ v28-15: รวมทุกข้อที่เหลือรอบเดียว ============
    (1) โมชั่นระบบเดียว 3 ระดับ ยึด bottom sheet (0.46s, cubic-bezier(.05,.7,.1,1)) ที่ Master ชอบเป็นเกณฑ์ ไม่แตะ sheet/page/dialog/dropdown
@@ -2417,6 +2419,19 @@ html[data-perf="lite"] .ev-card:not([data-tone="soft"]):not([data-tone="warn"]):
 .ev-tile,.ev-card.ev-sum,.ev-card[data-tone="ink"]{border-radius:var(--r-card-lg)!important}
 .ev-flat>ul.ev-cards>.ev-list-item,.ev-card:has(>.ev-group+ul)>ul>.ev-list-item,.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item,li.ev-list-item,.ev-nx,.ev-types .ev-type,.ev-mrow{border-radius:var(--r-row)!important}
 .ev-toast{border-radius:18px!important}
+
+/* ============ v28-17: เปลี่ยนสีเฉพาะจุดที่ Master ไม่ชอบ (Master อนุญาต 5 ธ.ค. 2026: ออกน้ำเงินไปนิดนึง ไม่ชอบ) ============
+   ไม่แก้ค่าโทเคน --c-fill / --c-accent-soft (ใช้ 85 และ 36 จุดที่ Master ชอบอยู่) ใช้ตัวแปรเฉพาะจุด 12 ชนิดที่วัดได้ว่าออกน้ำเงิน:
+   (ก) เทาอมน้ำเงิน #F3F4F7 (sat 20%): ราง seg, ปุ่ม + หัวกลุ่ม, badge ตัวเลข, ev-dot, legend สถิติ, ปุ่มในปฏิทิน, แถว done
+   (ข) น้ำเงินอ่อน #EDF1FE (sat 89%) ที่ไม่ใช่สีแบรนด์: พื้นแถวถัดไป, ไอคอนในสถิติ  (nav pill ที่เลือกคือสีแบรนด์ คงไว้)
+   เทากลางที่เห็นชัดบนพื้นขาว/ดำ ไม่ให้ราง/ปุ่มกลืนพื้น (บทเรียน v28-13) */
+:root{--c-fill-neutral:#F2F2F2;--c-fill-neutral-2:#EBEBEB}
+:root[data-theme="dark"]{--c-fill-neutral:#242424;--c-fill-neutral-2:#2D2D2D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-fill-neutral:#242424;--c-fill-neutral-2:#2D2D2D}}
+.ev-seg,.ev-link-btn,.ev-badge,.ev-dot,.ev-legend,.ev-sect .ev-seg,.ev-set .ev-seg{background-color:var(--c-fill-neutral)!important}
+.ev-flat>ul.ev-cards>.ev-list-item[data-next="true"],.ev-card:has(>.ev-group+ul)>ul>.ev-list-item[data-next="true"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-next="true"],li.ev-list-item[data-next="true"]{background-color:var(--c-fill-neutral)!important}
+.ev-flat>ul.ev-cards>.ev-list-item[data-state="done"],.ev-card:has(>.ev-group+ul)>ul>.ev-list-item[data-state="done"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-state="done"],li.ev-list-item[data-state="done"]{background-color:var(--c-fill-neutral)!important}
+button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:var(--c-fill-neutral)!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
