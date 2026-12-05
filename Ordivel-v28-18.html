@@ -2468,12 +2468,12 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 /* ============ v28-18 (รอบที่ 3): ความโค้งต่อเนื่อง (squircle) ให้ sheet/แถบนำทาง ============
    Master สั่ง sheet โค้งเยอะมากเป็นพิเศษ แต่เพดานคือ 44 และ sheet/nav อยู่ที่ 44 แล้ว จึงเพิ่มความรู้สึกโค้งด้วย corner-shape:squircle
    (โค้งต่อเนื่องแบบ iOS ไม่ใช่วงกลมตัดมุม ดูโค้งกว่ารัศมีเท่ากัน) ไม่เพิ่มพิกเซล ไม่เกินเพดาน; เบราว์เซอร์ที่ไม่รองรับกลับเป็น 44 ปกติ (ไม่พัง) */
-@supports (corner-shape:squircle){
- .ev-sheet,.ev-nav,.ev-sticky{corner-shape:squircle}
-}
+/* corner-shape:squircle ถอดแล้ว: วัดจริงบน 457px พบว่าทำให้มุมเล็กลง (ชนขอบที่ 32px แทน 60px) แย่กว่า border-radius ปกติ */
 /* Master ตัดสิน 5 ธ.ค. 2026 (ตอบเมนู): bottom sheet โค้ง 60 เฉพาะ sheet (ยกเว้นเพดาน 44 ให้ตัวนี้ตัวเดียว) แถบนำทางบน/ล่างยัง 44 */
-:root{--r-sheet-top:60px}
+:root{--r-sheet-top:80px}
 .ev-sheet{border-radius:var(--r-sheet-top) var(--r-sheet-top) 0 0!important}
+/* v28-18 แก้ไข (Master 5 ธ.ค. ดึก): วัดมุม Gemini จากภาพมือถือ Master (กว้าง 457) เทียบ border-radius หลายค่า ตรงกับ 80px (ต่าง 1-2px) ไม่ใช่ 60
+   60 ที่ตั้งก่อนหน้า + corner-shape:squircle ทำให้มุมจริงเล็กกว่าที่เห็น (squircle บีบมุมเหลือราวครึ่ง ถอดแล้ว) */
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
