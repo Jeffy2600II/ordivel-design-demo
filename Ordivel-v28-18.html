@@ -2506,6 +2506,14 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-ai-hello .ev-ai-mark{display:grid;place-items:center;width:84px;height:84px;padding:0;border-radius:50%;background:var(--c-accent-soft)!important;color:var(--c-accent-text);box-shadow:none!important;filter:none}
 .ev-ai-hello .ev-ai-mark::before,.ev-ai-hello .ev-ai-mark::after{display:none!important}
 .ev-ai-hello .ev-ai-mark svg{width:38px;height:38px;fill:currentColor;stroke:none}
+
+/* ============ v28-18: sidebar AI จัดปุ่มใหม่ (Master สั่ง: แชทใหม่เป็นปุ่มแบบเดียวกับค้นหา/กลับ + active, ลดความสับสนปุ่มกลับ/กากบาท) ============
+   ก่อน: ✕ ปิดเมนู (มุมบน) + "กลับหน้าหลัก" ไอคอนลูกศร < (สื่อ "ย้อนกลับ/ปิด" ซ้ำกับ ✕) + "ค้นหา" แถว + "แชทใหม่" ปุ่มฟ้าลอยมุมล่างคนละหน้าตา
+   หลัง: ✕ = ปิดเมนูอย่างเดียว | แถวที่ 1 แชทใหม่ (ไอคอนดินสอ มี active เมื่ออยู่แชทใหม่) | แถวที่ 2 ค้นหาแชท | แถวที่ 3 กลับหน้าหลัก (ไอคอนบ้าน ไม่ใช่ลูกศร)
+   แถวทั้งสามใช้ .ev-navrow เดียวกัน ปุ่มฟ้าลอยซ่อน (อวาตาร์ยังอยู่ล่างซ้าย action ai-new เดิมยังอยู่ในแถบบนด้วย) */
+.ev-navrow[data-act="ai-new"][data-cur="true"]{background:var(--c-fill-neutral);border-radius:28px;font-weight:600}
+.ev-drawer-foot .ev-newchat{display:none!important}
+.ev-drawer-foot{justify-content:flex-start}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -3154,7 +3162,7 @@ const aiScrollHTML=()=>`<div class="ev-page-scroll" id="aiScroll"><div id="aiBod
 const aiComposerWrapHTML=()=>`<div class="ev-composer-wrap"><form class="ev-composer" id="aiForm"></form></div>`;
 const aiDrawerHTML=()=>`<div class="ev-drawer-scrim" id="dScrim" data-open="false" data-act="ai-hist"></div>
  <aside class="ev-drawer" id="drawer" data-open="false" aria-label="เมนูแชท"><div class="ev-drawer-head"><div class="ev-drawer-top"><button class="ev-icon-btn" data-flat data-act="ai-hist" aria-label="ปิดเมนูแชท">${icon('x')}</button><h2>Ordivel AI</h2></div>
-  <button class="ev-navrow" data-act="ai-exit">${icon('back')}<span>กลับหน้าหลัก</span></button><button class="ev-navrow" data-act="ai-search">${icon('search')}<span>ค้นหาแชท</span></button>
+  <button class="ev-navrow" data-act="ai-new" data-cur="${CH.cur==null}">${icon('edit')}<span>แชทใหม่</span></button><button class="ev-navrow" data-act="ai-search">${icon('search')}<span>ค้นหาแชท</span></button><button class="ev-navrow" data-act="ai-exit">${icon('home')}<span>กลับหน้าหลัก</span></button>
   <label class="ev-search" id="dSearchWrap" hidden>${icon('search')}<input id="dSearch" type="search" placeholder="ค้นหาแชท" aria-label="ค้นหาแชท"></label></div>
   <div class="ev-drawer-list" id="drawerList"></div><div class="ev-drawer-foot"><button class="ev-newchat" data-act="ai-new">${icon('edit')}<span>แชทใหม่</span></button>${avatarHTML({tag:'button',size:48})}</div></aside>`;
 /* โครงสร้างหน้า AI: พื้นที่ข้อความเต็มหน้าจอ (absolute inset:0) ส่วนแถบบน/ช่องพิมพ์ลอยทับ → เนื้อหาเลื่อนไปอยู่ใต้ได้จริง
