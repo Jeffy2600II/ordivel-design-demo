@@ -2470,7 +2470,7 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    (โค้งต่อเนื่องแบบ iOS ไม่ใช่วงกลมตัดมุม ดูโค้งกว่ารัศมีเท่ากัน) ไม่เพิ่มพิกเซล ไม่เกินเพดาน; เบราว์เซอร์ที่ไม่รองรับกลับเป็น 44 ปกติ (ไม่พัง) */
 /* corner-shape:squircle ถอดแล้ว: วัดจริงบน 457px พบว่าทำให้มุมเล็กลง (ชนขอบที่ 32px แทน 60px) แย่กว่า border-radius ปกติ */
 /* Master ตัดสิน 5 ธ.ค. 2026 (ตอบเมนู): bottom sheet โค้ง 60 เฉพาะ sheet (ยกเว้นเพดาน 44 ให้ตัวนี้ตัวเดียว) แถบนำทางบน/ล่างยัง 44 */
-:root{--r-sheet-top:80px}
+:root{--r-sheet-top:44px}
 .ev-sheet{border-radius:var(--r-sheet-top) var(--r-sheet-top) 0 0!important}
 /* v28-18 แก้ไข (Master 5 ธ.ค. ดึก): วัดมุม Gemini จากภาพมือถือ Master (กว้าง 457) เทียบ border-radius หลายค่า ตรงกับ 80px (ต่าง 1-2px) ไม่ใช่ 60
    60 ที่ตั้งก่อนหน้า + corner-shape:squircle ทำให้มุมจริงเล็กกว่าที่เห็น (squircle บีบมุมเหลือราวครึ่ง ถอดแล้ว) */
@@ -2537,6 +2537,15 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-dial{--t:8px}
 .ev-dial::before{inset:8px}
 .ev-focus-actions .ev-round:not([data-big="true"]),[data-act="tfinish"]{background:var(--c-fill-neutral);color:var(--c-text)}
+
+/* ============ v28-18 (Master สั่ง 5 ธ.ค. ดึก): sheet โค้งเท่าแถบนำทาง + ความสูง sheet เปลี่ยนนุ่ม ============
+   (1) --r-sheet-top 80 -> 44 = ค่าเดียวกับ .ev-nav และ .ev-sticky (--r-surface) Master เห็นภาพแล้วว่า 80 เยอะเกิน
+   (2) ข้อ K ที่ Master สั่งเพิ่ม: ความสูง sheet เปลี่ยนแล้วต้องมี transition (เดิมไม่มี เปลี่ยนทันที)
+       ไม่แก้กฎ transform/โมชั่นเปิดปิดของ v9 เพิ่มเฉพาะ height บน #sheetBody (ส่วนที่เนื้อหาเปลี่ยนความสูง)
+       interpolate-size ให้ height:auto ขยับนุ่มได้ (Chromium) เบราว์เซอร์ที่ไม่รองรับจะเปลี่ยนทันทีแบบเดิม ไม่เสียหาย
+       ความเร็ว/easing ใช้ชุดเดียวกับ sheet (.46s, cubic-bezier(.16,1,.3,1)) เพื่อให้จังหวะสม่ำเสมอ */
+:root{interpolate-size:allow-keywords}
+
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2971,9 +2980,9 @@ let stageT=0,resizeT=0;
 function sheetStage(){clearTimeout(stageT);sheet.dataset.stage='1';stageT=setTimeout(()=>{delete sheet.dataset.stage},900)}
 function sheetResize(run){const el=sheet;
  if(el.hidden||el.dataset.open!=='true'||el.dataset.drag==='true'||document.documentElement.dataset.perf==='lite'){run();return}
- const h0=el.offsetHeight;clearTimeout(resizeT);el.style.height='';delete el.dataset.resize;run();const h1=el.offsetHeight;if(Math.abs(h1-h0)<3)return;
- el.style.height=h0+'px';void el.offsetHeight;el.dataset.resize='1';void el.offsetHeight;el.style.height=h1+'px';
- resizeT=setTimeout(()=>{el.style.height='';delete el.dataset.resize},380)}
+ const h0=el.offsetHeight;clearTimeout(resizeT);el.style.removeProperty('height');delete el.dataset.resize;run();const h1=el.offsetHeight;if(Math.abs(h1-h0)<3)return;
+ el.style.setProperty('height',h0+'px','important');void el.offsetHeight;el.dataset.resize='1';void el.offsetHeight;el.style.setProperty('height',h1+'px','important');
+ resizeT=setTimeout(()=>{el.style.removeProperty('height');delete el.dataset.resize},380)}
 /* v28: ป๊อปอัปซ้อนชั้นแบบ Google Calendar — ชั้นแรก = ตัวเลือกด่วน · "กำหนดเอง…" เปิดป๊อปอัปชั้นที่สอง (ย้อนกลับ/แตะฉากหลังเพื่อปิดทีละชั้น) */
 const DLG={depth:0,subEl:null},UNIT_MIN={m:1,h:60,d:1440,w:10080};
 const unitRadios=()=>[['m','นาที'],['h','ชั่วโมง'],['d','วัน'],['w','สัปดาห์']].map(([k,l])=>opt(l,D.cu===k,'dcu',k)).join('');
