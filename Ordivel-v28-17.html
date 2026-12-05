@@ -2428,8 +2428,13 @@ html[data-perf="lite"] .ev-card:not([data-tone="soft"]):not([data-tone="warn"]):
 :root{--c-fill-neutral:#F2F2F2;--c-fill-neutral-2:#EBEBEB}
 :root[data-theme="dark"]{--c-fill-neutral:#242424;--c-fill-neutral-2:#2D2D2D}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-fill-neutral:#242424;--c-fill-neutral-2:#2D2D2D}}
-.ev-seg,.ev-link-btn,.ev-badge,.ev-dot,.ev-legend,.ev-sect .ev-seg,.ev-set .ev-seg{background-color:var(--c-fill-neutral)!important}
+.ev-seg,.ev-link-btn,.ev-badge,.ev-legend,.ev-sect .ev-seg,.ev-set .ev-seg{background-color:var(--c-fill-neutral)!important}
+/* .ev-dot มีสถานะ data-s=full/part (เขียว สถานะเสร็จ) ห้ามทับ เปลี่ยนเฉพาะ today/ว่างที่เป็นเทาอมน้ำเงิน */
+.ev-dot[data-s="today"],.ev-dot:not([data-s]),.ev-dot[data-s=""],.ev-dot[data-s="none"],.ev-dot[data-s="empty"]{background-color:var(--c-fill-neutral)!important}
 .ev-flat>ul.ev-cards>.ev-list-item[data-next="true"],.ev-card:has(>.ev-group+ul)>ul>.ev-list-item[data-next="true"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-next="true"],li.ev-list-item[data-next="true"]{background-color:var(--c-fill-neutral)!important}
+/* การ์ดกิจวัตรที่เสร็จแล้ว: v28-9 เดิมเป็น accent-soft น้ำเงินอ่อน (Master ไม่ชอบ ออกน้ำเงิน) เปลี่ยนเป็นเทากลาง วงติ๊กเขียวยังบอกสถานะเสร็จ */
+.ev-tile[data-done="true"]{background-color:var(--c-fill-neutral)!important}
+
 .ev-flat>ul.ev-cards>.ev-list-item[data-state="done"],.ev-card:has(>.ev-group+ul)>ul>.ev-list-item[data-state="done"],.ev-card:has(>.ev-sec-head+ul)>ul>.ev-list-item[data-state="done"],li.ev-list-item[data-state="done"]{background-color:var(--c-fill-neutral)!important}
 button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:var(--c-fill-neutral)!important}
 </style>
