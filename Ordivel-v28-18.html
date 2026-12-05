@@ -2471,6 +2471,9 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 @supports (corner-shape:squircle){
  .ev-sheet,.ev-nav,.ev-sticky{corner-shape:squircle}
 }
+/* Master ตัดสิน 5 ธ.ค. 2026 (ตอบเมนู): bottom sheet โค้ง 60 เฉพาะ sheet (ยกเว้นเพดาน 44 ให้ตัวนี้ตัวเดียว) แถบนำทางบน/ล่างยัง 44 */
+:root{--r-sheet-top:60px}
+.ev-sheet{border-radius:var(--r-sheet-top) var(--r-sheet-top) 0 0!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
