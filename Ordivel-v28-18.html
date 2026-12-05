@@ -2575,9 +2575,19 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-daysum-n b{font:700 30px/1 var(--font);letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:var(--c-text)}
 .ev-daysum-n small{font:600 14px/1 var(--font);color:var(--c-muted);margin-left:2px}
 .ev-daysum-t{margin:2px 0 14px}
-.ev-daycard .ev-dot[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0)!important;position:relative;color:var(--c-text)}
-.ev-daycard .ev-dot[data-s="part"]::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c-surface)}
-.ev-daycard .ev-dot[data-s="part"]>*{position:relative}
+.ev-dot em{font-style:normal;position:relative;z-index:1}
+.ev-dot svg{position:relative;z-index:1}
+.ev-daycard .ev-dot[data-s="part"]{--w:38px;--t:5px;--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2);position:relative;isolation:isolate;color:var(--c-text);
+  background:conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0)}
+.ev-daycard .ev-dot[data-s="part"]::before{content:"";position:absolute;inset:var(--t);border-radius:50%;background:var(--c-surface);z-index:0}
+@supports (width:calc(sin(30deg)*1px)){
+ .ev-daycard .ev-dot[data-s="part"]{background:
+  radial-gradient(circle at var(--h) calc(var(--h) + var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+  radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+  conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0)}
+}
+.ev-legend i[data-s="part"]{background:conic-gradient(var(--c-ok) 0 50%,var(--c-fill-neutral) 0);position:relative}
+.ev-legend i[data-s="part"]::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c-surface)}
 .ev-daycard .ev-wk [data-today="true"] .ev-dot:not([data-s="full"]):not([data-s="part"]){background:var(--c-fill-neutral)!important;box-shadow:0 0 0 2px var(--c-surface),0 0 0 4px var(--c-text);color:var(--c-text)}
 .ev-daycard .ev-wk [data-today="true"]{font-weight:700;color:var(--c-text)}
 </style>
@@ -2959,7 +2969,7 @@ const VIEWS={
   const days=Array.from({length:n},(_,i)=>{const d=addDays(new Date(),-(n-1-i)),ds=ymd(d);return {d,ds,s:dayAgg(ds).state}});
   const pad=isM?days[0].d.getDay():0,best=Math.max(0,...hs.map(streak));
   const td=hs.filter(h=>occursOn(h,TODAY)&&!skipped(h,TODAY)),tdDone=td.filter(h=>isDone(h,TODAY)).length;
-  const cell=c=>`<div data-today="${c.ds===TODAY}"><span class="ev-dot" data-s="${c.s}">${isM?c.d.getDate():c.s==='full'?icon('check'):''}</span>${isM?'':WD[c.d.getDay()]}</div>`;
+  const cell=c=>`<div data-today="${c.ds===TODAY}"><span class="ev-dot" data-s="${c.s}">${isM?`<em>${c.d.getDate()}</em>`:c.s==='full'?icon('check'):''}</span>${isM?'':WD[c.d.getDay()]}</div>`;
   const grid=`<div class="ev-wk" data-m="${isM}">${isM?WD.map(w=>`<div class="ev-wkh">${w}</div>`).join(''):''}${'<div></div>'.repeat(pad)}${days.map(cell).join('')}</div><div class="ev-legend"><span><i data-s="full"></i>ครบทุกอย่าง</span><span><i data-s="part"></i>ทำบางส่วน</span><span><i data-s="miss"></i>ยังไม่ทำ</span></div>`;
   const wd=Array.from({length:7},()=>({t:0,k:0}));hs.forEach(h=>days.forEach(({d,ds})=>{if(ds>TODAY||ds<h.start||!occursOn(h,ds)||skipped(h,ds))return;const w=wd[d.getDay()];w.t++;if(isDone(h,ds))w.k++}));
   const rk=wd.map((w,i)=>({i,...w,r:w.t?w.k/w.t:-1})).filter(w=>w.t>=2).sort((a,b)=>b.r-a.r),hi=rk[0],lo=rk[rk.length-1];
