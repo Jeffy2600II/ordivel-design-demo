@@ -2546,6 +2546,12 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
        ความเร็ว/easing ใช้ชุดเดียวกับ sheet (.46s, cubic-bezier(.16,1,.3,1)) เพื่อให้จังหวะสม่ำเสมอ */
 :root{interpolate-size:allow-keywords}
 
+
+/* ============ v28-18: แถว "ถัดไป" (.ev-nextrow) พื้นเทากลาง (Master สั่ง ห้ามพื้นน้ำเงิน/น้ำเงินอ่อน แถว next) ============
+   ต้นเหตุ: กฎเดิม color-mix(var(--c-accent) 7%, surface) ผสมน้ำเงินแบรนด์ลงพื้นและเส้นขอบ inset (สว่าง rgb 242,245,254 / มืด 29,33,47)
+   v17 ที่รายงานว่าแก้แล้วนั้นแก้ผิดจุด (ราง/ปุ่ม+/แถวการ์ดเสร็จ ไม่ใช่ตัวนี้) ตรวจใหม่ด้วยสแกนสีทุกหน้า
+   ไม่แตะ: ป้าย "ถัดไป" (.ev-chip น้ำเงินเต็ม = ปุ่ม/ป้ายสัญลักษณ์), สีตัวอักษรเวลา, แคปซูลแท็บที่เลือกในแถบนำทาง (.ev-nav .pill = สัญญาณ active) */
+.ev-nextrow{background:var(--c-fill-neutral)!important;box-shadow:none!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
