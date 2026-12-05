@@ -2530,6 +2530,13 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
   conic-gradient(var(--c-ok) calc(var(--p)*1%),var(--c-line) 0)}
 }
 .ev-list-item[data-act="detail"] .ev-srg+.grow{min-width:0}
+
+/* ============ v28-18: หน้าจับเวลา วงแหวนบางลง + ปุ่มรองเป็นเทากลาง (Master สั่ง วงแหวนจาง/ปุ่มพื้นน้ำเงินอ่อน) ============
+   วงแหวน .ev-dial หนา 14 -> 8px (เส้นรางเทาอ่อนหนากลืนพื้นขาว ดูเป็นวงเปล่า) ปรับ --t ของสูตรหัวมนและ inset ::before ให้ตรงกัน
+   ปุ่มรอง tfinish (ev-round พื้น --c-accent-soft น้ำเงินอ่อน) -> --c-fill-neutral ตามกฎห้ามพื้นน้ำเงินอ่อน (เฉพาะปุ่มจับเวลา ไม่แตะ .ev-round ที่อื่น) */
+.ev-dial{--t:8px}
+.ev-dial::before{inset:8px}
+.ev-focus-actions .ev-round:not([data-big="true"]),[data-act="tfinish"]{background:var(--c-fill-neutral);color:var(--c-text)}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
