@@ -2498,6 +2498,14 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
    conic-gradient(var(--c-ok) calc(var(--p)*1%),var(--c-line) 0)}
 }
+
+/* ============ v28-18: หน้าแรก AI สัญลักษณ์ในวงกลมเดียว (Master สั่ง ตัวอย่าง Gemini) ============
+   เดิม: SVG เป้า (วงกลม r17 + จุดกลาง) ล้อมด้วย box-shadow 3 ชั้น (.ev-ai-hello::before 30/62/98px) = วงซ้อนจาง
+   ใหม่: ไอคอน spark (มีใน ICONS อยู่แล้ว) ในวงกลมเดียวพื้น --c-accent-soft สีไอคอน --c-accent-text ไม่เพิ่มสีใหม่ ไม่มีวงซ้อน */
+.ev-ai-hello::before,.ev-ai-hello::after{display:none!important;box-shadow:none!important;content:none!important}
+.ev-ai-hello .ev-ai-mark{display:grid;place-items:center;width:84px;height:84px;padding:0;border-radius:50%;background:var(--c-accent-soft)!important;color:var(--c-accent-text);box-shadow:none!important;filter:none}
+.ev-ai-hello .ev-ai-mark::before,.ev-ai-hello .ev-ai-mark::after{display:none!important}
+.ev-ai-hello .ev-ai-mark svg{width:38px;height:38px;fill:currentColor;stroke:none}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -3100,7 +3108,7 @@ function noticeHTML(){const n=AI.notice;if(!n)return '';
 function composerHTML(){const L=lockInfo(),ph=L?(L.reason==='global'?'ระบบเต็มชั่วคราว ลองใหม่ในอีกสักครู่':`ใช้ได้อีกครั้ง ${bkkClock(L.resetAt)} น.`):'ถาม AI…';
  return `${limitBanner()}<textarea id="aiText" rows="1" placeholder="${ph}" aria-label="ข้อความถึง AI" ${L?'disabled':''}></textarea><div class="ev-composer-bar"><button type="button" class="ev-plus" data-act="ai-plus" aria-haspopup="menu" aria-expanded="false" aria-label="ตัวช่วยพิมพ์" ${L?'disabled':''}>${icon('plus')}</button><button class="ev-send" data-empty="true" aria-label="ส่ง" ${L?'disabled':''}>${icon('send')}</button></div>`}
 function paintComposer(){const f=$('aiForm');if(!f)return;f.dataset.locked=String(!!lockInfo());patch(f,composerHTML());const t=$('aiText');if(t&&AI.draft&&!t.value)t.value=AI.draft;aiAutosize()}
-const AI_MARK='<svg class="ev-ai-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5" fill="currentColor" stroke="none"/></svg>';
+const AI_MARK='<span class="ev-ai-mark" aria-hidden="true">'+icon('spark')+'</span>'; /* v28-18: เดิมเป็น SVG เป้า (วงกลม+จุด) ที่มีวงซ้อน 3 ชั้นจางรอบ Master สั่ง "เอาสัญลักษณ์มาแล้วเอาวงกลมครอบ" ใช้ไอคอน spark เดิมในวงกลมพื้นเดียว */
 const msgActions=(m,i)=>`<div class="ev-msg-actions"><button data-act="ai-copy" data-id="${i}" aria-label="คัดลอก">${icon('copy')}</button><button data-act="ai-vote" data-id="${i}:up" aria-pressed="${m.vote==='up'}" aria-label="ชอบ">${icon('thumbup')}</button><button data-act="ai-vote" data-id="${i}:down" aria-pressed="${m.vote==='down'}" aria-label="ไม่ชอบ">${icon('thumbdown')}</button></div>`;
 /* ข้อความ 1 ฟอง (ผู้ใช้ หรือ AI + การ์ดผล + ปุ่มคัดลอก/ถูกใจ + คำเตือนท้ายแชท) */
 function aiMsgHTML(m,i,lastA){return m.who==='u'?`<div class="ev-bubble-user" data-key="m${i}">${esc(m.text)}</div>`:`<div class="ev-bubble-ai ev-md" data-key="m${i}">${mdToHtml(m.text)}</div>${cardHTML(m,i)}${msgActions(m,i)}${i===lastA&&!AI.typing?'<p class="ev-disc">AI อาจผิดพลาดได้ ตรวจสอบคำตอบอีกครั้ง</p>':''}`}
