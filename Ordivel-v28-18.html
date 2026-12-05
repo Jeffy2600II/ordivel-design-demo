@@ -2480,14 +2480,23 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    แล้วซ้อน radial-gradient วงกลมเล็ก 2 จุดทับปลายเส้น (จุดเริ่มบนสุด + จุดปลายตามมุม --p*3.6deg) สีเดียวกับเส้น เคลื่อนตาม --p อัตโนมัติ
    จุดอยู่กึ่งกลางความหนาเส้น: ระยะจากศูนย์กลาง k = W/2 - t/2 ; พิกัด = W/2 + k*sin(a), W/2 - k*cos(a)
    (ลองใช้ cqw แล้วผิด: cqw อ้างอิง container บรรพบุรุษ = ทั้งหน้า 390 จุดจึงหลุดกล่อง จึงใช้ --w ที่กำหนดตรงๆ แทน)
-   ไม่รองรับ sin()/cos() -> @supports ไม่ผ่าน กลับเป็นปลายตัดตรงเดิม (ไม่พัง) */
+   ไม่รองรับ sin()/cos() -> @supports ไม่ผ่าน กลับเป็นปลายตัดตรงเดิม (ไม่พัง)
+   รัศมีหัว r = (t/2)*min(1,--p): เมื่อ --p=0 รัศมี 0 ไม่มีจุดกลมโผล่ก่อนเริ่ม (ลองดัก attribute style แล้วจับไม่ได้ เพราะ JS เขียน --p:0 ไม่มี ; ท้าย) */
 @supports (width:calc(sin(30deg)*1px)){
- .ev-dial{--w:min(76vw,300px);width:var(--w);--t:14px;--a:calc(var(--p)*3.6deg);--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2);
+ .ev-dial{--w:min(76vw,300px);width:var(--w);--t:14px;--a:calc(var(--p)*3.6deg);--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2 * min(1, var(--p)));
   background:
    radial-gradient(circle at calc(var(--h) + var(--k)*sin(var(--a))) calc(var(--h) - var(--k)*cos(var(--a))),var(--c-accent) calc(var(--r) - .5px),transparent var(--r)),
    radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-accent) calc(var(--r) - .5px),transparent var(--r)),
    conic-gradient(var(--c-accent) calc(var(--p)*1%),var(--c-line) 0)}
- .ev-dial[style*="--p:0;"],.ev-dial[style*="--p:0\""]{background:conic-gradient(var(--c-accent) 0%,var(--c-line) 0)}
+}
+
+@supports (width:calc(sin(30deg)*1px)){
+ /* การ์ดนับ/ติ๊ก/จับเวลาเล็ก .ev-tilebtn 64px หนา 5px สีเขียว --c-ok : หลักการเดียวกับ .ev-dial (ดูอธิบายด้านบน) */
+ .ev-tilebtn{--w:64px;--t:5px;--a:calc(var(--p)*3.6deg);--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2 * min(1, var(--p)));
+  background:
+   radial-gradient(circle at calc(var(--h) + var(--k)*sin(var(--a))) calc(var(--h) - var(--k)*cos(var(--a))),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+   radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+   conic-gradient(var(--c-ok) calc(var(--p)*1%),var(--c-line) 0)}
 }
 </style>
 <div class="ev-app" id="app"></div>
