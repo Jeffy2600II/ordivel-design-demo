@@ -2514,6 +2514,22 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
 .ev-navrow[data-act="ai-new"][data-cur="true"]{background:var(--c-fill-neutral);border-radius:28px;font-weight:600}
 .ev-drawer-foot .ev-newchat{display:none!important}
 .ev-drawer-foot{justify-content:flex-start}
+
+/* ============ v28-18: หน้าสถิติ การ์ดรายการกิจวัตร ออกแบบใหม่ (Master สั่ง "ออกแบบอย่างหนัก ใส่ใจเท่าหน้าอื่น") ============
+   ปัญหาที่เห็นด้วยภาพ: แถวข้อความล้วน ไม่มีตัวเลขเด่น/วงแหวนความคืบหน้า ต่างจากการ์ดหน้าวันนี้ที่มีวงแหวน
+   ใหม่: วงแหวนความคืบหน้าต่อกิจวัตรนำหน้าแถว (--p = ทำแล้ว/ต้องทำ %) ตัวเลข ok ใหญ่ในวง /t เล็กต่อท้าย ใช้สีเขียวสถานะ --c-ok เหมือนการ์ดนับ
+   วงแหวนใช้เทคนิคเดียวกับ .ev-tilebtn (conic-gradient + หัวมน) แต่ใช้คลาสใหม่ .ev-srg ไม่ชนกฎเดิม */
+.ev-srg{--p:0;--w:52px;--t:5px;--a:calc(var(--p)*3.6deg);--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2 * min(1, var(--p)));position:relative;flex:none;width:var(--w);height:var(--w);border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;line-height:1;background:conic-gradient(var(--c-ok) calc(var(--p)*1%),var(--c-line) 0);margin-right:14px}
+.ev-srg::before{content:"";position:absolute;inset:var(--t);border-radius:50%;background:var(--c-surface)}
+.ev-srg b{position:relative;font:700 17px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--c-text)}
+.ev-srg small{position:relative;font:600 10px/1 var(--font);color:var(--c-muted);margin-top:2px}
+@supports (width:calc(sin(30deg)*1px)){
+ .ev-srg{background:
+  radial-gradient(circle at calc(var(--h) + var(--k)*sin(var(--a))) calc(var(--h) - var(--k)*cos(var(--a))),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+  radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-ok) calc(var(--r) - .4px),transparent var(--r)),
+  conic-gradient(var(--c-ok) calc(var(--p)*1%),var(--c-line) 0)}
+}
+.ev-list-item[data-act="detail"] .ev-srg+.grow{min-width:0}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2900,7 +2916,7 @@ const VIEWS={
   const ins=isM&&rk.length>=2&&hi.r!==lo.r?`<section class="ev-card"><h2 class="ev-group" style="padding-top:0">จังหวะของคุณ</h2><ul><li class="ev-list-item"><div class="grow"><b>วัน${TH_DAY[hi.i]} คือวันที่ทำได้ดีที่สุด</b><span class="ev-sub">สำเร็จ ${hi.k} จาก ${hi.t} ครั้ง</span></div></li><li class="ev-list-item"><div class="grow"><b>วัน${TH_DAY[lo.i]} คือวันที่มักพลาด</b><span class="ev-sub">สำเร็จ ${lo.k} จาก ${lo.t} ครั้ง</span></div></li></ul></section>`:'';
   const tot=hs.reduce((a,h)=>a+periodStats(h,n).ok,0),avg=cur.t?(tot/cur.t).toFixed(1):'0',mxk=Math.max(1,...wd.map(w=>w.k));
   const wdc=isM?`<section class="ev-card"><h2 class="ev-group" style="padding-top:0">แต่ละวันในสัปดาห์</h2><p class="ev-hint">ทำได้กี่ครั้งจากที่กำหนดไว้ ใน 4 สัปดาห์ล่าสุด</p><div class="ev-bars">${wd.map((w,i)=>`<div data-top="${!!(hi&&ins&&hi.i===i)}"><b>${w.k}/${w.t}</b><span class="ev-bar-col"><i style="height:${w.t?Math.round(100*w.k/w.t):0}%"></i></span><small>${WD[i]}</small></div>`).join('')}</div></section>`:'';
-  const row=h=>{const s=periodStats(h,n),st=streak(h);return `<li class="ev-list-item" data-act="detail" data-lp="1" data-id="${h.id}" data-date="${TODAY}" data-key="s-${h.id}"><div class="grow"><b>${esc(h.title)}</b><span class="ev-sub">${s.t?`ทำ ${s.ok} จาก ${s.t} วัน`:'ไม่มีกำหนดในช่วงนี้'}${st?` · ต่อเนื่อง ${st} วัน`:''}</span><div class="ev-trail" data-m="${isM}">${days.map(({ds})=>{const k=dayState(h,ds);return `<i data-s="${k==='done'?'full':k==='skip'?'off':k}"></i>`}).join('')}</div></div>${icon('chev')}</li>`};
+  const row=h=>{const s=periodStats(h,n),st=streak(h);return `<li class="ev-list-item" data-act="detail" data-lp="1" data-id="${h.id}" data-date="${TODAY}" data-key="s-${h.id}"><span class="ev-srg" style="--p:${s.t?Math.round(s.ok/s.t*100):0}" aria-hidden="true"><b>${s.t?s.ok:'–'}</b><small>${s.t?'/'+s.t:''}</small></span><div class="grow"><b>${esc(h.title)}</b><span class="ev-sub">${s.t?`ทำ ${s.ok} จาก ${s.t} วัน`:'ไม่มีกำหนดในช่วงนี้'}${st?` · ต่อเนื่อง ${st} วัน`:''}</span><div class="ev-trail" data-m="${isM}">${days.map(({ds})=>{const k=dayState(h,ds);return `<i data-s="${k==='done'?'full':k==='skip'?'off':k}"></i>`}).join('')}</div></div>${icon('chev')}</li>`};
   return `${hdr}<div class="ev-main" style="padding-bottom:12px">${seg('period',[['week','7 วันล่าสุด'],['month','4 สัปดาห์ล่าสุด']],UI.period)}</div>
   <main class="ev-main"><section class="ev-card ev-sum" data-tone="ink"><div class="ev-sum-num"><span data-count="${cur.f}">0</span><small>/${cur.t} วัน</small></div><div class="ev-sum-lab">วันที่ทำครบทุกกิจวัตร ใน ${lbl}ที่ผ่านมา</div>${cmp?`<div class="ev-next">${cmp}</div>`:''}</section>
   <div class="ev-stat-grid u-grid">${[['flame',`${best}<small> วัน</small>`,'ต่อเนื่องสูงสุด'],['check',`${tdDone}<small> / ${td.length}</small>`,'วันนี้ทำแล้ว'],['chart',`${tot}<small> ครั้ง</small>`,`ทำได้ใน ${isM?'4 สัปดาห์':'7 วัน'}`]].map(([ic,v,l])=>`<div class="ev-stile"><i>${ic==='flame'?FLAME:icon(ic)}</i><b>${v}</b><span>${l}</span></div>`).join('')}</div>
@@ -3467,6 +3483,14 @@ document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('[data-l
 document.addEventListener('pointermove',e=>{if(LP2.t&&Math.hypot(e.clientX-LP2.x,e.clientY-LP2.y)>LP_MOVE_PX)clearTimeout(LP2.t)});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(LP2.t)));
 document.addEventListener('click',e=>{if(LP2.fired&&e.target.closest?.('[data-lp]')){e.stopImmediatePropagation();e.preventDefault();LP2.fired=false}},true);
+/* v28-18 (I): กดค้างแถวแชทใน sidebar AI เปิด dropdown เหมือนหน้าวันนี้ (Master สั่ง) ใช้ค่าเดียวกัน LONG_PRESS_MS/LP_MOVE_PX เมนูเดียวกับปุ่ม ⋯ (chatItems) กลืน click ตามหลังไม่ให้เปิดแชท */
+const LP3={t:null,fired:false,x:0,y:0};
+document.addEventListener('pointerdown',e=>{const row=e.target.closest?.('.ev-chat-row');if(!row||e.button)return;if(e.target.closest('[data-act="ai-opts"]'))return;const open=row.querySelector('[data-act="ai-open"]');if(!open)return;LP3.fired=false;clearTimeout(LP3.t);LP3.x=e.clientX;LP3.y=e.clientY;
+ LP3.t=setTimeout(()=>{LP3.fired=true;haptic();openPop(row,chatItems(open.dataset.id),{align:'left'});setTimeout(()=>{LP3.fired=false},700)},LONG_PRESS_MS)});
+document.addEventListener('pointermove',e=>{if(LP3.t&&Math.hypot(e.clientX-LP3.x,e.clientY-LP3.y)>LP_MOVE_PX)clearTimeout(LP3.t)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(LP3.t)));
+document.addEventListener('click',e=>{if(LP3.fired&&e.target.closest?.('.ev-chat-row')){e.stopImmediatePropagation();e.preventDefault();LP3.fired=false}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.ev-chat-row'))e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-lp]'))e.preventDefault()});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.ev-fcday');if(!b||b.disabled)return;LP.fired=false;clearTimeout(LP.t);
  LP.t=setTimeout(()=>{LP.fired=true;haptic();const it=find(DETAIL),ds=b.dataset.date;if(it&&scheduled(it,ds)&&ds<=TODAY)openPop(b,dayMenu(it,ds),{align:'center'})},LONG_PRESS_MS)});
