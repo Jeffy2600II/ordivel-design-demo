@@ -2459,9 +2459,18 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    แก้ (CSS ล้วน ไม่แก้ JS/โมชั่น): กริด 3 คอลัมน์ คอลัมน์กลาง auto ปุ่มหลัก (ลูกแรก) อยู่กลางเสมอ ปุ่มรอง (จบและบันทึก) อยู่คอลัมน์ซ้ายตามตัวอย่างที่ Master แนบ
    ตัวอย่างทำดี: ปุ่มหลักใหญ่กลาง 3 ช่องคงที่ มีป้ายใต้ปุ่ม | ข้อเสียของตัวอย่าง: ปุ่มรองสีแรง (เขียว/ขาว) ดึงสายตาจากปุ่มหลัก ไม่มียืนยัน จึงใช้ปุ่มรองโทนเรียบ */
 .ev-focus-actions{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:start;justify-items:center;column-gap:var(--s3);width:min(100%,360px);margin-inline:auto}
+/* ปุ่มรองเล็กกว่าปุ่มหลัก (72 vs 88): เลื่อนลงครึ่งต่าง (8px) ให้จุดกึ่งกลางวงปุ่มอยู่เส้นเดียวกับปุ่มหลัก ป้ายชื่อใต้ปุ่มยังอยู่แนวเดียวกัน */
+.ev-focus-actions>*:not(:first-child){padding-top:8px}
 .ev-focus-actions>*:first-child{grid-column:2;grid-row:1}
 .ev-focus-actions>*:nth-child(2){grid-column:1;grid-row:1}
 .ev-focus-actions>*:nth-child(3){grid-column:3;grid-row:1}
+
+/* ============ v28-18 (รอบที่ 3): ความโค้งต่อเนื่อง (squircle) ให้ sheet/แถบนำทาง ============
+   Master สั่ง sheet โค้งเยอะมากเป็นพิเศษ แต่เพดานคือ 44 และ sheet/nav อยู่ที่ 44 แล้ว จึงเพิ่มความรู้สึกโค้งด้วย corner-shape:squircle
+   (โค้งต่อเนื่องแบบ iOS ไม่ใช่วงกลมตัดมุม ดูโค้งกว่ารัศมีเท่ากัน) ไม่เพิ่มพิกเซล ไม่เกินเพดาน; เบราว์เซอร์ที่ไม่รองรับกลับเป็น 44 ปกติ (ไม่พัง) */
+@supports (corner-shape:squircle){
+ .ev-sheet,.ev-nav,.ev-sticky{corner-shape:squircle}
+}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -2759,6 +2768,20 @@ function openPop(anchor,items,o={}){if(popBtn===anchor){closePop();return}closeP
  const below=o.prefer!=='up'&&r.bottom+6+h<vh-8,top=below?r.bottom+6:Math.max(8,r.top-h-8);
  pop.style.left=left+'px';pop.style.top=top+'px';/* v28-4: ขยายจากจุดที่แตะ (กึ่งกลางปุ่มต้นทาง วัดเทียบมุมเมนู) */const ox=Math.max(12,Math.min(w-12,r.left+r.width/2-left)),oy=Math.max(-12,Math.min(h+12,(below?r.bottom:r.top)-top));pop.style.transformOrigin=`${Math.round(ox)}px ${Math.round(oy)}px`;pop.style.transition='none';pop.style.transform='scale(.82)';pop.style.opacity='0';void pop.offsetWidth;pop.style.transition='';pop.style.transform='';pop.style.opacity='';void pop.offsetWidth;pop.dataset.open='true'}
 document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#pop')&&!(popBtn&&popBtn.contains(e.target)))closePop()});
+/* v28-18 (J): ฟิล์มล่องหนครอบทั้งหน้าเมื่อ dropdown เปิด (ไม่แก้ openPop/closePop ซึ่งเป็นโมชั่นของ v28-9) ครอบด้วยตัวสังเกต data-open ของ #pop
+   - เปิด: สร้างฟิล์มโปร่งใสเต็มจอ z-index ใต้ #pop เหนือทุกอย่างอื่น ปุ่มต้นทางยังกดซ้ำเพื่อปิดได้ (popBtn ถูกยกขึ้นเหนือฟิล์ม)
+   - แตะนอก dropdown: ปิดตอน pointerdown ทันที ไม่ต้องรอยกนิ้ว
+   - กลืน click ที่ตามหลัง pointerdown นั้น ไม่ให้ทะลุไปองค์ประกอบด้านหลัง */
+(function(){let film=null,eatUntil=0;
+ const mk=()=>{if(film)return;film=document.createElement('div');film.id='popFilm';film.setAttribute('aria-hidden','true');film.style.cssText='position:fixed;inset:0;z-index:26;background:transparent;touch-action:none;-webkit-tap-highlight-color:transparent';
+  film.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eatUntil=Date.now()+700;closePop()},{capture:true});
+  film.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()},{capture:true});
+  document.body.appendChild(film)};
+ const rm=()=>{film?.remove();film=null};
+ new MutationObserver(()=>{const open=pop.dataset.open==='true'&&!pop.hidden;open?mk():rm()}).observe(pop,{attributes:true,attributeFilter:['data-open','hidden']});
+ /* ตัวฟิล์มเองกลืน click ของนิ้วที่วางบนฟิล์ม แต่ pointerdown ปิดฟิล์มทันที click ที่ตามมาจึงตกลงองค์ประกอบด้านหลัง ต้องกลืนที่ระดับ document ด้วย */
+ document.addEventListener('click',e=>{if(Date.now()<eatUntil&&!e.target.closest('#pop')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
+})();
 addEventListener('scroll',closePop,true);addEventListener('resize',closePop);
 
 /* ===== MODULE: ui/patch — อัปเดต DOM เฉพาะส่วนที่เปลี่ยน: ของที่ไม่เปลี่ยนไม่ขยับ ของที่เปลี่ยนมี transition ของที่เพิ่มใหม่เท่านั้นที่เล่นอนิเมชั่นเข้า ===== */
