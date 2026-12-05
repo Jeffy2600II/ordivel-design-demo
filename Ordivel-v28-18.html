@@ -2476,22 +2476,18 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    60 ที่ตั้งก่อนหน้า + corner-shape:squircle ทำให้มุมจริงเล็กกว่าที่เห็น (squircle บีบมุมเหลือราวครึ่ง ถอดแล้ว) */
 
 /* ============ v28-18: ปลายเส้นวงแหวนโค้งมน (Master สั่ง "เส้นวิ่งต้องหัวโค้ง") ============
-   วงแหวนทั้งสองใช้ conic-gradient ซึ่งปลายตัดตรงโดยธรรมชาติ แก้โดยไม่แตะ JS/โมชั่น: คง conic-gradient และ --p เดิมทุกอย่าง (transition:--p ของ .ev-dial ใน v28-9 ยังอยู่)
-   แล้วซ้อน radial-gradient วงกลมเล็ก 2 จุดทับปลายเส้น: จุดเริ่ม (บนสุด) กับจุดปลาย (ตามมุม --p*3.6deg) สีเดียวกับเส้นที่เติม จึงเคลื่อนตาม --p อัตโนมัติ
-   จุดอยู่กึ่งกลางความหนาเส้น: รัศมีจากศูนย์กลาง = (R - t/2) ; พิกัด = 50% + (R-t/2)*sin(θ), 50% - (R-t/2)*cos(θ) ; ใช้ % ของกล่องให้ถูกทุกขนาด
-   ไม่รองรับ sin()/cos() -> @supports ไม่ผ่าน กลับเป็นปลายตัดตรงเดิม (ไม่พัง) เมื่อ --p = 0 ไม่วาดจุด (ตัวแปร --on ซ่อนจุดเมื่อไม่มีความคืบหน้า) */
+   วงแหวนใช้ conic-gradient ปลายตัดตรงโดยธรรมชาติ แก้โดยไม่แตะ JS/โมชั่น: คง conic-gradient และ --p เดิม (transition:--p ของ .ev-dial ใน v28-9 ยังอยู่)
+   แล้วซ้อน radial-gradient วงกลมเล็ก 2 จุดทับปลายเส้น (จุดเริ่มบนสุด + จุดปลายตามมุม --p*3.6deg) สีเดียวกับเส้น เคลื่อนตาม --p อัตโนมัติ
+   จุดอยู่กึ่งกลางความหนาเส้น: ระยะจากศูนย์กลาง k = W/2 - t/2 ; พิกัด = W/2 + k*sin(a), W/2 - k*cos(a)
+   (ลองใช้ cqw แล้วผิด: cqw อ้างอิง container บรรพบุรุษ = ทั้งหน้า 390 จุดจึงหลุดกล่อง จึงใช้ --w ที่กำหนดตรงๆ แทน)
+   ไม่รองรับ sin()/cos() -> @supports ไม่ผ่าน กลับเป็นปลายตัดตรงเดิม (ไม่พัง) */
 @supports (width:calc(sin(30deg)*1px)){
- /* .ev-dial: กล่องกว้าง W เส้นหนา 14px => R = W/2, จุดกึ่งกลางเส้นที่ R-7 ; ใช้หน่วย % : (R-7)/W = 0.5 - 7/W ; ใช้ calc กับ var(--w) ไม่ได้ จึงใช้ container query unit */
- .ev-dial{container-type:inline-size;--t:14;--a:calc(var(--p)*3.6deg);
-  --k:calc(50cqw - (var(--t) * .5px));
-  --ex:calc(50cqw + var(--k) * sin(var(--a)));--ey:calc(50cqw - var(--k) * cos(var(--a)));
-  --sx:50cqw;--sy:calc(50cqw - var(--k));
-  --cap:calc(var(--t) * .5px)}
- .ev-dial{background:
-   radial-gradient(circle at var(--ex) var(--ey),var(--c-accent) 0 var(--cap),transparent calc(var(--cap) + .5px)),
-   radial-gradient(circle at var(--sx) var(--sy),var(--c-accent) 0 var(--cap),transparent calc(var(--cap) + .5px)),
+ .ev-dial{--w:min(76vw,300px);width:var(--w);--t:14px;--a:calc(var(--p)*3.6deg);--h:calc(var(--w)/2);--k:calc(var(--h) - var(--t)/2);--r:calc(var(--t)/2);
+  background:
+   radial-gradient(circle at calc(var(--h) + var(--k)*sin(var(--a))) calc(var(--h) - var(--k)*cos(var(--a))),var(--c-accent) calc(var(--r) - .5px),transparent var(--r)),
+   radial-gradient(circle at var(--h) calc(var(--h) - var(--k)),var(--c-accent) calc(var(--r) - .5px),transparent var(--r)),
    conic-gradient(var(--c-accent) calc(var(--p)*1%),var(--c-line) 0)}
- .ev-dial[style*="--p:0;"],.ev-dial[style*="--p:0\""],.ev-dial[style$="--p:0"]{background:conic-gradient(var(--c-accent) 0%,var(--c-line) 0)}
+ .ev-dial[style*="--p:0;"],.ev-dial[style*="--p:0\""]{background:conic-gradient(var(--c-accent) 0%,var(--c-line) 0)}
 }
 </style>
 <div class="ev-app" id="app"></div>
