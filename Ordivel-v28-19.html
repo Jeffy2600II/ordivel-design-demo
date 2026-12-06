@@ -2619,6 +2619,17 @@ html[data-perf="lite"] .ev-tilebtn,html[data-perf="lite"] .ev-srg{transition-dur
 @media (prefers-reduced-motion:reduce){.ev-tilebtn{transition:transform var(--t-fast) var(--ease)}.ev-srg{transition:none}}
 /* (2) แก้ข้อบกพร่อง v18: motion สลับช่วงสถิติ (rise ตอน data-swap) ต้องเคารพโหมด lite */
 html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-card,html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-stat-grid{animation-duration:.2s!important}
+
+/* ============ v28-19: การ์ดรายการมาตรฐานเดียว (Master สั่ง 6 ธ.ค. "การ์ดรายการที่ค้างในหน้า today ความโค้งเท่ากับการ์ดรายการอื่น") ============
+   วัดแล้ว (v19 ก่อนแก้, 457px): .ev-tile 34 / .ev-nextrow 32 / .ev-list-item 32 / .ev-stile 24 (v18 ที่ผมออกแบบเองไม่ได้ปรับให้เท่า)
+   และแถว "ถัดไป" เป็นแถบเทาแบนไม่มีเงา ขณะที่การ์ดอื่นพื้นขาว+เงา ดูเป็นคนละภาษาในหน้าเดียวกัน
+   ตั้ง --r-item ที่เดียว (32 = ค่าที่แถวรายการ ปฏิทิน การ์ดแต่ละวัน ใช้อยู่ทั่วแอป ไม่ต้องไล่แก้ที่อื่น) ใช้กับสี่ชนิด; แถว "ถัดไป" ใช้พื้น --c-surface + เงา --shadow เดียวกับ .ev-tile
+   ไม่ใช้สีใหม่ ไม่มีโทนน้ำเงิน (ยังเป็นไปตามคำสั่งห้ามพื้นน้ำเงินแถว next). hero (.ev-sum) 34 คงไว้เพราะเป็นการ์ดใหญ่คนละลำดับชั้น */
+:root{--r-item:32px}
+/* ต้นเหตุที่ .ev-tile ยังเป็น 34: กฎ ".ev-tile, .ev-card.ev-sum, .ev-card[data-tone=ink]{var(--r-card-lg)!important}" จับคู่ tile กับ hero ในกลุ่มเดียวกัน (hero คงไว้ 34) ต้องใช้ !important เพื่อแยกเฉพาะ tile */
+.ev-nextrow,.ev-list-item,.ev-stile{border-radius:var(--r-item)}
+.ev-tile{border-radius:var(--r-item)!important}
+.ev-nextrow{background:var(--c-surface)!important;box-shadow:var(--shadow)!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
