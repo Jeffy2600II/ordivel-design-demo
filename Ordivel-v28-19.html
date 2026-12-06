@@ -2639,6 +2639,13 @@ html[data-perf="lite"][data-settled] #app[data-swap][data-view="stats"] main.ev-
    แก้: กฎ v18 จำกัดเฉพาะหน้าสถิติและไม่จับ hero; กฎหน้าวันนี้จับเฉพาะรายการ ไม่แตะ hero (นุ่มอยู่แล้วด้วย data-count/แถบ) */
 html[data-settled] #app[data-swap][data-view="today"] main.ev-main>.ev-nextrow,html[data-settled] #app[data-swap][data-view="today"] main.ev-main>section:not(.ev-sum):not(.ev-hero){animation:rise .38s var(--ease) both!important}
 html[data-perf="lite"][data-settled] #app[data-swap][data-view="today"] main.ev-main>.ev-nextrow,html[data-perf="lite"][data-settled] #app[data-swap][data-view="today"] main.ev-main>section:not(.ev-sum):not(.ev-hero){animation-duration:.2s!important}
+
+/* ============ v28-19 MOTION: ปุ่ม "จบและบันทึก" ในหน้าจับเวลา ============
+   วัด (timerprobe4, 457px): กดเริ่ม ปุ่มหลักนิ่งที่ (229,541) ตลอด (ตรงกฎ "ปุ่ม play/stop กลางนิ่ง" ไม่แตะ) แต่ปุ่มจบโผล่เต็มขนาดในเฟรมเดียว (53 เฟรม opacity 1 scale 1 ไม่มีค่ากลาง)
+   ใช้ keyframe pop เดิมของแอป (@keyframes pop บรรทัด 625 ที่ .ev-check/.ev-tilebtn ใช้) เล่นเฉพาะปุ่มที่ 2 ใน .ev-focus-actions เมื่อ page มี data-fin; lite/reduced-motion ผูกคู่ */
+.ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation:pop .45s var(--spring) both!important}
+html[data-perf="lite"] .ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation-duration:.2s!important}
+@media (prefers-reduced-motion:reduce){.ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation:none!important}}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -3135,7 +3142,10 @@ function focusBody(it){const mine=TM&&TM.id==it.id,run=mine&&!!TM.startedAt,ms=m
  <p class="ev-sub">เวลายังนับต่อแม้ปิดแอป เพราะระบบบันทึกเวลาเริ่มไว้</p></div>`}
 function openFocus(id){const it=find(id);if(!it)return;if(TM&&TM.id!=id){toast('มีตัวจับเวลาอื่นทำงานอยู่ กรุณาหยุดก่อนเริ่มอันใหม่');return openFocus(TM.id)}
  if(focusId!==null){const p=pageOf('focus');if(p)patch(p,focusBody(it));return}focusId=id;openPage(focusBody(it),()=>{focusId=null;updateLive()},'focus')}
-const refreshFocus=()=>{const it=find(focusId),p=pageOf('focus');if(it&&p)patch(p,focusBody(it))};
+const refreshFocus=()=>{const it=find(focusId),p=pageOf('focus');if(!it||!p)return;
+ /* v28-19: ปุ่ม "จบและบันทึก" โผล่ปุบปับ (วัด 53 เฟรม opacity 1 scale 1 คงที่) ตั้งธง data-fin เมื่อจำนวนปุ่มเพิ่ม ให้ pop เฉพาะปุ่มใหม่ ปุ่มหลักกลางนิ่งตามกฎ (cx/cy คงที่ 229,541) */
+ const fa=p.querySelector('.ev-focus-actions'),before=fa?fa.children.length:0;patch(p,focusBody(it));
+ const fa2=p.querySelector('.ev-focus-actions');if(fa2&&fa2.children.length>before&&before>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches){p.dataset.fin='1';clearTimeout(p._finT);p._finT=setTimeout(()=>{delete p.dataset.fin},620)}};
 function updateLive(){const l=$('live'),it=TM&&find(TM.id);if(!it||focusId!==null){l.dataset.show='false';return}l.dataset.show='true';l.dataset.run=String(!!TM.startedAt);l.dataset.id=it.id;
  l.innerHTML=`<i></i><span>${TM.startedAt?'กำลังจับเวลา':'หยุดชั่วคราว'} · ${esc(it.title)}</span><b>${fmtClock(tmMs())}</b>`}
 function tick(){if(!TM)return;const it=find(TM.id);if(!it){TM=null;saveTM();return updateLive()}
