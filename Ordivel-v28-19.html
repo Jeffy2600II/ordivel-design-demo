@@ -2663,6 +2663,10 @@ html[data-perf="lite"] .ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-r
 /* v28-19: แคปซูลหลังไอคอนแท็บที่เลือก ยังเป็น accent-soft (237,241,254) เป็นพื้นน้ำเงินอ่อนตัวสุดท้ายที่เหลือทั้งแอป (สแกน bluebg 2 ธีม; โหมดมืดสะอาดอยู่แล้ว)
    คำสั่งถาวรของ Master "ห้ามพื้นน้ำเงินอ่อน ใช้เทากลาง" ครอบคลุมตรงๆ จึงเปลี่ยนเป็นโทเคนเทากลางเดิม; แท็บที่เลือกยังแยกได้จากแคปซูลเทา + ไอคอนสีหลัก + ป้ายชื่อ */
 .ev-nav button[aria-current="page"] .pill{background:var(--c-fill-neutral)}
+
+/* v28-19: ป้ายตัวเลข "ค้างอยู่ 1" เป็นกล่องแดงอ่อน 8x20 padding 0 รัศมี 0 (วัด countbadge) ต้นเหตุ: v28 บรรทัด 1484 รีเซ็ต .ev-sec-head .cnt เป็น padding:0 background:none (ตั้งใจให้ตัวเลขทั่วไปเป็นตัวเลขเทาเฉยๆ)
+   แต่ [data-late] ยังได้พื้นแดงอ่อนจาก 1352 โดยไม่มีระยะ/รัศมี; คืนแคปซูลเฉพาะป้ายค้างตัวเดียว (สีเดิม --c-danger-soft ไม่เพิ่มสี) ป้ายตัวเลขทั่วไปไม่แตะ */
+.ev-sec-head .cnt[data-late],.ev-group .cnt[data-late]{min-width:24px;height:24px;padding:0 8px;border-radius:var(--r-pill);display:inline-grid;place-items:center;font-size:12px;font-weight:700;margin-left:6px}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
