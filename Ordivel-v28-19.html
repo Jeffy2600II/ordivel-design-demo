@@ -2652,6 +2652,17 @@ html[data-perf="lite"] .ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-r
    ปรับเป็น --fs-md (15 = ขั้นสเกลที่มีอยู่แล้ว) น้ำหนัก 700 ให้หัวข้อเป็นตัวนำ; สีเดิม (ไม่แตะโทเคนสี); ตัวเลขจำนวนข้างหัวข้อคงเทาเดิม */
 /* ต้นเหตุที่กฎแรกไม่ติด: ".ev-group, .ev-sec-head h2 {14px w600}" ชนะ (วัดจากรายชื่อกฎที่ตรง element) ใช้ !important เฉพาะสองคุณสมบัตินี้ */
 .ev-group{font-size:var(--fs-md)!important;font-weight:700!important;letter-spacing:-.1px}
+
+/* ============ v28-19: พื้นน้ำเงินอ่อนที่ยังหลงเหลือ (Master สั่ง "ห้ามพื้นน้ำเงินอ่อน ใช้เทากลาง") ============
+   สแกนทั้งแอป 2 ธีม (bluebg): .ev-use2-ic (ไอคอนผู้ช่วย AI หน้าตั้งค่า) 237,241,254 และ .ev-stile i (ไอคอนช่องสถิติ) ยังเป็น --c-accent-soft
+   ใช้โทเคนเดิม --c-fill-neutral (ไม่สร้างสีใหม่) ตัวอักษร/ไอคอนยังเป็นสีหลักเดิม; สถานะใกล้เต็ม/เต็ม (เหลือง/แดง) ของ .ev-use2 คงเดิมเพราะสื่อความหมาย */
+.ev-use2-ic,.ev-use2[data-st="low"] .ev-use2-ic{background:var(--c-fill-neutral)}
+.ev-use2[data-st="out"] .ev-use2-ic{background:var(--c-danger-soft);color:var(--c-danger-text)}
+.ev-stat-grid>.ev-stile:nth-child(n) i{background:var(--c-fill-neutral)}
+
+/* v28-19: แคปซูลหลังไอคอนแท็บที่เลือก ยังเป็น accent-soft (237,241,254) เป็นพื้นน้ำเงินอ่อนตัวสุดท้ายที่เหลือทั้งแอป (สแกน bluebg 2 ธีม; โหมดมืดสะอาดอยู่แล้ว)
+   คำสั่งถาวรของ Master "ห้ามพื้นน้ำเงินอ่อน ใช้เทากลาง" ครอบคลุมตรงๆ จึงเปลี่ยนเป็นโทเคนเทากลางเดิม; แท็บที่เลือกยังแยกได้จากแคปซูลเทา + ไอคอนสีหลัก + ป้ายชื่อ */
+.ev-nav button[aria-current="page"] .pill{background:var(--c-fill-neutral)}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
