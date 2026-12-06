@@ -2618,7 +2618,7 @@ html[data-settled] #app[data-swap][data-view="stats"] main.ev-main>.ev-card:not(
 html[data-perf="lite"] .ev-tilebtn,html[data-perf="lite"] .ev-srg{transition-duration:.18s,.2s}
 @media (prefers-reduced-motion:reduce){.ev-tilebtn{transition:transform var(--t-fast) var(--ease)}.ev-srg{transition:none}}
 /* (2) แก้ข้อบกพร่อง v18: motion สลับช่วงสถิติ (rise ตอน data-swap) ต้องเคารพโหมด lite */
-html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-card,html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-stat-grid{animation-duration:.2s!important}
+html[data-perf="lite"][data-settled] #app[data-swap][data-view="stats"] main.ev-main>.ev-card:not(.ev-hero),html[data-perf="lite"][data-settled] #app[data-swap][data-view="stats"] main.ev-main>.ev-stat-grid{animation-duration:.2s!important}
 
 /* ============ v28-19: การ์ดรายการมาตรฐานเดียว (Master สั่ง 6 ธ.ค. "การ์ดรายการที่ค้างในหน้า today ความโค้งเท่ากับการ์ดรายการอื่น") ============
    วัดแล้ว (v19 ก่อนแก้, 457px): .ev-tile 34 / .ev-nextrow 32 / .ev-list-item 32 / .ev-stile 24 (v18 ที่ผมออกแบบเองไม่ได้ปรับให้เท่า)
@@ -2638,7 +2638,7 @@ html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-card,html[
 /* ผลข้างเคียงที่ผมสร้างเอง (วัดจากภาพ 4 เฟรม): ธง data-swap เดียวกันทำให้กฎ v18 .ev-card จับ hero ด้วย hero วาบเป็นฟ้าซีด (โปร่ง 4%) ขัดคำสั่งห้ามพื้นน้ำเงินอ่อน
    แก้: กฎ v18 จำกัดเฉพาะหน้าสถิติและไม่จับ hero; กฎหน้าวันนี้จับเฉพาะรายการ ไม่แตะ hero (นุ่มอยู่แล้วด้วย data-count/แถบ) */
 html[data-settled] #app[data-swap][data-view="today"] main.ev-main>.ev-nextrow,html[data-settled] #app[data-swap][data-view="today"] main.ev-main>section:not(.ev-sum):not(.ev-hero){animation:rise .38s var(--ease) both!important}
-html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>*:not(.ev-sum):not(.ev-hero){animation-duration:.2s!important}
+html[data-perf="lite"][data-settled] #app[data-swap][data-view="today"] main.ev-main>.ev-nextrow,html[data-perf="lite"][data-settled] #app[data-swap][data-view="today"] main.ev-main>section:not(.ev-sum):not(.ev-hero){animation-duration:.2s!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
