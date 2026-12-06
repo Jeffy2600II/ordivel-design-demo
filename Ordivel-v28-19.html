@@ -2646,6 +2646,12 @@ html[data-perf="lite"][data-settled] #app[data-swap][data-view="today"] main.ev-
 .ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation:pop .45s var(--spring) both!important}
 html[data-perf="lite"] .ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation-duration:.2s!important}
 @media (prefers-reduced-motion:reduce){.ev-page[data-fin] .ev-focus-actions>*:nth-child(2) .ev-round{animation:none!important}}
+
+/* ============ v28-19: ลำดับชั้นหัวข้อกลุ่ม (Master สั่ง "ออกแบบให้หนักแน่นขึ้นแต่ยังโล่ง คุมขนาดตัวอักษร") ============
+   วัด (457px ขนาดจริง): หัวข้อกลุ่ม .ev-group 14px w600 เล็กกว่าชื่อรายการ 15px ที่อยู่ใต้มัน ลำดับชั้นกลับหัว ตาอ่านชื่อรายการก่อนหัวข้อ
+   ปรับเป็น --fs-md (15 = ขั้นสเกลที่มีอยู่แล้ว) น้ำหนัก 700 ให้หัวข้อเป็นตัวนำ; สีเดิม (ไม่แตะโทเคนสี); ตัวเลขจำนวนข้างหัวข้อคงเทาเดิม */
+/* ต้นเหตุที่กฎแรกไม่ติด: ".ev-group, .ev-sec-head h2 {14px w600}" ชนะ (วัดจากรายชื่อกฎที่ตรง element) ใช้ !important เฉพาะสองคุณสมบัตินี้ */
+.ev-group{font-size:var(--fs-md)!important;font-weight:700!important;letter-spacing:-.1px}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
