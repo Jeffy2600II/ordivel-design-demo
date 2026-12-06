@@ -2595,7 +2595,7 @@ button[data-act="dec"],button[data-act="inc"]:not(.ev-tilebtn){background-color:
    วัดแล้ว: เดิมเนื้อหาเปลี่ยนทันที (opacity คงที่ 1, ความสูงกริดคงที่) ต้นเหตุ: html[data-settled] ... {animation:none!important} (บรรทัด 750) ปิดอนิเมชันเข้าหลังเปิดแอปเสร็จ
    ไม่ปลดกฎนั้น (จะกะพริบทุก re-render เช่นกดติ๊ก) เล่นเฉพาะเมื่อ #app มี data-swap (ตั้งโดย action period 520ms) ใช้ keyframe rise และเส้นโค้ง --ease เดิมของแอป ไม่สร้างใหม่
    ครอบเฉพาะเนื้อหาใต้แถบสลับ ไม่แตะแถบสลับเอง (ไม่ให้ปุ่มที่เพิ่งกดกะพริบ) */
-html[data-settled] #app[data-swap] main.ev-main>.ev-card,html[data-settled] #app[data-swap] main.ev-main>.ev-stat-grid{animation:rise .38s var(--ease) both!important}
+html[data-settled] #app[data-swap][data-view="stats"] main.ev-main>.ev-card:not(.ev-hero),html[data-settled] #app[data-swap][data-view="stats"] main.ev-main>.ev-stat-grid{animation:rise .38s var(--ease) both!important}
 @media (prefers-reduced-motion:reduce){html[data-settled] #app[data-swap] main.ev-main>*{animation:none!important}}
 
 /* ============ v28-19: สเกลตัวอักษรคุมเป็นระบบเดียว (Master สั่ง "ขนาดตัวอักษรคุมให้ดีขึ้น") ============
@@ -2630,6 +2630,15 @@ html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>.ev-card,html[
 .ev-nextrow,.ev-list-item,.ev-stile{border-radius:var(--r-item)}
 .ev-tile{border-radius:var(--r-item)!important}
 .ev-nextrow{background:var(--c-surface)!important;box-shadow:var(--shadow)!important}
+
+/* ============ v28-19 MOTION: เลือกวันในแถบสัปดาห์ / กดปุ่มวันนี้ ============
+   วัด (gapweek, 457px): เลือกวันอื่นเปลี่ยน 64 องค์ประกอบ hero นุ่มอยู่แล้ว (9-10 สถานะ) แต่เนื้อหารายการด้านล่าง (แถวถัดไป การ์ดกิจวัตร วงแหวน ข้อความ) เปลี่ยนในเฟรมเดียว
+   ต้นเหตุ: เลือกวันเข้าทาง patch (morphdom) + data-settled ปิดอนิเมชันเข้า เล่น rise เฉพาะเมื่อ #app มี data-swap (ตั้งโดย swapFlag 520ms) ใช้ rise/--ease เดิม ไม่แตะ hero
+   ลูกศรสัปดาห์: มี motion อยู่แล้ว (กฎ v9 wkL/wkR บน .ev-week) ตัวตรวจรอบก่อนไม่เห็นเพราะอยู่นอก main ไม่แก้ */
+/* ผลข้างเคียงที่ผมสร้างเอง (วัดจากภาพ 4 เฟรม): ธง data-swap เดียวกันทำให้กฎ v18 .ev-card จับ hero ด้วย hero วาบเป็นฟ้าซีด (โปร่ง 4%) ขัดคำสั่งห้ามพื้นน้ำเงินอ่อน
+   แก้: กฎ v18 จำกัดเฉพาะหน้าสถิติและไม่จับ hero; กฎหน้าวันนี้จับเฉพาะรายการ ไม่แตะ hero (นุ่มอยู่แล้วด้วย data-count/แถบ) */
+html[data-settled] #app[data-swap][data-view="today"] main.ev-main>.ev-nextrow,html[data-settled] #app[data-swap][data-view="today"] main.ev-main>section:not(.ev-sum):not(.ev-hero){animation:rise .38s var(--ease) both!important}
+html[data-perf="lite"][data-settled] #app[data-swap] main.ev-main>*:not(.ev-sum):not(.ev-hero){animation-duration:.2s!important}
 </style>
 <div class="ev-app" id="app"></div>
 <button class="ev-live" id="live" data-show="false" aria-label="เปิดหน้าจับเวลา"></button>
@@ -3451,10 +3460,12 @@ function itemMenu(it,ds){const id=it.id,can=tracked(it)&&occursOn(it,ds)&&!isFut
  if(can&&skipped(it,ds))out.push({act:'m-unskip',id:k,icon:'x',label:'ยกเลิกการข้าม'});
  out.push('-',{act:'m-delask',id,icon:'trash',label:'ลบ',tone:'danger'});return out}
 function promptRename(id){const c=CH.list.find(x=>x.id==id);if(!c)return;openDialog(`<h3>เปลี่ยนชื่อแชท</h3><form id="renameForm" data-id="${id}" class="ev-form" novalidate><input class="ev-input" name="rname" value="${esc(c.title)}" maxlength="40" placeholder="ชื่อแชท" aria-label="ชื่อแชท" autofocus><div class="ev-dlg-actions" style="margin-top:0"><button type="button" class="ev-btn-ghost" data-act="close">ยกเลิก</button><button type="submit" class="ev-btn-primary">บันทึก</button></div></form>`);setTimeout(()=>dialog.querySelector('[name=rname]')?.select(),90)}
+/* v28-19: ธง data-swap ชั่วคราว (v18 ทำเฉพาะ action period) ใช้ร่วมกับ date/today: กฎ data-settled ปิดอนิเมชันเข้าตอน re-render ปกติ จึงเจาะเฉพาะจังหวะสลับเนื้อหาหลักที่ผู้ใช้สั่ง */
+function swapFlag(){const a=document.getElementById('app');if(a&&!matchMedia('(prefers-reduced-motion:reduce)').matches){a.dataset.swap='1';clearTimeout(a._swT);a._swT=setTimeout(()=>{delete a.dataset.swap},520)}}
 const ACTIONS={
  check:(id,el)=>{const it=find(id),d=date(el);if(!it||isFuture(d))return;UI.pop=isDone(it,d)?null:it.id;commit('',()=>{it.log[d]=isDone(it,d)?0:target(it)},true);haptic();UI.pop=null;return NR},
  inc:(id,el)=>bump(id,1,date(el)),dec:(id,el)=>bump(id,-1,date(el)),
- date:id=>{UI.date=id},type:id=>{UI.type=id},cday:id=>{UI.cday=+id},
+ date:id=>{if(UI.date!==id)swapFlag();UI.date=id},type:id=>{UI.type=id},cday:id=>{UI.cday=+id},
  add:()=>{haptic();openForm(null);return NR},
  dtype:id=>{D={...newDraft(id),title:D.title,fromType:true};renderForm();return NR},
  dback:()=>{D.step='type';renderForm();return NR},
@@ -3488,10 +3499,10 @@ const ACTIONS={
  'add-type':id=>{haptic();openForm(id);return NR},
  'h-task':id=>hApply(it=>{it.log[it.start]=id==='1'?1:0}),
  'cal-prev':()=>calMove(-1),'cal-next':()=>calMove(1),
- period:id=>{UI.period=id;/* v28-18: เล่น rise เฉพาะตอนสลับช่วง (กฎ data-settled ปิดอนิเมชันเข้าตอน re-render ปกติ ต้องไม่ปลดทั้งหมด) */const a=document.getElementById('app');if(a&&!matchMedia('(prefers-reduced-motion:reduce)').matches){a.dataset.swap='1';clearTimeout(a._swT);a._swT=setTimeout(()=>{delete a.dataset.swap},520)}},
+ period:id=>{UI.period=id;swapFlag()},
  'cal-view':id=>{UI.calView=id;UI.calDate=parse(UI.calSel);return},
  'cal-nav':id=>{FCS.main?.[id]?.();return NR},
- wk:id=>{UI.weekOff+=+id;UI.weekDir=+id},today:()=>{UI.date=TODAY;UI.weekOff=0},
+ wk:id=>{UI.weekOff+=+id;UI.weekDir=+id},today:()=>{if(UI.date!==TODAY)swapFlag();UI.date=TODAY;UI.weekOff=0},
  retry:()=>{boot();return NR},
  'seed-demo':()=>{commit('',()=>{S.items=seed().items},true);return NR},
  'au-go':id=>{stopCool();UI.auth.screen=id;renderAuthRoot();return NR},
