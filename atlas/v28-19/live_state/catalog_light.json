@@ -1,0 +1,52 @@
+{
+ ".ev-live": {
+  "w": 264,
+  "h": 48,
+  "x": 97,
+  "y": 840,
+  "computed": {
+   "fs": "14px",
+   "fw": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(11, 15, 30)",
+   "r": "999px",
+   "pad": "0px 18px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-live",
+    "declared": "var(--c-bg)"
+   },
+   "background-color": {
+    "rule": ".ev-live",
+    "declared": "var(--c-text)"
+   },
+   "border-radius": {
+    "rule": ".ev-live",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-live",
+    "declared": "0px 18px"
+   },
+   "height": {
+    "rule": ".ev-live",
+    "declared": "48px"
+   },
+   "box-shadow": {
+    "rule": ".ev-live",
+    "declared": "var(--shadow-float)"
+   }
+  },
+  "tag": "button",
+  "text": "กำลังจับเวลา · อ่านหนังสือ00:0"
+ }
+}

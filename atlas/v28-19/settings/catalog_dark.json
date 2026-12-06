@@ -1,0 +1,1100 @@
+{
+ ".ev-icon": {
+  "w": 17,
+  "h": 17,
+  "x": 58,
+  "y": 154,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(169, 184, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-use2-ic"
+   },
+   "height": {
+    "rule": ".ev-badge svg, .ev-mrow > i svg, .ev-stile i svg, .ev-use2-ic svg",
+    "declared": "17px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-page-scroll": {
+  "w": 457,
+  "h": 2035,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "8px 20px 40px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-page-scroll",
+    "declared": "var(--s1) var(--s2) calc(var(--s4) + env(safe-area-inset-bot"
+   }
+  },
+  "tag": "div",
+  "text": "ททดสอบt@test.devGoogle ผู้ช่วย"
+ },
+ ".ev-card": {
+  "w": 417,
+  "h": 92,
+  "x": 20,
+  "y": 8,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "32px",
+   "pad": "18px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-card, .ev-sect, .ev-set, .ev-hero, .ev-fc-wrap",
+    "declared": "var(--r-xl)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card.ev-row",
+    "declared": "18px 20px"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ททดสอบt@test.devGoogle"
+ },
+ ".ev-row": {
+  "w": 417,
+  "h": 92,
+  "x": 20,
+  "y": 8,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "32px",
+   "pad": "18px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-card, .ev-sect, .ev-set, .ev-hero, .ev-fc-wrap",
+    "declared": "var(--r-xl)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card.ev-row",
+    "declared": "18px 20px"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ททดสอบt@test.devGoogle"
+ },
+ ".ev-avatar": {
+  "w": 56,
+  "h": 56,
+  "x": 40,
+  "y": 26,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "22.4px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-avatar",
+    "declared": "calc(var(--sz,42px)*.4)"
+   },
+   "font-weight": {
+    "rule": ".ev-avatar",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-avatar",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-avatar",
+    "declared": "var(--av,var(--c-accent))"
+   },
+   "border-radius": {
+    "rule": ".ev-avatar",
+    "declared": "var(--r-pill)"
+   },
+   "height": {
+    "rule": ".ev-avatar",
+    "declared": "var(--sz,42px)"
+   },
+   "box-shadow": {
+    "rule": ".ev-card.ev-row .ev-avatar",
+    "declared": "0 0 0 4px var(--c-accent-soft)"
+   }
+  },
+  "tag": "span",
+  "text": "ท"
+ },
+ ".ev-sub": {
+  "w": 205,
+  "h": 20,
+  "x": 110,
+  "y": 56,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-sub",
+    "declared": "var(--fs-sm)"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-sub",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "p",
+  "text": "t@test.dev"
+ },
+ ".ev-chip": {
+  "w": 88,
+  "h": 28,
+  "x": 329,
+  "y": 40,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgb(36, 36, 36)",
+   "r": "999px",
+   "pad": "5px 13px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-chip",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-chip",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-chip",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-chip",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-chip",
+    "declared": "5px 13px"
+   }
+  },
+  "tag": "span",
+  "text": "Google"
+ },
+ ".ev-chip-g": {
+  "w": 88,
+  "h": 28,
+  "x": 329,
+  "y": 40,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgb(36, 36, 36)",
+   "r": "999px",
+   "pad": "5px 13px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-chip",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-chip",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-chip",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-chip",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-chip",
+    "declared": "5px 13px"
+   }
+  },
+  "tag": "span",
+  "text": "Google"
+ },
+ ".ev-use2": {
+  "w": 369,
+  "h": 208,
+  "x": 44,
+  "y": 140,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ผู้ช่วย AIวันนี้ถามได้อีก 34 ค"
+ },
+ ".ev-in": {
+  "w": 369,
+  "h": 208,
+  "x": 44,
+  "y": 140,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ผู้ช่วย AIวันนี้ถามได้อีก 34 ค"
+ },
+ ".ev-use2-top": {
+  "w": 369,
+  "h": 44,
+  "x": 44,
+  "y": 140,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ผู้ช่วย AIวันนี้ถามได้อีก 34 ค"
+ },
+ ".ev-use2-ic": {
+  "w": 44,
+  "h": 44,
+  "x": 44,
+  "y": 140,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(169, 184, 255)",
+   "bg": "rgb(36, 36, 36)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-use2-ic, .ev-use2[data-st=\"low\"] .ev-use2-ic",
+    "declared": "var(--c-accent-text)"
+   },
+   "background-color": {
+    "rule": ".ev-use2-ic, .ev-use2[data-st=\"low\"] .ev-use2-ic",
+    "declared": "var(--c-fill-neutral)"
+   },
+   "border-radius": {
+    "rule": ".ev-use2-ic",
+    "declared": "50%"
+   },
+   "height": {
+    "rule": ".ev-use2-ic",
+    "declared": "44px"
+   }
+  },
+  "tag": "i",
+  "text": ""
+ },
+ ".ev-use2-row": {
+  "w": 369,
+  "h": 20,
+  "x": 44,
+  "y": 204,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-use2-row",
+    "declared": "13px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-use2-row",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "div",
+  "text": "ถามไปแล้ว6/40 ครั้ง"
+ },
+ ".ev-bar": {
+  "w": 369,
+  "h": 10,
+  "x": 44,
+  "y": 232,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(30, 32, 41)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "var(--c-fill)"
+   },
+   "border-radius": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "999px"
+   },
+   "height": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "10px"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-bar-lg": {
+  "w": 369,
+  "h": 10,
+  "x": 44,
+  "y": 232,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(30, 32, 41)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "var(--c-fill)"
+   },
+   "border-radius": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "999px"
+   },
+   "height": {
+    "rule": ".ev-use2 .ev-bar",
+    "declared": "10px"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-use2-note": {
+  "w": 369,
+  "h": 39,
+  "x": 44,
+  "y": 309,
+  "computed": {
+   "fs": "12.5px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgb(36, 36, 36)",
+   "r": "999px",
+   "pad": "10px 14px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-use2-note",
+    "declared": "12.5px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-use2-note",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-use2-note",
+    "declared": "999px"
+   },
+   "padding": {
+    "rule": ".ev-use2-note",
+    "declared": "10px 14px"
+   }
+  },
+  "tag": "p",
+  "text": "รีเซ็ตทุกเที่ยงคืน · อีก 12 ชม"
+ },
+ ".ev-seg": {
+  "w": 369,
+  "h": 44,
+  "x": 44,
+  "y": 470,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(36, 36, 36)",
+   "r": "999px",
+   "pad": "4px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-seg, .ev-link-btn, .ev-badge, .ev-legend, .ev-sect .ev-seg, .ev-se",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-seg",
+    "declared": "999px"
+   },
+   "padding": {
+    "rule": ".ev-seg",
+    "declared": "4px"
+   }
+  },
+  "tag": "div",
+  "text": "ปกติใกล้เต็มเต็มแล้วระบบเต็ม"
+ },
+ ".ev-group": {
+  "w": 409,
+  "h": 51,
+  "x": 24,
+  "y": 554,
+  "computed": {
+   "fs": "15px",
+   "fw": "700",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "22px 0px 6px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-group",
+    "declared": "var(--fs-md)",
+    "important": true
+   },
+   "font-weight": {
+    "rule": ".ev-group",
+    "declared": "700",
+    "important": true
+   },
+   "color": {
+    "rule": ".ev-group",
+    "declared": "var(--c-text)"
+   },
+   "padding": {
+    "rule": ".ev-group",
+    "declared": "22px 0px 6px"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   }
+  },
+  "tag": "h2",
+  "text": "การแสดงผล"
+ },
+ ".ev-stat": {
+  "w": 369,
+  "h": 44,
+  "x": 44,
+  "y": 1019,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "การแจ้งเตือนเปิดได้ที่การตั้งค"
+ },
+ ".ev-mlist": {
+  "w": 417,
+  "h": 244,
+  "x": 20,
+  "y": 1223,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   }
+  },
+  "tag": "div",
+  "text": "ดาวน์โหลดไฟล์สำรองบันทึกข้อมูล"
+ },
+ ".ev-mrow": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 1223,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "32px",
+   "pad": "14px 18px 14px 14px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "font-weight": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "color": {
+    "rule": ".ev-mrow",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-mrow",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-group + ul)",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-mrow",
+    "declared": "14px 18px 14px 14px"
+   },
+   "box-shadow": {
+    "rule": ".ev-card, .ev-stile, .ev-tile, .ev-mrow, .ev-set, .ev-sect",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "button",
+  "text": "ดาวน์โหลดไฟล์สำรองบันทึกข้อมูล"
+ },
+ ".ev-hint": {
+  "w": 409,
+  "h": 20,
+  "x": 24,
+  "y": 1477,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hint",
+    "declared": "13px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-hint",
+    "declared": "var(--c-muted)"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   }
+  },
+  "tag": "p",
+  "text": "ข้อมูลเก็บในเครื่องนี้เท่านั้น"
+ },
+ ".ev-hint-pad": {
+  "w": 409,
+  "h": 20,
+  "x": 24,
+  "y": 1477,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hint",
+    "declared": "13px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-hint",
+    "declared": "var(--c-muted)"
+   },
+   "height": {
+    "rule": ".ev-page-scroll > *",
+    "declared": "auto"
+   }
+  },
+  "tag": "p",
+  "text": "ข้อมูลเก็บในเครื่องนี้เท่านั้น"
+ },
+ ".ev-use2[data-st=\"ok\"]": {
+  "w": 369,
+  "h": 208,
+  "x": 44,
+  "y": 140,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ผู้ช่วย AIวันนี้ถามได้อีก 34 ค"
+ },
+ ".ev-chip[data-state=\"done\"]": {
+  "w": 49,
+  "h": 28,
+  "x": 364,
+  "y": 148,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(91, 224, 168)",
+   "bg": "rgba(24, 166, 106, 0.14)",
+   "r": "999px",
+   "pad": "5px 13px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-chip",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-chip",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-chip[data-state=\"done\"], .ev-pct[data-lv=\"hi\"], .fc .fc-event.ev-f",
+    "declared": "var(--c-ok-text)"
+   },
+   "background-color": {
+    "rule": ".ev-chip[data-state=\"done\"]",
+    "declared": "rgba(24, 166, 106, 0.14)"
+   },
+   "background-image": {
+    "rule": ".ev-chip[data-state=\"done\"]",
+    "declared": "initial"
+   },
+   "border-radius": {
+    "rule": ".ev-chip",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-chip",
+    "declared": "5px 13px"
+   }
+  },
+  "tag": "span",
+  "text": "ปกติ"
+ },
+ ".ev-chip[data-state=\"\"]": {
+  "w": 67,
+  "h": 28,
+  "x": 346,
+  "y": 1027,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgb(30, 32, 41)",
+   "r": "999px",
+   "pad": "5px 13px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-chip",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-chip",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-chip",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-chip",
+    "declared": "var(--c-fill)"
+   },
+   "border-radius": {
+    "rule": ".ev-chip",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-chip",
+    "declared": "5px 13px"
+   }
+  },
+  "tag": "span",
+  "text": "ถูกปิดไว้"
+ },
+ ".ev-mrow[data-tone=\"\"]": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 1223,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "32px",
+   "pad": "14px 18px 14px 14px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "font-weight": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "color": {
+    "rule": ".ev-mrow",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-mrow",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-group + ul)",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-mrow",
+    "declared": "14px 18px 14px 14px"
+   },
+   "box-shadow": {
+    "rule": ".ev-card, .ev-stile, .ev-tile, .ev-mrow, .ev-set, .ev-sect",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "button",
+  "text": "ดาวน์โหลดไฟล์สำรองบันทึกข้อมูล"
+ },
+ ".ev-mrow[data-tone=\"danger\"]": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 1395,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 107, 112)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "32px",
+   "pad": "14px 18px 14px 14px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "font-weight": {
+    "rule": ".ev-mrow",
+    "declared": "inherit"
+   },
+   "color": {
+    "rule": ".ev-mrow[data-tone=\"danger\"]",
+    "declared": "var(--c-danger)"
+   },
+   "background-color": {
+    "rule": ".ev-mrow",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-group + ul)",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-mrow",
+    "declared": "14px 18px 14px 14px"
+   },
+   "box-shadow": {
+    "rule": ".ev-card, .ev-stile, .ev-tile, .ev-mrow, .ev-set, .ev-sect",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "button",
+  "text": "รีเซ็ตข้อมูลกลับเป็นข้อมูลตัวอ"
+ }
+}

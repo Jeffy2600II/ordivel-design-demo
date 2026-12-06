@@ -1,0 +1,6358 @@
+{
+ "ev-avatar": {
+  "creators": [
+   {
+    "fn": "avatarHTML",
+    "count": 1,
+    "fn_chars": 359,
+    "fn_start_line": 2808
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "avatarHTML",
+    "line": 2809,
+    "ctx": "{esc(p.name||'โปรไฟล์')}\"`;  return `<${tag} class=\"ev-avatar\"${a} style=\"--av:${p.bg}${o.size?`;--s"
+   }
+  ]
+ },
+ "ev-toast-ic": {
+  "creators": [
+   {
+    "fn": "toast",
+    "count": 1,
+    "fn_chars": 484,
+    "fn_start_line": 2849
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "toast",
+    "line": 2850,
+    "ctx": "ataset.kind=kind||'ok';toastEl.innerHTML=`<i class=\"ev-toast-ic\">${icon(kind==='error'?'bell':'check"
+   }
+  ]
+ },
+ "ev-rel": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": ".length); const relHTML=(r,first)=>`<article class=\"ev-rel\" data-first=\"${first}\"><div class=\"ev-rel"
+   }
+  ]
+ },
+ "ev-rel-meta": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   },
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": "le class=\"ev-rel\" data-first=\"${first}\"><div class=\"ev-rel-meta\"><span class=\"ev-rel-ver\">${esc(r.ve"
+   },
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "seen===APP_VERSION)return;  openDialog(`<div class=\"ev-rel-meta\"><span class=\"ev-rel-ver\">${esc(RELE"
+   }
+  ]
+ },
+ "ev-rel-ver": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   },
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": "st=\"${first}\"><div class=\"ev-rel-meta\"><span class=\"ev-rel-ver\">${esc(r.version)}</span><time>${relD"
+   },
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "openDialog(`<div class=\"ev-rel-meta\"><span class=\"ev-rel-ver\">${esc(RELEASES[0].version)}</span><t"
+   }
+  ]
+ },
+ "ev-rel-sec": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": "/h1>${relGroups(r).map(([k,l,ns])=>`<section class=\"ev-rel-sec\"><h2><span class=\"ev-rel-tag\" data-t="
+   }
+  ]
+ },
+ "ev-rel-tag": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": "ns])=>`<section class=\"ev-rel-sec\"><h2><span class=\"ev-rel-tag\" data-t=\"${k}\">${l}</span></h2><ul cl"
+   }
+  ]
+ },
+ "ev-rel-ul": {
+  "creators": [
+   {
+    "fn": "relHTML",
+    "count": 1,
+    "fn_chars": 436,
+    "fn_start_line": 2897
+   },
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "relHTML",
+    "line": 2897,
+    "ctx": "v-rel-tag\" data-t=\"${k}\">${l}</span></h2><ul class=\"ev-rel-ul\">${ns.map(n=>`<li>${esc(n.text)}</li>`"
+   },
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "ss=\"ev-pt\">${esc(RELEASES[0].title)}</h3><ul class=\"ev-rel-ul sm\">${RELEASES[0].notes.slice(0,2).map"
+   }
+  ]
+ },
+ "ev-mrow": {
+  "creators": [
+   {
+    "fn": "mrow",
+    "count": 2,
+    "fn_chars": 354,
+    "fn_start_line": 2898
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mrow",
+    "line": 2898,
+    "ctx": "hev'):''}`;return act?`<button type=\"button\" class=\"ev-mrow\" data-act=\"${act}\" data-tone=\"${tone||''"
+   },
+   {
+    "fn": "mrow",
+    "line": 2898,
+    "ctx": "a-tone=\"${tone||''}\">${body}</button>`:`<div class=\"ev-mrow\" data-tone=\"${tone||''}\">${body}</div>`}"
+   }
+  ]
+ },
+ "ev-page-bar": {
+  "creators": [
+   {
+    "fn": "openWhatsNewPage",
+    "count": 1,
+    "fn_chars": 330,
+    "fn_start_line": 2901
+   },
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "detailHTML",
+    "count": 1,
+    "fn_chars": 421,
+    "fn_start_line": 3465
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openWhatsNewPage",
+    "line": 2901,
+    "ctx": "if(hasPage('whatsnew'))return;openPage(`<div class=\"ev-page-bar\"><button class=\"ev-icon-btn\" data-fl"
+   },
+   {
+    "fn": "focusBody",
+    "line": 3160,
+    "ctx": "finish','stop','จบและบันทึก');  return `<div class=\"ev-page-bar\"><button class=\"ev-icon-btn\" data-fl"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3360,
+    "ctx": "n==='granted'&&!pushSaved()));  return `<div class=\"ev-page-bar\"><button class=\"ev-icon-btn\" data-fl"
+   },
+   {
+    "fn": "detailHTML",
+    "line": 3465,
+    "ctx": "tton></section>`; const detailHTML=it=>`<div class=\"ev-page-bar\"><button class=\"ev-icon-btn\" data-fl"
+   }
+  ]
+ },
+ "ev-icon-btn": {
+  "creators": [
+   {
+    "fn": "sheetHTML",
+    "count": 2,
+    "fn_chars": 471,
+    "fn_start_line": 2914
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 2,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 2,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   },
+   {
+    "fn": "detailHabit",
+    "count": 2,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   },
+   {
+    "fn": "detailHTML",
+    "count": 2,
+    "fn_chars": 421,
+    "fn_start_line": 3465
+   },
+   {
+    "fn": "openWhatsNewPage",
+    "count": 1,
+    "fn_chars": 330,
+    "fn_start_line": 2901
+   },
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "aiRenderDrawer",
+    "count": 1,
+    "fn_chars": 947,
+    "fn_start_line": 3284
+   },
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "heroS",
+    "count": 1,
+    "fn_chars": 234,
+    "fn_start_line": 3650
+   },
+   {
+    "fn": "eyeBtn",
+    "count": 1,
+    "fn_chars": 177,
+    "fn_start_line": 3653
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openWhatsNewPage",
+    "line": 2901,
+    "ctx": "n;openPage(`<div class=\"ev-page-bar\"><button class=\"ev-icon-btn\" data-flat data-act=\"close\" aria-lab"
+   },
+   {
+    "fn": "sheetHTML",
+    "line": 2914,
+    "ctx": "a-drag></div><h2 data-drag>${o.back?`<button class=\"ev-icon-btn\" data-flat data-act=\"dback\" aria-lab"
+   },
+   {
+    "fn": "sheetHTML",
+    "line": 2914,
+    "ctx": "le\" class=\"grow\">${esc(title)}</span><button class=\"ev-icon-btn\" data-flat data-act=\"close\" aria-lab"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": "data-act=\"today\">วันนี้</button>':''}<button class=\"ev-icon-btn\" data-flat data-act=\"wk\" data-id=\"-1"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": "สัปดาห์ก่อน\">${icon('back')}</button><button class=\"ev-icon-btn ev-flip\" data-flat data-act=\"wk\" dat"
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "><div class=\"ev-row\" style=\"gap:2px\"><button class=\"ev-icon-btn\" data-flat data-act=\"cal-nav\" data-i"
+   }
+  ]
+ },
+ "ev-page-scroll": {
+  "creators": [
+   {
+    "fn": "openWhatsNewPage",
+    "count": 1,
+    "fn_chars": 330,
+    "fn_start_line": 2901
+   },
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "aiScrollHTML",
+    "count": 1,
+    "fn_chars": 98,
+    "fn_start_line": 3317
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "detailHTML",
+    "count": 1,
+    "fn_chars": 421,
+    "fn_start_line": 3465
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openWhatsNewPage",
+    "line": 2901,
+    "ctx": "ack')}</button><h2>มีอะไรใหม่</h2></div><div class=\"ev-page-scroll ev-rel-page\">${RELEASES.map((r,i)"
+   },
+   {
+    "fn": "focusBody",
+    "line": 3161,
+    "ctx": "t=\"tcancel\">ยกเลิก</button>`:''}</div>  <div class=\"ev-page-scroll\" style=\"text-align:center\"><div><"
+   },
+   {
+    "fn": "aiScrollHTML",
+    "line": 3317,
+    "ctx": "></div></div>`; const aiScrollHTML=()=>`<div class=\"ev-page-scroll\" id=\"aiScroll\"><div id=\"aiBody\"><"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3360,
+    "ctx": "('back')}</button><h2>ตั้งค่า</h2></div><div class=\"ev-page-scroll\">  <section class=\"ev-card ev-row"
+   },
+   {
+    "fn": "detailHTML",
+    "line": 3465,
+    "ctx": "ตัวเลือก\">${icon('more')}</button></div><div class=\"ev-page-scroll\">${DETAIL_BY_TYPE[it.type](it)}${"
+   }
+  ]
+ },
+ "ev-rel-page": {
+  "creators": [
+   {
+    "fn": "openWhatsNewPage",
+    "count": 1,
+    "fn_chars": 330,
+    "fn_start_line": 2901
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openWhatsNewPage",
+    "line": 2901,
+    "ctx": "ack')}</button><h2>มีอะไรใหม่</h2></div><div class=\"ev-page-scroll ev-rel-page\">${RELEASES.map((r,i)"
+   }
+  ]
+ },
+ "ev-pt": {
+  "creators": [
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "${relDate(RELEASES[0].date)}</time></div><h3 class=\"ev-pt\">${esc(RELEASES[0].title)}</h3><ul class=\""
+   }
+  ]
+ },
+ "ev-dlg-actions": {
+  "creators": [
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   },
+   {
+    "fn": "dlgActions",
+    "count": 1,
+    "fn_chars": 326,
+    "fn_start_line": 2919
+   },
+   {
+    "fn": "confirmDialog",
+    "count": 1,
+    "fn_chars": 525,
+    "fn_start_line": 2920
+   },
+   {
+    "fn": "dlgHTML",
+    "count": 1,
+    "fn_chars": 156,
+    "fn_start_line": 3124
+   },
+   {
+    "fn": "dvHTML",
+    "count": 1,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   },
+   {
+    "fn": "promptRename",
+    "count": 1,
+    "fn_chars": 753,
+    "fn_start_line": 3493
+   },
+   {
+    "fn": "<ACTIONS>",
+    "count": 1,
+    "fn_chars": 12857,
+    "fn_start_line": 3496
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "<li>${esc(n.text)}</li>`).join('')}</ul><div class=\"ev-dlg-actions\"><button class=\"ev-btn-ghost\" typ"
+   },
+   {
+    "fn": "dlgActions",
+    "line": 2919,
+    "ctx": "st dlgActions=(layout,items,style='')=>`<div class=\"ev-dlg-actions\" data-layout=\"${layout}\" data-sty"
+   },
+   {
+    "fn": "confirmDialog",
+    "line": 2920,
+    "ctx": "itle}</h3><p class=\"ev-sub\">${o.msg}</p><div class=\"ev-dlg-actions\" data-layout=\"${o.layout||'row'}\""
+   },
+   {
+    "fn": "dlgHTML",
+    "line": 3124,
+    "ctx": "y\" id=\"${id||'dlgForm'}\">${b}</div>${a?`<div class=\"ev-dlg-actions\">${a}</div>`:''}`; function rende"
+   },
+   {
+    "fn": "dvHTML",
+    "line": 3477,
+    "ctx": "sc(it.unitName)} · เป้า ${it.target}</p><div class=\"ev-dlg-actions\"><button class=\"ev-btn-ghost\" dat"
+   },
+   {
+    "fn": "promptRename",
+    "line": 3493,
+    "ctx": "ชื่อแชท\" aria-label=\"ชื่อแชท\" autofocus><div class=\"ev-dlg-actions\" style=\"margin-top:0\"><button typ"
+   }
+  ]
+ },
+ "ev-btn-ghost": {
+  "creators": [
+   {
+    "fn": "limitBanner",
+    "count": 3,
+    "fn_chars": 823,
+    "fn_start_line": 3265
+   },
+   {
+    "fn": "cardHTML",
+    "count": 2,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "noticeHTML",
+    "count": 2,
+    "fn_chars": 943,
+    "fn_start_line": 3269
+   },
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   },
+   {
+    "fn": "confirmDialog",
+    "count": 1,
+    "fn_chars": 525,
+    "fn_start_line": 2920
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "dlgBase",
+    "count": 1,
+    "fn_chars": 916,
+    "fn_start_line": 3118
+   },
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   },
+   {
+    "fn": "mountCal",
+    "count": 1,
+    "fn_chars": 1139,
+    "fn_start_line": 3420
+   },
+   {
+    "fn": "metaCard",
+    "count": 1,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   },
+   {
+    "fn": "dvHTML",
+    "count": 1,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   },
+   {
+    "fn": "promptRename",
+    "count": 1,
+    "fn_chars": 753,
+    "fn_start_line": 3493
+   },
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "'')}</ul><div class=\"ev-dlg-actions\"><button class=\"ev-btn-ghost\" type=\"button\" data-act=\"close\">ภาย"
+   },
+   {
+    "fn": "confirmDialog",
+    "line": 2920,
+    "ctx": "|'row'}\" data-style=\"${o.style||''}\"><button class=\"ev-btn-ghost\" data-act=\"close\">${o.keep||'ยกเลิก"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "ata-act=\"add\">สร้างรายการแรก</button><button class=\"ev-btn-ghost ev-btn-block\" data-act=\"seed-demo\">"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3111,
+    "ctx": "end}}; function dlgSub(){const back='<button class=\"ev-btn-ghost\" type=\"button\" data-act=\"close\">ย้อ"
+   },
+   {
+    "fn": "dlgBase",
+    "line": 3122,
+    "ctx": "d('เตือนตอนกี่โมง',tf('at','เวลา')),'<button class=\"ev-btn-ghost\" type=\"button\" data-act=\"close\">ยกเ"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "ai-ok\" data-id=\"${i}\">ยืนยัน</button><button class=\"ev-btn-ghost ev-btn-sm\" data-act=\"ai-edit\" data-"
+   }
+  ]
+ },
+ "ev-btn-primary": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 3,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "noticeHTML",
+    "count": 2,
+    "fn_chars": 943,
+    "fn_start_line": 3269
+   },
+   {
+    "fn": "whatsNew",
+    "count": 1,
+    "fn_chars": 777,
+    "fn_start_line": 2902
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "dlgBase",
+    "count": 1,
+    "fn_chars": 916,
+    "fn_start_line": 3118
+   },
+   {
+    "fn": "renderForm",
+    "count": 1,
+    "fn_chars": 732,
+    "fn_start_line": 3137
+   },
+   {
+    "fn": "cardHTML",
+    "count": 1,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "dvHTML",
+    "count": 1,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   },
+   {
+    "fn": "promptRename",
+    "count": 1,
+    "fn_chars": 753,
+    "fn_start_line": 3493
+   },
+   {
+    "fn": "<ACTIONS>",
+    "count": 1,
+    "fn_chars": 12857,
+    "fn_start_line": 3496
+   },
+   {
+    "fn": "errorView",
+    "count": 1,
+    "fn_chars": 218,
+    "fn_start_line": 3724
+   },
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "whatsNew",
+    "line": 2904,
+    "ctx": "on\" data-act=\"close\">ภายหลัง</button><button class=\"ev-btn-primary\" type=\"button\" data-act=\"whatsnew"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "เพื่อเริ่มต้น')}<div class=\"ev-form\"><button class=\"ev-btn-primary ev-btn-block\" data-act=\"add\">สร้า"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3112,
+    "ctx": "v-opts\">${unitRadios()}</div>`,back+'<button class=\"ev-btn-primary\" type=\"button\" data-act=\"remcust\""
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3113,
+    "ctx": ")+ffld('เวลา',tf('at','เวลา')),back+'<button class=\"ev-btn-primary\" type=\"button\" data-act=\"remon\">เ"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3117,
+    "ctx": ":'การทำซ้ำแบบกำหนดเอง',top+end,back+'<button class=\"ev-btn-primary\" type=\"button\" data-act=\"rdone\">เ"
+   },
+   {
+    "fn": "dlgBase",
+    "line": 3122,
+    "ctx": "ton\" data-act=\"close\">ยกเลิก</button><button class=\"ev-btn-primary\" type=\"button\" data-act=\"remadd\">"
+   }
+  ]
+ },
+ "ev-grab": {
+  "creators": [
+   {
+    "fn": "sheetHTML",
+    "count": 1,
+    "fn_chars": 471,
+    "fn_start_line": 2914
+   },
+   {
+    "fn": "attachGesture",
+    "count": 1,
+    "fn_chars": 2451,
+    "fn_start_line": 2938
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "sheetHTML",
+    "line": 2914,
+    "ctx": "}); const sheetHTML=(title,body,o={})=>`<div class=\"ev-grab\" data-drag></div><h2 data-drag>${o.back?"
+   },
+   {
+    "fn": "attachGesture",
+    "line": 2953,
+    "ctx": "e(sheet,{axis:'y',dir:1,scroll:true,handle:'.ev-grab,h2',size:()=>sheet.offsetHeight,  onStart:()=>{",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-sheet-body": {
+  "creators": [
+   {
+    "fn": "sheetHTML",
+    "count": 1,
+    "fn_chars": 471,
+    "fn_start_line": 2914
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "sheetHTML",
+    "line": 2914,
+    "ctx": "a-label=\"ปิด\">${icon('x')}</button></h2><div class=\"ev-sheet-body\" id=\"sheetBody\">${body}${o.foot?`<"
+   }
+  ]
+ },
+ "ev-sheet-foot": {
+  "creators": [
+   {
+    "fn": "sheetHTML",
+    "count": 1,
+    "fn_chars": 471,
+    "fn_start_line": 2914
+   },
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "sheetHTML",
+    "line": 2914,
+    "ctx": "t-body\" id=\"sheetBody\">${body}${o.foot?`<div class=\"ev-sheet-foot\">${o.foot}</div>`:''}</div>`; func"
+   },
+   {
+    "fn": "patch",
+    "line": 2994,
+    "ctx": "pan,i,b,label,input,button,.ev-chip,.ev-sub,.ev-sheet-foot')||n.closest('button,.ev-set-row,#nav,nav",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-dialog-card": {
+  "creators": [
+   {
+    "fn": "openDialog",
+    "count": 1,
+    "fn_chars": 151,
+    "fn_start_line": 2917
+   },
+   {
+    "fn": "openSubDialog",
+    "count": 1,
+    "fn_chars": 424,
+    "fn_start_line": 3128
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openDialog",
+    "line": 2917,
+    "ctx": "te dialog.dataset.pos;dialog.innerHTML=`<div class=\"ev-dialog-card\">${html}</div>`;pushLayer({kind:'"
+   },
+   {
+    "fn": "openSubDialog",
+    "line": 3128,
+    "ctx": "bute('aria-modal','true');el.innerHTML=`<div class=\"ev-dialog-card\">${html}</div>`;el.style.zIndex=S"
+   }
+  ]
+ },
+ "ev-dlg-ic": {
+  "creators": [
+   {
+    "fn": "confirmDialog",
+    "count": 1,
+    "fn_chars": 525,
+    "fn_start_line": 2920
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "confirmDialog",
+    "line": 2920,
+    "ctx": "o.fn;openDialog(`${o.tone==='primary'?'':`<i class=\"ev-dlg-ic\">${icon('alert')}</i>`}<h3>${o.title}<"
+   }
+  ]
+ },
+ "ev-sub": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 7,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 5,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "focusBody",
+    "count": 4,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "VIEWS.stats",
+    "count": 3,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "dvHTML",
+    "count": 2,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   },
+   {
+    "fn": "<ACTIONS>",
+    "count": 2,
+    "fn_chars": 12857,
+    "fn_start_line": 3496
+   },
+   {
+    "fn": "confirmDialog",
+    "count": 1,
+    "fn_chars": 525,
+    "fn_start_line": 2920
+   },
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   },
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "cardHTML",
+    "count": 1,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   },
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   },
+   {
+    "fn": "detailHabit",
+    "count": 1,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   },
+   {
+    "fn": "detailTask",
+    "count": 1,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   },
+   {
+    "fn": "detailSchedule",
+    "count": 1,
+    "fn_chars": 549,
+    "fn_start_line": 3461
+   },
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "confirmDialog",
+    "line": 2920,
+    "ctx": ">${icon('alert')}</i>`}<h3>${o.title}</h3><p class=\"ev-sub\">${o.msg}</p><div class=\"ev-dlg-actions\""
+   },
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "ay:contents\"><header class=\"ev-header\"><span class=\"ev-sub\">${sub}</span><div class=\"ev-row\" style=\""
+   },
+   {
+    "fn": "itemRow",
+    "line": 3007,
+    "ctx": "iv class=\"grow\"><b>${esc(it.title)}</b><span class=\"ev-sub\">${sub}</span>${multi?`<div class=\"ev-bar"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": "le(it,ds,i)).join('')}</div>${ds!==TODAY?'<p class=\"ev-sub\" style=\"margin-top:10px\">ย้อนดูวันอื่น แต"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3034,
+    "ctx": "iv class=\"grow\"><b>${esc(it.title)}</b><span class=\"ev-sub\">${repeatText(it)}${it.time?` · ${timeTex"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3053,
+    "ctx": "H_DAY[hi.i]} คือวันที่ทำได้ดีที่สุด</b><span class=\"ev-sub\">สำเร็จ ${hi.k} จาก ${hi.t} ครั้ง</span><"
+   }
+  ]
+ },
+ "ev-icon": {
+  "creators": [
+   {
+    "fn": "icon",
+    "count": 1,
+    "fn_chars": 95,
+    "fn_start_line": 2997
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "icon",
+    "line": 2997,
+    "ctx": ": ui/primitives ===== */ const icon=n=>`<svg class=\"ev-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">"
+   }
+  ]
+ },
+ "ev-empty": {
+  "creators": [
+   {
+    "fn": "empty",
+    "count": 1,
+    "fn_chars": 112,
+    "fn_start_line": 2998
+   },
+   {
+    "fn": "aiRenderDrawer",
+    "count": 1,
+    "fn_chars": 947,
+    "fn_start_line": 3284
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "empty",
+    "line": 2998,
+    "ctx": "CONS[n]}</svg>`; const empty=(ic,t,h)=>`<div class=\"ev-empty\"><div class=\"orb\">${icon(ic)}</div><h3>"
+   },
+   {
+    "fn": "aiRenderDrawer",
+    "line": 3285,
+    "ctx": "|b.t-a.t);  if(!list.length){patch(box,`<div class=\"ev-empty\" data-key=\"empty\"><p>${k?'ไม่พบแชทที่ค้"
+   }
+  ]
+ },
+ "ev-main": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 3,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 2,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 2,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   },
+   {
+    "fn": "skeleton",
+    "count": 1,
+    "fn_chars": 173,
+    "fn_start_line": 2999
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "skeleton",
+    "line": 2999,
+    "ctx": "<p>${h}</p></div>`; const skeleton=()=>`<div class=\"ev-main\" style=\"padding-top:var(--s4)\"><div clas"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "{header(fmtDate(TODAY),'ยินดีต้อนรับ')}<main class=\"ev-main\"><section class=\"ev-card\">${empty('inbox"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "te()}</b></button>`).join('')}</div>   <main class=\"ev-main\" id=\"main\"><section class=\"ev-card ev-su"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3037,
+    "ctx": "ด'],...Object.entries(TYPES)],UI.type)}<main class=\"ev-main\">${body||`<section class=\"ev-card\">${emp"
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "${header('ทุกอย่างในที่เดียว','ปฏิทิน')}<div class=\"ev-main\" style=\"padding-bottom:12px\"><div class="
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3040,
+    "ctx": "k','รายสัปดาห์']],UI.calView)}</div>   <main class=\"ev-main\"><section class=\"ev-card ev-fc-wrap\"><di"
+   }
+  ]
+ },
+ "ev-skeleton": {
+  "creators": [
+   {
+    "fn": "skeleton",
+    "count": 3,
+    "fn_chars": 173,
+    "fn_start_line": 2999
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "skeleton",
+    "line": 2999,
+    "ctx": "\"ev-main\" style=\"padding-top:var(--s4)\"><div class=\"ev-skeleton\"></div><div class=\"ev-skeleton\"></di"
+   },
+   {
+    "fn": "skeleton",
+    "line": 2999,
+    "ctx": "r(--s4)\"><div class=\"ev-skeleton\"></div><div class=\"ev-skeleton\"></div><div class=\"ev-skeleton\"></di"
+   },
+   {
+    "fn": "skeleton",
+    "line": 2999,
+    "ctx": "n\"></div><div class=\"ev-skeleton\"></div><div class=\"ev-skeleton\"></div></div>`; const header=(sub,ti"
+   }
+  ]
+ },
+ "ev-hd": {
+  "creators": [
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "</div>`; const header=(sub,title)=>`<section class=\"ev-hd\" aria-label=\"ส่วนหัวของหน้า\" style=\"displa"
+   }
+  ]
+ },
+ "ev-header": {
+  "creators": [
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   },
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "หัวของหน้า\" style=\"display:contents\"><header class=\"ev-header\"><span class=\"ev-sub\">${sub}</span><di"
+   },
+   {
+    "fn": "kbSync",
+    "line": 3384,
+    "ctx": "tion fill(){const h=document.querySelector('.ev-header'),t=document.querySelector('.ev-title');if(!h",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-row": {
+  "creators": [
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   },
+   {
+    "fn": "cardHTML",
+    "count": 1,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "noticeHTML",
+    "count": 1,
+    "fn_chars": 943,
+    "fn_start_line": 3269
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "ader\"><span class=\"ev-sub\">${sub}</span><div class=\"ev-row\" style=\"gap:10px\"><button class=\"ev-ai-pi"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": "${parse(week[3]).getFullYear()+543}</b><div class=\"ev-row\" style=\"gap:4px\">${UI.date!==TODAY||UI.we"
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "ng-bottom:12px\"><div class=\"ev-cal-top\"><div class=\"ev-row\" style=\"gap:2px\"><button class=\"ev-icon-b"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "· ${p.time}`:''}</p>  ${st==='pending'?`<div class=\"ev-row\" style=\"margin-top:12px;gap:8px\"><button"
+   },
+   {
+    "fn": "noticeHTML",
+    "line": 3271,
+    "ctx": "้อีกครั้ง${whenText(n.resetAt)}`}</span><div class=\"ev-row\" style=\"gap:8px;flex-wrap:wrap\">${DEMO?'<"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3361,
+    "ctx": "</div><div class=\"ev-page-scroll\">  <section class=\"ev-card ev-row\" style=\"gap:14px\">${avatarHTML({s"
+   }
+  ]
+ },
+ "ev-ai-pill": {
+  "creators": [
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "<div class=\"ev-row\" style=\"gap:10px\"><button class=\"ev-ai-pill\" data-act=\"ai\" aria-label=\"ถาม AI\">${"
+   }
+  ]
+ },
+ "ev-title": {
+  "creators": [
+   {
+    "fn": "header",
+    "count": 1,
+    "fn_chars": 382,
+    "fn_start_line": 3000
+   },
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "header",
+    "line": 3000,
+    "ctx": "vatarHTML({tag:'button'})}</div></header><h1 class=\"ev-title\">${title}</h1></section>`; const pills="
+   },
+   {
+    "fn": "focusBody",
+    "line": 3161,
+    "ctx": "e-scroll\" style=\"text-align:center\"><div><h1 class=\"ev-title\" style=\"padding:0\">${esc(it.title)}</h1"
+   },
+   {
+    "fn": "kbSync",
+    "line": 3384,
+    "ctx": "tor('.ev-header'),t=document.querySelector('.ev-title');if(!h||!t)return false;const TT={today:'วันน",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-filters": {
+  "creators": [
+   {
+    "fn": "pills",
+    "count": 1,
+    "fn_chars": 188,
+    "fn_start_line": 3001
+   },
+   {
+    "fn": "chips",
+    "count": 1,
+    "fn_chars": 400,
+    "fn_start_line": 3071
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "pills",
+    "line": 3001,
+    "ctx": "section>`; const pills=(act,opts,cur)=>`<div class=\"ev-filters\" role=\"group\">${opts.map(([k,l])=>`<b"
+   },
+   {
+    "fn": "chips",
+    "line": 3071,
+    "ctx": "('')}</div>`; const chips=(act,o,arr)=>`<div class=\"ev-filters ev-wrap\">${o.map(([k,l])=>`<button ty"
+   }
+  ]
+ },
+ "ev-check": {
+  "creators": [
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   },
+   {
+    "fn": "<document.on:animationend>",
+    "count": 1,
+    "fn_chars": 288,
+    "fn_start_line": 3751
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3003,
+    "ctx": "ds);  const lead=it.track==='check'?`<button class=\"ev-check\" role=\"checkbox\" aria-checked=\"${done}\""
+   },
+   {
+    "fn": "<document.on:animationend>",
+    "line": 3751,
+    "ctx": ">{const b=e.target;if(b.matches&&b.matches('.ev-check[data-pop]')){b.removeAttribute('data-pop');if(",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-badge": {
+  "creators": [
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "detailTask",
+    "count": 1,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3003,
+    "ctx": "abled':''}>${icon('check')}</button>`:`<span class=\"ev-badge\">${icon(it.track==='timer'?'clock':it.t"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3034,
+    "ctx": "-date=\"${TODAY}\" data-key=\"a-${it.id}\"><span class=\"ev-badge\" data-t=\"${it.type}\">${icon(typeIcon(it"
+   },
+   {
+    "fn": "detailTask",
+    "line": 3460,
+    "ctx": "0')}</div>   <div class=\"ev-list-item\"><span class=\"ev-badge\">${icon('cal')}</span><div class=\"grow\""
+   }
+  ]
+ },
+ "ev-step": {
+  "creators": [
+   {
+    "fn": "dvHTML",
+    "count": 2,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   },
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   },
+   {
+    "fn": "stepper",
+    "count": 1,
+    "fn_chars": 302,
+    "fn_start_line": 3076
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3004,
+    "ctx": "span>`;  const tail=it.track==='count'?`<div class=\"ev-step\"><button data-act=\"dec\" data-id=\"${it.id"
+   },
+   {
+    "fn": "stepper",
+    "line": 3076,
+    "ctx": "div class=\"ev-stepper\"><span>${l}</span><div class=\"ev-step\"><button type=\"button\" data-act=\"${act}\""
+   },
+   {
+    "fn": "dvHTML",
+    "line": 3477,
+    "ctx": "0 4px;justify-content:center;gap:22px\"><div class=\"ev-step\"><button data-act=\"dv-add\" data-id=\"${-d"
+   },
+   {
+    "fn": "dvHTML",
+    "line": 3477,
+    "ctx": "nt-size:34px;min-width:64px\">${DV.v}</b><div class=\"ev-step\"><button data-act=\"dv-add\" data-id=\"${dv"
+   }
+  ]
+ },
+ "ev-mini": {
+  "creators": [
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3005,
+    "ctx": "utton></div>`   :it.track==='timer'?`<button class=\"ev-mini\" data-tone=\"solid\" data-act=\"timeropen\""
+   }
+  ]
+ },
+ "ev-list-item": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 3,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "detailTask",
+    "count": 1,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   },
+   {
+    "fn": "detailSchedule",
+    "count": 1,
+    "fn_chars": 549,
+    "fn_start_line": 3461
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3007,
+    "ctx": "'].filter(Boolean).join(' · ');  return `<li class=\"ev-list-item\" data-act=\"rowtap\" data-lp=\"1\" data"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3034,
+    "ctx": ".keys(TYPES):[UI.type];   const row=it=>`<li class=\"ev-list-item\" data-act=\"detail\" data-lp=\"1\" data"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3053,
+    "ctx": "yle=\"padding-top:0\">จังหวะของคุณ</h2><ul><li class=\"ev-list-item\"><div class=\"grow\"><b>วัน${TH_DAY[h"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3053,
+    "ctx": "hi.k} จาก ${hi.t} ครั้ง</span></div></li><li class=\"ev-list-item\"><div class=\"grow\"><b>วัน${TH_DAY[l"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3056,
+    "ctx": "s=periodStats(h,n),st=streak(h);return `<li class=\"ev-list-item\" data-act=\"detail\" data-lp=\"1\" data"
+   },
+   {
+    "fn": "detailTask",
+    "line": 3460,
+    "ctx": "1','เสร็จแล้ว']],done?'1':'0')}</div>   <div class=\"ev-list-item\"><span class=\"ev-badge\">${icon('cal"
+   }
+  ]
+ },
+ "ev-bar": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 2,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   },
+   {
+    "fn": "itemRow",
+    "count": 1,
+    "fn_chars": 1973,
+    "fn_start_line": 3002
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "itemRow",
+    "line": 3007,
+    "ctx": "an class=\"ev-sub\">${sub}</span>${multi?`<div class=\"ev-bar\"><i data-full=\"${v>=tg}\" data-k=\"b-${it.i"
+   },
+   {
+    "fn": "usageCardHTML",
+    "line": 3307,
+    "ctx": "em>${c.used}/${c.limit} ครั้ง</em></div><div class=\"ev-bar ev-bar-lg\"><i data-k=\"u-calls\" data-to=\"$"
+   },
+   {
+    "fn": "usageCardHTML",
+    "line": 3308,
+    "ctx": "ทสนทนา</span><em>ใช้ไป ${tp}%</em></div><div class=\"ev-bar ev-bar-lg\"><i data-k=\"u-tok\" data-to=\"${t"
+   }
+  ]
+ },
+ "ev-tilebtn": {
+  "creators": [
+   {
+    "fn": "habitTile",
+    "count": 3,
+    "fn_chars": 1588,
+    "fn_start_line": 3012
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "habitTile",
+    "line": 3013,
+    "ctx": "it);  const lead=it.track==='timer'?`<button class=\"ev-tilebtn\" style=\"--p:${p}\" data-act=\"timeropen"
+   },
+   {
+    "fn": "habitTile",
+    "line": 3014,
+    "ctx": "')}</button>`   :it.track==='count'?`<button class=\"ev-tilebtn\" style=\"--p:${p}\" data-act=\"inc\" data"
+   },
+   {
+    "fn": "habitTile",
+    "line": 3015,
+    "ctx": "ta-nofirst>${v}</span></button>`   :`<button class=\"ev-tilebtn\" style=\"--p:${done?100:0}\" role=\"chec"
+   }
+  ]
+ },
+ "ev-tile": {
+  "creators": [
+   {
+    "fn": "habitTile",
+    "count": 1,
+    "fn_chars": 1588,
+    "fn_start_line": 3012
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "habitTile",
+    "line": 3016,
+    "ctx": "'}>${icon('check')}</button>`;  return `<div class=\"ev-tile\" data-act=\"rowtap\" data-lp=\"1\" data-id=\""
+   }
+  ]
+ },
+ "ev-card": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 6,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "VIEWS.stats",
+    "count": 5,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 4,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 2,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "detailHabit",
+    "count": 2,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   },
+   {
+    "fn": "cardHTML",
+    "count": 1,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "detailTask",
+    "count": 1,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   },
+   {
+    "fn": "detailSchedule",
+    "count": 1,
+    "fn_chars": 549,
+    "fn_start_line": 3461
+   },
+   {
+    "fn": "metaCard",
+    "count": 1,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "ินดีต้อนรับ')}<main class=\"ev-main\"><section class=\"ev-card\">${empty('inbox','เริ่มต้นใช้งาน','สร้าง"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": ">   <main class=\"ev-main\" id=\"main\"><section class=\"ev-card ev-sum ev-hero\" data-tone=\"ink\"><div cla"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3032,
+    "ctx": "${list.length?groups.map(([n,l])=>`<section class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3032,
+    "ctx": "oin('')}</ul></section>`).join(''):`<section class=\"ev-card\">${empty('inbox','วันนี้ยังว่างอยู่','แต"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3035,
+    "ctx": "r(it=>it.type===k);return g.length?`<section class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3037,
+    "ctx": "ype)}<main class=\"ev-main\">${body||`<section class=\"ev-card\">${empty('inbox','ยังไม่มีรายการ','แตะปุ"
+   }
+  ]
+ },
+ "ev-form": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 5,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "dlgHTML",
+    "count": 1,
+    "fn_chars": 156,
+    "fn_start_line": 3124
+   },
+   {
+    "fn": "renderForm",
+    "count": 1,
+    "fn_chars": 732,
+    "fn_start_line": 3137
+   },
+   {
+    "fn": "promptRename",
+    "count": 1,
+    "fn_chars": 753,
+    "fn_start_line": 3493
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "','สร้างกิจวัตรแรกของคุณเพื่อเริ่มต้น')}<div class=\"ev-form\"><button class=\"ev-btn-primary ev-btn-bl"
+   },
+   {
+    "fn": "dlgHTML",
+    "line": 3124,
+    "ctx": "const dlgHTML=(t,b,a,id)=>`<h3>${t}</h3><div class=\"ev-form ev-dlg-body\" id=\"${id||'dlgForm'}\">${b}<"
+   },
+   {
+    "fn": "renderForm",
+    "line": 3138,
+    "ctx": "YPES[D.type]}`,body=isType?typeBody():`<form class=\"ev-form\" id=\"addForm\" novalidate>${formBody()}</"
+   },
+   {
+    "fn": "promptRename",
+    "line": 3493,
+    "ctx": "ชท</h3><form id=\"renameForm\" data-id=\"${id}\" class=\"ev-form\" novalidate><input class=\"ev-input\" name"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3664,
+    "ctx": "div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form ev-authform\" data-kind=\"login\" novalidat"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3667,
+    "ctx": "div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form ev-authform\" data-kind=\"signup\" novalida"
+   }
+  ]
+ },
+ "ev-btn-block": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 2,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "renderForm",
+    "count": 1,
+    "fn_chars": 732,
+    "fn_start_line": 3137
+   },
+   {
+    "fn": "metaCard",
+    "count": 1,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "เพื่อเริ่มต้น')}<div class=\"ev-form\"><button class=\"ev-btn-primary ev-btn-block\" data-act=\"add\">สร้า"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3020,
+    "ctx": "ata-act=\"add\">สร้างรายการแรก</button><button class=\"ev-btn-ghost ev-btn-block\" data-act=\"seed-demo\">"
+   },
+   {
+    "fn": "renderForm",
+    "line": 3139,
+    "ctx": "e&&!D.id&&D.fromType,foot:isType?'':`<button class=\"ev-btn-primary ev-btn-block\" type=\"submit\" form="
+   },
+   {
+    "fn": "metaCard",
+    "line": 3464,
+    "ctx": "ev-chip\">ไม่มีการเตือน</span>'}</div><button class=\"ev-btn-ghost ev-btn-block\" style=\"margin-top:14p"
+   }
+  ]
+ },
+ "ev-weekbar": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": "s),ds===TODAY?hello:'ย้อนดู/วางแผน')}   <div class=\"ev-weekbar\"><b>${TH_MONTH[parse(week[3]).getMont"
+   }
+  ]
+ },
+ "ev-chip-btn": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": ":4px\">${UI.date!==TODAY||UI.weekOff?'<button class=\"ev-chip-btn\" data-act=\"today\">วันนี้</button>':'"
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "ถัดไป\">${icon('back')}</button></div><button class=\"ev-chip-btn\" data-act=\"cal-nav\" data-id=\"today\">"
+   }
+  ]
+ },
+ "ev-flip": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 2,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   },
+   {
+    "fn": "detailHabit",
+    "count": 1,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3027,
+    "ctx": "สัปดาห์ก่อน\">${icon('back')}</button><button class=\"ev-icon-btn ev-flip\" data-flat data-act=\"wk\" dat"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ilText(nextIt.time)}`:''}</small></div><span class=\"ev-flip\">${icon('back')}</span></div>`:''}   ${h"
+   },
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "itle\" class=\"ev-cal-title\">&nbsp;</b><button class=\"ev-icon-btn ev-flip\" data-flat data-act=\"cal-nav"
+   },
+   {
+    "fn": "detailHabit",
+    "line": 3456,
+    "ctx": "button><b>${TH_MONTH[m]} ${y+543}</b><button class=\"ev-icon-btn ev-flip\" data-flat data-act=\"cal-nex"
+   }
+  ]
+ },
+ "ev-week": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "<const swipeY>",
+    "count": 1,
+    "fn_chars": 164,
+    "fn_start_line": 3722
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3028,
+    "ctx": ">${icon('back')}</button></div></div>   <div class=\"ev-week\" role=\"group\" aria-label=\"เลือกวัน\" data"
+   },
+   {
+    "fn": "<const swipeY>",
+    "line": 3722,
+    "ctx": "r('touchstart',e=>{swipeX=e.target.closest('.ev-week')?e.touches[0].clientX:null;swipeY=e.touches[0]",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-sum": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": ">   <main class=\"ev-main\" id=\"main\"><section class=\"ev-card ev-sum ev-hero\" data-tone=\"ink\"><div cla"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3058,
+    "ctx": "iod)}</div>   <main class=\"ev-main\"><section class=\"ev-card ev-sum\" data-tone=\"ink\"><div class=\"ev-s"
+   }
+  ]
+ },
+ "ev-hero": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "heroS",
+    "count": 1,
+    "fn_chars": 234,
+    "fn_start_line": 3650
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": ">   <main class=\"ev-main\" id=\"main\"><section class=\"ev-card ev-sum ev-hero\" data-tone=\"ink\"><div cla"
+   },
+   {
+    "fn": "heroS",
+    "line": 3650,
+    "ctx": "/>`).join('')}</svg>`; const heroS=to=>`<div class=\"ev-hero ev-hero-s\">${RINGS}<div class=\"ev-brand\""
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3659,
+    "ctx": ">`:''; const AUTH_VIEWS={  welcome:()=>`<div class=\"ev-hero ev-auth-hero\">${RINGS}<div class=\"ev-bra"
+   }
+  ]
+ },
+ "ev-hero-top": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ev-card ev-sum ev-hero\" data-tone=\"ink\"><div class=\"ev-hero-top\"><span class=\"ev-hero-lab\">${ds===TO"
+   }
+  ]
+ },
+ "ev-hero-lab": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ta-tone=\"ink\"><div class=\"ev-hero-top\"><span class=\"ev-hero-lab\">${ds===TODAY?'ความคืบหน้าวันนี้':'ค"
+   }
+  ]
+ },
+ "ev-streak": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ath.max(0,...hb.map(streak));return b?`<span class=\"ev-streak\">${FLAME}ต่อเนื่อง ${b} วัน</span>`:''"
+   }
+  ]
+ },
+ "ev-hero-main": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ต่อเนื่อง ${b} วัน</span>`:''})()}</div><div class=\"ev-hero-main\"><div class=\"ev-sum-num\"><span data"
+   }
+  ]
+ },
+ "ev-sum-num": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": ":''})()}</div><div class=\"ev-hero-main\"><div class=\"ev-sum-num\"><span data-count=\"${done}\">0</span><"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3058,
+    "ctx": "class=\"ev-card ev-sum\" data-tone=\"ink\"><div class=\"ev-sum-num\"><span data-count=\"${cur.f}\">0</span>"
+   }
+  ]
+ },
+ "ev-hero-msg": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "/span><small>/${tr.length}</small></div><div class=\"ev-hero-msg\">${tr.length?(p===100?`<span class=\""
+   }
+  ]
+ },
+ "ev-cheer": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ss=\"ev-hero-msg\">${tr.length?(p===100?`<span class=\"ev-cheer\">${icon('spark')}ครบทุกอย่างแล้ว เยี่ยม"
+   }
+  ]
+ },
+ "ev-nextrow": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "องติ๊ก'}</div></div></section>${nextIt?`<div class=\"ev-nextrow\" role=\"button\" tabindex=\"0\" data-act="
+   }
+  ]
+ },
+ "ev-chip": {
+  "creators": [
+   {
+    "fn": "metaCard",
+    "count": 6,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 2,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "detailTask",
+    "count": 2,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "cardHTML",
+    "count": 1,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   },
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": "ta-act=\"detail\" data-id=\"${nextIt.id}\"><span class=\"ev-chip\">ถัดไป</span><div class=\"ev-next-txt\"><b"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "data-id=\"${i}\">ยกเลิก</button></div>`:`<span class=\"ev-chip\" style=\"display:inline-block;margin-top:"
+   },
+   {
+    "fn": "usageCardHTML",
+    "line": 3306,
+    "ctx": "ผู้ช่วย AI</b><span>${msg}</span></div><span class=\"ev-chip\" data-state=\"${st==='out'?'late':st==='l"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3361,
+    "ctx": "psis\">${esc(USER?.email||'')}</p></div><span class=\"ev-chip ev-chip-g\">${USER?.provider==='google'?`"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3366,
+    "ctx": "</b><p class=\"ev-sub\">${note}</p></div><span class=\"ev-chip\" data-state=\"${st==='พร้อมรับ'?'done':''"
+   },
+   {
+    "fn": "detailTask",
+    "line": 3460,
+    "ctx": "(it.subject)}`:''}</span></div>${late?'<span class=\"ev-chip\" data-state=\"late\">เลยกำหนด</span>':done"
+   }
+  ]
+ },
+ "ev-next-txt": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3029,
+    "ctx": ".id}\"><span class=\"ev-chip\">ถัดไป</span><div class=\"ev-next-txt\"><b>${esc(nextIt.title)}</b><small>$"
+   }
+  ]
+ },
+ "ev-flat": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 2,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "agendaHTML",
+    "count": 1,
+    "fn_chars": 374,
+    "fn_start_line": 3436
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": ")}</span></div>`:''}   ${hb.length?`<section class=\"ev-flat\"><div class=\"ev-sec-head\"><h2 class=\"ev-"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "':''}</section>`:''}   ${od.length?`<section class=\"ev-flat\" data-tone=\"late\"><div class=\"ev-sec-hea"
+   },
+   {
+    "fn": "agendaHTML",
+    "line": 3436,
+    "ctx": "L(ds){const list=onDate(ds);return `<section class=\"ev-flat\"><div class=\"ev-sec-head\"><h2 class=\"ev-"
+   }
+  ]
+ },
+ "ev-sec-head": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 3,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "agendaHTML",
+    "count": 1,
+    "fn_chars": 374,
+    "fn_start_line": 3436
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": "${hb.length?`<section class=\"ev-flat\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "ection class=\"ev-flat\" data-tone=\"late\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3032,
+    "ctx": ".map(([n,l])=>`<section class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3035,
+    "ctx": "turn g.length?`<section class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\">${TYPES[k]}<sp"
+   },
+   {
+    "fn": "agendaHTML",
+    "line": 3436,
+    "ctx": "te(ds);return `<section class=\"ev-flat\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding"
+   }
+  ]
+ },
+ "ev-group": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 5,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   },
+   {
+    "fn": "VIEWS.stats",
+    "count": 4,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 3,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "agendaHTML",
+    "count": 1,
+    "fn_chars": 374,
+    "fn_start_line": 3436
+   },
+   {
+    "fn": "detailSchedule",
+    "count": 1,
+    "fn_chars": 549,
+    "fn_start_line": 3461
+   },
+   {
+    "fn": "metaCard",
+    "count": 1,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": "class=\"ev-flat\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding:0\">กิจวัตรวันนี้<span c"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "ata-tone=\"late\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding:0\">ค้างอยู่<span class="
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3032,
+    "ctx": "class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\" style=\"padding:0\">${n}<span class=\"cnt"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3035,
+    "ctx": "class=\"ev-card\"><div class=\"ev-sec-head\"><h2 class=\"ev-group\">${TYPES[k]}<span class=\"cnt\">${g.lengt"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3053,
+    "ctx": "2&&hi.r!==lo.r?`<section class=\"ev-card\"><h2 class=\"ev-group\" style=\"padding-top:0\">จังหวะของคุณ</h2"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3055,
+    "ctx": "const wdc=isM?`<section class=\"ev-card\"><h2 class=\"ev-group\" style=\"padding-top:0\">แต่ละวันในสัปดาห"
+   }
+  ]
+ },
+ "cnt": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 3,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   },
+   {
+    "fn": "agendaHTML",
+    "count": 1,
+    "fn_chars": 374,
+    "fn_start_line": 3436
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": "-group\" style=\"padding:0\">กิจวัตรวันนี้<span class=\"cnt\">${hbDone}/${hb.length}</span></h2></div><di"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "s=\"ev-group\" style=\"padding:0\">ค้างอยู่<span class=\"cnt\" data-late>${od.length}</span></h2></div><p"
+   },
+   {
+    "fn": "VIEWS.today",
+    "line": 3032,
+    "ctx": "class=\"ev-group\" style=\"padding:0\">${n}<span class=\"cnt\">${l.length}</span></h2></div><ul>${l.map(it"
+   },
+   {
+    "fn": "VIEWS.all",
+    "line": 3035,
+    "ctx": "-head\"><h2 class=\"ev-group\">${TYPES[k]}<span class=\"cnt\">${g.length}</span></h2><button class=\"ev-li"
+   },
+   {
+    "fn": "agendaHTML",
+    "line": 3436,
+    "ctx": "-group\" style=\"padding:0\">${dayLab(ds)}<span class=\"cnt\">${fmtDate(ds)}</span></h2></div>${list.leng"
+   }
+  ]
+ },
+ "ev-tiles": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3030,
+    "ctx": "${hbDone}/${hb.length}</span></h2></div><div class=\"ev-tiles u-grid\">${hb.map((it,i)=>habitTile(it,d"
+   }
+  ]
+ },
+ "ev-hint": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 2,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "\" data-late>${od.length}</span></h2></div><p class=\"ev-hint\">ยังไม่เสร็จและเลยกำหนดส่งแล้ว แตะที่งาน"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3055,
+    "ctx": "yle=\"padding-top:0\">แต่ละวันในสัปดาห์</h2><p class=\"ev-hint\">ทำได้กี่ครั้งจากที่กำหนดไว้ ใน 4 สัปดาห"
+   },
+   {
+    "fn": "VIEWS.stats",
+    "line": 3060,
+    "ctx": "><small>/${cur.t} วัน</small></span></div><p class=\"ev-hint ev-daysum-t\">${cur.t?`ทำครบทุกอย่าง ${cu"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3368,
+    "ctx": ",'กลับเป็นข้อมูลตัวอย่าง','danger')}</div><p class=\"ev-hint ev-hint-pad\">ข้อมูลเก็บในเครื่องนี้เท่าน"
+   }
+  ]
+ },
+ "ev-cards": {
+  "creators": [
+   {
+    "fn": "VIEWS.today",
+    "count": 1,
+    "fn_chars": 4244,
+    "fn_start_line": 3019
+   },
+   {
+    "fn": "agendaHTML",
+    "count": 1,
+    "fn_chars": 374,
+    "fn_start_line": 3436
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.today",
+    "line": 3031,
+    "ctx": "กำหนดส่งแล้ว แตะที่งานเพื่อทำให้เสร็จ</p><ul class=\"ev-cards\">${od.map((it,k)=>itemRow(it,it.start,k"
+   },
+   {
+    "fn": "agendaHTML",
+    "line": 3436,
+    "ctx": "ate(ds)}</span></h2></div>${list.length?`<ul class=\"ev-cards\">${list.map((it,i)=>itemRow(it,ds,i)).j"
+   }
+  ]
+ },
+ "ev-link-btn": {
+  "creators": [
+   {
+    "fn": "VIEWS.all",
+    "count": 1,
+    "fn_chars": 1104,
+    "fn_start_line": 3032
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.all",
+    "line": 3035,
+    "ctx": "n class=\"cnt\">${g.length}</span></h2><button class=\"ev-link-btn\" data-act=\"add-type\" data-id=\"${k}\""
+   }
+  ]
+ },
+ "ev-cal-top": {
+  "creators": [
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "s=\"ev-main\" style=\"padding-bottom:12px\"><div class=\"ev-cal-top\"><div class=\"ev-row\" style=\"gap:2px\">"
+   }
+  ]
+ },
+ "ev-cal-title": {
+  "creators": [
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3039,
+    "ctx": "้า\">${icon('back')}</button><b id=\"calTitle\" class=\"ev-cal-title\">&nbsp;</b><button class=\"ev-icon-b"
+   }
+  ]
+ },
+ "ev-fc-wrap": {
+  "creators": [
+   {
+    "fn": "VIEWS.calendar",
+    "count": 1,
+    "fn_chars": 846,
+    "fn_start_line": 3037
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.calendar",
+    "line": 3040,
+    "ctx": "iew)}</div>   <main class=\"ev-main\"><section class=\"ev-card ev-fc-wrap\"><div id=\"fcMain\" data-keep><"
+   }
+  ]
+ },
+ "ev-dot": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3049,
+    "ctx": "=c=>`<div data-today=\"${c.ds===TODAY}\"><span class=\"ev-dot\" data-s=\"${c.s}\">${isM?`<em>${c.d.getDate"
+   }
+  ]
+ },
+ "ev-wk": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3050,
+    "ctx": "WD[c.d.getDay()]}</div>`;   const grid=`<div class=\"ev-wk\" data-m=\"${isM}\">${isM?WD.map(w=>`<div cla"
+   }
+  ]
+ },
+ "ev-wkh": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3050,
+    "ctx": "ev-wk\" data-m=\"${isM}\">${isM?WD.map(w=>`<div class=\"ev-wkh\">${w}</div>`).join(''):''}${'<div></div>'"
+   }
+  ]
+ },
+ "ev-legend": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   },
+   {
+    "fn": "detailHabit",
+    "count": 1,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3050,
+    "ctx": "at(pad)}${days.map(cell).join('')}</div><div class=\"ev-legend\"><span><i data-s=\"full\"></i>ครบทุกอย่า"
+   },
+   {
+    "fn": "detailHabit",
+    "line": 3457,
+    "ctx": "iv><div id=\"fcHabit\" data-keep></div>   <div class=\"ev-legend\"><span><i data-state=\"done\"></i>ทำแล้ว"
+   }
+  ]
+ },
+ "ev-bars": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3055,
+    "ctx": "ั้งจากที่กำหนดไว้ ใน 4 สัปดาห์ล่าสุด</p><div class=\"ev-bars\">${wd.map((w,i)=>`<div data-top=\"${!!(hi"
+   }
+  ]
+ },
+ "ev-bar-col": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3055,
+    "ctx": "&&ins&&hi.i===i)}\"><b>${w.k}/${w.t}</b><span class=\"ev-bar-col\"><i style=\"height:${w.t?Math.round(10"
+   }
+  ]
+ },
+ "ev-srg": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3056,
+    "ctx": "a-date=\"${TODAY}\" data-key=\"s-${h.id}\"><span class=\"ev-srg\" style=\"--p:${s.t?Math.round(s.ok/s.t*100"
+   }
+  ]
+ },
+ "ev-trail": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3056,
+    "ctx": "${st?` · ต่อเนื่อง ${st} วัน`:''}</span><div class=\"ev-trail\" data-m=\"${isM}\">${days.map(({ds})=>{co"
+   }
+  ]
+ },
+ "ev-sum-lab": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3058,
+    "ctx": "/span><small>/${cur.t} วัน</small></div><div class=\"ev-sum-lab\">วันที่ทำครบทุกกิจวัตร ใน ${lbl}ที่ผ่"
+   }
+  ]
+ },
+ "ev-next": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3058,
+    "ctx": "กกิจวัตร ใน ${lbl}ที่ผ่านมา</div>${cmp?`<div class=\"ev-next\">${cmp}</div>`:''}</section>   <div clas"
+   }
+  ]
+ },
+ "ev-stat-grid": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3059,
+    "ctx": "\"ev-next\">${cmp}</div>`:''}</section>   <div class=\"ev-stat-grid u-grid\">${[['flame',`${best}<small>"
+   }
+  ]
+ },
+ "ev-stile": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3059,
+    "ctx": "4 สัปดาห์':'7 วัน'}`]].map(([ic,v,l])=>`<div class=\"ev-stile\" data-k=\"${ic}\"><i>${ic==='flame'?FLAME"
+   }
+  ]
+ },
+ "ev-daycard": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3060,
+    "ctx": "l}</span></div>`).join('')}</div>   <section class=\"ev-card ev-daycard\"><div class=\"ev-daysum\"><h2 c"
+   }
+  ]
+ },
+ "ev-daysum": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3060,
+    "ctx": ">   <section class=\"ev-card ev-daycard\"><div class=\"ev-daysum\"><h2 class=\"ev-group\" style=\"padding:0"
+   }
+  ]
+ },
+ "ev-daysum-n": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3060,
+    "ctx": "-group\" style=\"padding:0\">แต่ละวัน</h2><span class=\"ev-daysum-n\"><b>${cur.f}</b><small>/${cur.t} วัน"
+   }
+  ]
+ },
+ "ev-daysum-t": {
+  "creators": [
+   {
+    "fn": "VIEWS.stats",
+    "count": 1,
+    "fn_chars": 4953,
+    "fn_start_line": 3040
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "VIEWS.stats",
+    "line": 3060,
+    "ctx": "><small>/${cur.t} วัน</small></span></div><p class=\"ev-hint ev-daysum-t\">${cur.t?`ทำครบทุกอย่าง ${cu"
+   }
+  ]
+ },
+ "ev-seg": {
+  "creators": [
+   {
+    "fn": "seg",
+    "count": 1,
+    "fn_chars": 177,
+    "fn_start_line": 3070
+   },
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   },
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "seg",
+    "line": 3070,
+    "ctx": "u:'m',err:''}); const seg=(act,o,cur)=>`<div class=\"ev-seg\">${o.map(([k,l])=>`<button type=\"button\""
+   },
+   {
+    "fn": "patch",
+    "line": 2991,
+    "ctx": "if(from.classList&&(from.classList.contains('ev-seg')||from.classList.contains('ev-seg-radio'))){to.",
+    "kind": "referenced"
+   },
+   {
+    "fn": "kbSync",
+    "line": 3391,
+    "ctx": "ดียววิ่งจากปุ่มเดิมไปปุ่มใหม่ ใช้กับทุกแถบ (.ev-seg / .ev-seg-radio) */ (function segThumb(){let q=f",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-wrap": {
+  "creators": [
+   {
+    "fn": "chips",
+    "count": 1,
+    "fn_chars": 400,
+    "fn_start_line": 3071
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "chips",
+    "line": 3071,
+    "ctx": "('')}</div>`; const chips=(act,o,arr)=>`<div class=\"ev-filters ev-wrap\">${o.map(([k,l])=>`<button ty"
+   }
+  ]
+ },
+ "ev-fld": {
+  "creators": [
+   {
+    "fn": "ffld",
+    "count": 1,
+    "fn_chars": 84,
+    "fn_start_line": 3073
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "ffld",
+    "line": 3073,
+    "ctx": "เวลา + วันเจาะจง) */ const ffld=(l,h)=>`<div class=\"ev-fld\"><span class=\"ev-cap\">${l}</span>${h}</di"
+   }
+  ]
+ },
+ "ev-cap": {
+  "creators": [
+   {
+    "fn": "ffld",
+    "count": 1,
+    "fn_chars": 84,
+    "fn_start_line": 3073
+   },
+   {
+    "fn": "detailTask",
+    "count": 1,
+    "fn_chars": 634,
+    "fn_start_line": 3458
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "ffld",
+    "line": 3073,
+    "ctx": "const ffld=(l,h)=>`<div class=\"ev-fld\"><span class=\"ev-cap\">${l}</span>${h}</div>`; const sect=(titl"
+   },
+   {
+    "fn": "detailTask",
+    "line": 3459,
+    "ctx": "DAY;  return `<section class=\"ev-card\"><span class=\"ev-cap\">สถานะ</span><div style=\"margin:10px 0 14"
+   }
+  ]
+ },
+ "ev-sect": {
+  "creators": [
+   {
+    "fn": "sect",
+    "count": 1,
+    "fn_chars": 181,
+    "fn_start_line": 3074
+   },
+   {
+    "fn": "repeatSect",
+    "count": 1,
+    "fn_chars": 239,
+    "fn_start_line": 3087
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "sect",
+    "line": 3074,
+    "ctx": "st sect=(title,hint,body,head='')=>`<section class=\"ev-sect\"><div class=\"ev-sect-h\"><div><b>${title}"
+   },
+   {
+    "fn": "repeatSect",
+    "line": 3087,
+    "ctx": "รกทางสายตา) */ const repeatSect=T=>`<section class=\"ev-sect ev-sect-row\"><button type=\"button\" class"
+   }
+  ]
+ },
+ "ev-sect-h": {
+  "creators": [
+   {
+    "fn": "sect",
+    "count": 1,
+    "fn_chars": 181,
+    "fn_start_line": 3074
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "sect",
+    "line": 3074,
+    "ctx": "ody,head='')=>`<section class=\"ev-sect\"><div class=\"ev-sect-h\"><div><b>${title}</b>${hint?`<small>${"
+   }
+  ]
+ },
+ "ev-tf": {
+  "creators": [
+   {
+    "fn": "tf",
+    "count": 1,
+    "fn_chars": 211,
+    "fn_start_line": 3075
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "tf",
+    "line": 3075,
+    "ctx": ",label)=>{const v=D[name]||'';return `<label class=\"ev-tf\"><span>${label}</span><b>${v?v+' น.':'เลือ"
+   }
+  ]
+ },
+ "ev-stepper": {
+  "creators": [
+   {
+    "fn": "stepper",
+    "count": 1,
+    "fn_chars": 302,
+    "fn_start_line": 3076
+   },
+   {
+    "fn": "dvHTML",
+    "count": 1,
+    "fn_chars": 693,
+    "fn_start_line": 3477
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "stepper",
+    "line": 3076,
+    "ctx": "</label>`}; const stepper=(l,act,v,u)=>`<div class=\"ev-stepper\"><span>${l}</span><div class=\"ev-step"
+   },
+   {
+    "fn": "dvHTML",
+    "line": 3477,
+    "ctx": "><p class=\"ev-sub\">${fmtDate(DV.ds)}</p><div class=\"ev-stepper\" style=\"margin:14px 0 4px;justify-con"
+   }
+  ]
+ },
+ "ev-dbox": {
+  "creators": [
+   {
+    "fn": "dbox",
+    "count": 1,
+    "fn_chars": 357,
+    "fn_start_line": 3077
+   },
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "<document.on:change#3>",
+    "count": 1,
+    "fn_chars": 142,
+    "fn_start_line": 3757
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dbox",
+    "line": 3077,
+    "ctx": ",label)=>{const v=D[name]||'';return `<label class=\"ev-dbox\"><svg viewBox=\"0 0 24 24\" fill=\"none\" st"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3116,
+    "ctx": "'date')}</div>`+(rd.endMode==='date'?`<label class=\"ev-dbox\"><svg viewBox=\"0 0 24 24\" fill=\"none\" st"
+   },
+   {
+    "fn": "<document.on:change#3>",
+    "line": 3757,
+    "ctx": ".target.closest&&e.target.closest('.ev-tbox,.ev-dbox')&&D)renderForm()}); </script>  </body></html>",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-qd": {
+  "creators": [
+   {
+    "fn": "qdate",
+    "count": 1,
+    "fn_chars": 286,
+    "fn_start_line": 3078
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "qdate",
+    "line": 3078,
+    "ctx": "date=()=>{const t0=parse(TODAY);return `<div class=\"ev-qd\">${[[0,'วันนี้'],[1,'พรุ่งนี้'],[7,'สัปดาห"
+   }
+  ]
+ },
+ "ev-opt": {
+  "creators": [
+   {
+    "fn": "opt",
+    "count": 1,
+    "fn_chars": 312,
+    "fn_start_line": 3085
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "opt",
+    "line": 3085,
+    "ctx": "pt=(label,on,act,id)=>`<button type=\"button\" class=\"ev-opt\" aria-pressed=\"${!!on}\" data-act=\"${act}\""
+   }
+  ]
+ },
+ "ev-radio": {
+  "creators": [
+   {
+    "fn": "opt",
+    "count": 1,
+    "fn_chars": 312,
+    "fn_start_line": 3085
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "opt",
+    "line": 3085,
+    "ctx": "{!!on}\" data-act=\"${act}\" data-id=\"${id}\"><i class=\"ev-radio\" aria-hidden=\"true\"></i><span>${label}<"
+   }
+  ]
+ },
+ "ev-sect-row": {
+  "creators": [
+   {
+    "fn": "repeatSect",
+    "count": 1,
+    "fn_chars": 239,
+    "fn_start_line": 3087
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "repeatSect",
+    "line": 3087,
+    "ctx": "รกทางสายตา) */ const repeatSect=T=>`<section class=\"ev-sect ev-sect-row\"><button type=\"button\" class"
+   }
+  ]
+ },
+ "ev-srow": {
+  "creators": [
+   {
+    "fn": "repeatSect",
+    "count": 1,
+    "fn_chars": 239,
+    "fn_start_line": 3087
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "repeatSect",
+    "line": 3087,
+    "ctx": "=\"ev-sect ev-sect-row\"><button type=\"button\" class=\"ev-srow\" data-act=\"dsub\" data-id=\"repeat\"><span>"
+   }
+  ]
+ },
+ "ev-switch": {
+  "creators": [
+   {
+    "fn": "remSect",
+    "count": 1,
+    "fn_chars": 845,
+    "fn_start_line": 3088
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "remSect",
+    "line": 3089,
+    "ctx": ".m===0));  const head=`<button type=\"button\" class=\"ev-switch\" role=\"switch\" aria-checked=\"${on}\" da"
+   }
+  ]
+ },
+ "ev-remrow": {
+  "creators": [
+   {
+    "fn": "remSect",
+    "count": 1,
+    "fn_chars": 845,
+    "fn_start_line": 3088
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "remSect",
+    "line": 3090,
+    "ctx": "tton>`;  const rows=extra.map(([r,i])=>`<div class=\"ev-remrow\"><i>${icon('bell')}</i><b>${remText(r)"
+   }
+  ]
+ },
+ "ev-addrow": {
+  "creators": [
+   {
+    "fn": "remSect",
+    "count": 1,
+    "fn_chars": 845,
+    "fn_start_line": 3088
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "remSect",
+    "line": 3091,
+    "ctx": ".join('');  const add=`<button type=\"button\" class=\"ev-addrow\" data-act=\"dsub\" data-id=\"rem\" ${D.rem"
+   }
+  ]
+ },
+ "ev-remlist": {
+  "creators": [
+   {
+    "fn": "remSect",
+    "count": 1,
+    "fn_chars": 845,
+    "fn_start_line": 3088
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "remSect",
+    "line": 3092,
+    "ctx": "นตามเวลาที่ตั้ง'):'ปิดอยู่',on?`${rows?`<div class=\"ev-remlist\">${rows}</div>`:''}${add}`:'',head)};"
+   }
+  ]
+ },
+ "ev-title-input": {
+  "creators": [
+   {
+    "fn": "formBody",
+    "count": 1,
+    "fn_chars": 981,
+    "fn_start_line": 3093
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "formBody",
+    "line": 3094,
+    "ctx": "ุมชมรม',class:'ชื่อวิชา'}[T];  let h=`<input class=\"ev-title-input\" name=\"title\" value=\"${esc(D.titl"
+   }
+  ]
+ },
+ "ev-form-err": {
+  "creators": [
+   {
+    "fn": "formBody",
+    "count": 1,
+    "fn_chars": 981,
+    "fn_start_line": 3093
+   },
+   {
+    "fn": "<document.on:submit>",
+    "count": 1,
+    "fn_chars": 883,
+    "fn_start_line": 3611
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "formBody",
+    "line": 3094,
+    "ctx": "xlength=\"80\" aria-label=\"ชื่อ\">${D.err?`<div class=\"ev-form-err\" role=\"alert\">${esc(D.err)}</div>`:'"
+   },
+   {
+    "fn": "<document.on:submit>",
+    "line": 3614,
+    "ctx": "rr'))f.insertAdjacentHTML('afterbegin','<div class=\"ev-form-err\" role=\"alert\">ชื่อแชทต้องไม่ว่าง</di"
+   }
+  ]
+ },
+ "ev-unit": {
+  "creators": [
+   {
+    "fn": "formBody",
+    "count": 1,
+    "fn_chars": 981,
+    "fn_start_line": 3093
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "formBody",
+    "line": 3095,
+    "ctx": "('เป้าหมายต่อวัน','dtarget',D.target,`<input class=\"ev-unit\" name=\"unitName\" value=\"${esc(D.unitName"
+   }
+  ]
+ },
+ "ev-in2": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 2,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "formBody",
+    "count": 1,
+    "fn_chars": 981,
+    "fn_start_line": 3093
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "formBody",
+    "line": 3097,
+    "ctx": "ask')h+=sect('วิชา/หมวด','ไม่บังคับ',`<input class=\"ev-in2\" name=\"subject\" value=\"${esc(D.subject)}\""
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3112,
+    "ctx": "t')return ['การแจ้งเตือนที่กำหนดเอง',`<input class=\"ev-in2 ev-numw\" name=\"cn\" type=\"number\" inputmod"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3115,
+    "ctx": "':ffld('ซ้ำทุก',`<div class=\"ev-cust\"><input class=\"ev-in2 ev-num\" name=\"rdEvery\" type=\"number\" inpu"
+   }
+  ]
+ },
+ "ev-types": {
+  "creators": [
+   {
+    "fn": "typeBody",
+    "count": 1,
+    "fn_chars": 256,
+    "fn_start_line": 3099
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "typeBody",
+    "line": 3099,
+    "ctx": "return h+remSect()} const typeBody=()=>`<div class=\"ev-types\">${Object.entries(TYPE_INFO).map(([k,[i"
+   }
+  ]
+ },
+ "ev-type": {
+  "creators": [
+   {
+    "fn": "typeBody",
+    "count": 1,
+    "fn_chars": 256,
+    "fn_start_line": 3099
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "typeBody",
+    "line": 3099,
+    "ctx": "ntries(TYPE_INFO).map(([k,[ic,d]])=>`<button class=\"ev-type\" data-act=\"dtype\" data-id=\"${k}\"><span c"
+   }
+  ]
+ },
+ "ev-numw": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgSub",
+    "line": 3112,
+    "ctx": "t')return ['การแจ้งเตือนที่กำหนดเอง',`<input class=\"ev-in2 ev-numw\" name=\"cn\" type=\"number\" inputmod"
+   }
+  ]
+ },
+ "ev-opts": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 2,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "dlgBase",
+    "count": 2,
+    "fn_chars": 916,
+    "fn_start_line": 3118
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgSub",
+    "line": 3112,
+    "ctx": "value=\"${esc(D.cn)}\" aria-label=\"จำนวน\"><div class=\"ev-opts\">${unitRadios()}</div>`,back+'<button cl"
+   },
+   {
+    "fn": "dlgSub",
+    "line": 3116,
+    "ctx": ".days)):'');  const end=ffld('สิ้นสุด',`<div class=\"ev-opts\">${opt('ไม่สิ้นสุด',rd.endMode!=='date',"
+   },
+   {
+    "fn": "dlgBase",
+    "line": 3120,
+    "ctx": "&D.endMode!=='date';   return ['ทำซ้ำ',`<div class=\"ev-opts\">${pres.map(([k,l])=>opt(l,isPre&&u===k,"
+   },
+   {
+    "fn": "dlgBase",
+    "line": 3123,
+    "ctx": "น</button>'];  return ['เตือนล่วงหน้า',`<div class=\"ev-opts\">${REM_QUICK.map(m=>opt(remText({k:'befo"
+   }
+  ]
+ },
+ "ev-cust": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgSub",
+    "line": 3115,
+    "ctx": "const top=T==='class'?'':ffld('ซ้ำทุก',`<div class=\"ev-cust\"><input class=\"ev-in2 ev-num\" name=\"rdEv"
+   }
+  ]
+ },
+ "ev-num": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgSub",
+    "line": 3115,
+    "ctx": "':ffld('ซ้ำทุก',`<div class=\"ev-cust\"><input class=\"ev-in2 ev-num\" name=\"rdEvery\" type=\"number\" inpu"
+   }
+  ]
+ },
+ "ev-seg-radio": {
+  "creators": [
+   {
+    "fn": "dlgSub",
+    "count": 1,
+    "fn_chars": 1930,
+    "fn_start_line": 3111
+   },
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   },
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgSub",
+    "line": 3115,
+    "ctx": "=\"${esc(rd.every)}\" aria-label=\"ซ้ำทุก\"><div class=\"ev-seg-radio\" role=\"radiogroup\" aria-label=\"หน่ว"
+   },
+   {
+    "fn": "patch",
+    "line": 2991,
+    "ctx": "contains('ev-seg')||from.classList.contains('ev-seg-radio'))){to.setAttribute('style',from.getAttrib",
+    "kind": "referenced"
+   },
+   {
+    "fn": "kbSync",
+    "line": 3391,
+    "ctx": "กปุ่มเดิมไปปุ่มใหม่ ใช้กับทุกแถบ (.ev-seg / .ev-seg-radio) */ (function segThumb(){let q=false;const",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-dlg-body": {
+  "creators": [
+   {
+    "fn": "dlgHTML",
+    "count": 1,
+    "fn_chars": 156,
+    "fn_start_line": 3124
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "dlgHTML",
+    "line": 3124,
+    "ctx": "const dlgHTML=(t,b,a,id)=>`<h3>${t}</h3><div class=\"ev-form ev-dlg-body\" id=\"${id||'dlgForm'}\">${b}<"
+   }
+  ]
+ },
+ "ev-round": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3158,
+    "ctx": "y:grid;gap:6px;justify-items:center\"><button class=\"ev-round\" ${big?'data-big=\"true\"':''} data-act=\""
+   }
+  ]
+ },
+ "ev-btn-danger": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3160,
+    "ctx": "k')}</button><h2>จับเวลา</h2>${mine?`<button class=\"ev-btn-danger ev-btn-sm\" data-act=\"tcancel\">ยกเล"
+   }
+  ]
+ },
+ "ev-btn-sm": {
+  "creators": [
+   {
+    "fn": "noticeHTML",
+    "count": 4,
+    "fn_chars": 943,
+    "fn_start_line": 3269
+   },
+   {
+    "fn": "cardHTML",
+    "count": 3,
+    "fn_chars": 756,
+    "fn_start_line": 3255
+   },
+   {
+    "fn": "limitBanner",
+    "count": 3,
+    "fn_chars": 823,
+    "fn_start_line": 3265
+   },
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   },
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3160,
+    "ctx": "k')}</button><h2>จับเวลา</h2>${mine?`<button class=\"ev-btn-danger ev-btn-sm\" data-act=\"tcancel\">ยกเล"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "row\" style=\"margin-top:12px;gap:8px\"><button class=\"ev-btn-primary ev-btn-sm\" data-act=\"ai-ok\" data-"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "ai-ok\" data-id=\"${i}\">ยืนยัน</button><button class=\"ev-btn-ghost ev-btn-sm\" data-act=\"ai-edit\" data-"
+   },
+   {
+    "fn": "cardHTML",
+    "line": 3256,
+    "ctx": "edit\" data-id=\"${i}\">แก้ก่อน</button><button class=\"ev-btn-ghost ev-btn-sm\" data-act=\"ai-no\" data-id"
+   },
+   {
+    "fn": "limitBanner",
+    "line": 3268,
+    "ctx": "b}</span></div>${DEMO?'<button type=\"button\" class=\"ev-btn-ghost ev-btn-sm\" data-act=\"ai-demo-reset\""
+   },
+   {
+    "fn": "limitBanner",
+    "line": 3268,
+    "ctx": "t\">รีเซ็ต</button>':g?'<button type=\"button\" class=\"ev-btn-ghost ev-btn-sm\" data-act=\"ai-retry-globa"
+   }
+  ]
+ },
+ "ev-dial": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3162,
+    "ctx": ")}ทำแล้ว ${val(it,UI.fdate)}</p></div>  <div class=\"ev-dial\" id=\"dial\" data-run=\"${run}\" style=\"--p:"
+   }
+  ]
+ },
+ "ev-dial-face": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3162,
+    "ctx": "ial\" data-run=\"${run}\" style=\"--p:${p}\"><div class=\"ev-dial-face\"><div class=\"ev-digits\" id=\"digits\""
+   }
+  ]
+ },
+ "ev-digits": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3162,
+    "ctx": "le=\"--p:${p}\"><div class=\"ev-dial-face\"><div class=\"ev-digits\" id=\"digits\">${fmtClock(ms)}</div><spa"
+   }
+  ]
+ },
+ "ev-focus-actions": {
+  "creators": [
+   {
+    "fn": "focusBody",
+    "count": 1,
+    "fn_chars": 1500,
+    "fn_start_line": 3157
+   },
+   {
+    "fn": "refreshFocus",
+    "count": 1,
+    "fn_chars": 615,
+    "fn_start_line": 3166
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "focusBody",
+    "line": 3162,
+    "ctx": "เวลา':'หยุดชั่วคราว'}</span></div></div><div class=\"ev-focus-actions\">${acts}</div>  <p class=\"ev-su"
+   },
+   {
+    "fn": "refreshFocus",
+    "line": 3168,
+    "ctx": "งที่ 229,541) */  const fa=p.querySelector('.ev-focus-actions'),before=fa?fa.children.length:0;patch",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-md-code": {
+  "creators": [
+   {
+    "fn": "mdInline",
+    "count": 1,
+    "fn_chars": 1374,
+    "fn_start_line": 3185
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdInline",
+    "line": 3189,
+    "ctx": "[\\s\\S]*?[^`])\\1(?!`)/g,(_,__,c)=>hold('<code class=\"ev-md-code\">'+MD_ESC(c.trim())+'</code>'));  s=M"
+   }
+  ]
+ },
+ "ev-md-a": {
+  "creators": [
+   {
+    "fn": "mdInline",
+    "count": 2,
+    "fn_chars": 1374,
+    "fn_start_line": 3185
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdInline",
+    "line": 3191,
+    "ctx": "_SAFE_URL.test(url))return t;return hold('<a class=\"ev-md-a\" href=\"'+MD_ESC(url)+'\" target=\"_blank\""
+   },
+   {
+    "fn": "mdInline",
+    "line": 3192,
+    "ctx": "[^\\s<)]+[^\\s<).,;:!?])/g,(m,p,u)=>p+hold('<a class=\"ev-md-a\" href=\"'+u+'\" target=\"_blank\" rel=\"noope"
+   }
+  ]
+ },
+ "ev-md-check": {
+  "creators": [
+   {
+    "fn": "mdList",
+    "count": 1,
+    "fn_chars": 1419,
+    "fn_start_line": 3205
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdList",
+    "line": 3213,
+    "ctx": "s+(.*)$/);if(cb){box='<input type=\"checkbox\" class=\"ev-md-check\" disabled'+(cb[1]!==' '?' checked':'"
+   }
+  ]
+ },
+ "ev-md-li'+(cb?'": {
+  "creators": [
+   {
+    "fn": "mdList",
+    "count": 1,
+    "fn_chars": 1419,
+    "fn_start_line": 3205
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdList",
+    "line": 3215,
+    "ctx": "eplace(/^ {0,4}/,''))):'';   items.push('<li class=\"ev-md-li'+(cb?' ev-md-task':'')+'\">'+box+mdInlin"
+   }
+  ]
+ },
+ "ev-md-task':'')+'": {
+  "creators": [
+   {
+    "fn": "mdList",
+    "count": 1,
+    "fn_chars": 1419,
+    "fn_start_line": 3205
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdList",
+    "line": 3215,
+    "ctx": "eplace(/^ {0,4}/,''))):'';   items.push('<li class=\"ev-md-li'+(cb?' ev-md-task':'')+'\">'+box+mdInlin"
+   }
+  ]
+ },
+ "ev-md-list": {
+  "creators": [
+   {
+    "fn": "mdList",
+    "count": 1,
+    "fn_chars": 1419,
+    "fn_start_line": 3205
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdList",
+    "line": 3216,
+    "ctx": "tag=ordered?'ol':'ul';return {html:'<'+tag+' class=\"ev-md-list\"'+(ordered&&startNum!==1?' start=\"'+s"
+   }
+  ]
+ },
+ "ev-md-pre": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3223,
+    "ctx": "dy.push(lines[i]);i++}i++;    out.push('<div class=\"ev-md-pre\">'+(lang?'<span class=\"ev-md-lang\">'+M"
+   }
+  ]
+ },
+ "ev-md-lang": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3223,
+    "ctx": ".push('<div class=\"ev-md-pre\">'+(lang?'<span class=\"ev-md-lang\">'+MD_ESC(lang)+'</span>':'')+'<pre><"
+   }
+  ]
+ },
+ "ev-md-h": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3225,
+    "ctx": "n=m[1].length;out.push('<h'+(n+2>6?6:n+2)+' class=\"ev-md-h ev-md-h'+n+'\">'+mdInline(m[2])+'</h'+(n+"
+   }
+  ]
+ },
+ "ev-md-h'+n+'": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3225,
+    "ctx": "n=m[1].length;out.push('<h'+(n+2>6?6:n+2)+' class=\"ev-md-h ev-md-h'+n+'\">'+mdInline(m[2])+'</h'+(n+"
+   }
+  ]
+ },
+ "ev-md-hr": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3226,
+    "ctx": "])(\\s*\\1){2,}\\s*$/.test(line)){out.push('<hr class=\"ev-md-hr\">');i++;continue}   if(line.includes('|"
+   }
+  ]
+ },
+ "ev-md-tablewrap": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3231,
+    "ctx": "+mdInline(t)+'</'+tag+'>';    out.push('<div class=\"ev-md-tablewrap\"><table class=\"ev-md-table\"><the"
+   }
+  ]
+ },
+ "ev-md-table": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3231,
+    "ctx": "ut.push('<div class=\"ev-md-tablewrap\"><table class=\"ev-md-table\"><thead><tr>'+head.map((c,k)=>cell(c"
+   }
+  ]
+ },
+ "ev-md-quote": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3232,
+    "ctx": "^\\s{0,3}>\\s?/,''));i++}out.push('<blockquote class=\"ev-md-quote\">'+mdBlocks(q)+'</blockquote>');cont"
+   }
+  ]
+ },
+ "ev-md-p": {
+  "creators": [
+   {
+    "fn": "mdBlocks",
+    "count": 1,
+    "fn_chars": 2424,
+    "fn_start_line": 3217
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mdBlocks",
+    "line": 3237,
+    "ctx": "'))){para.push(lines[i]);i++}   out.push('<p class=\"ev-md-p\">'+mdInline(para.join('\\n'))+'</p>')}  r"
+   }
+  ]
+ },
+ "ev-limit": {
+  "creators": [
+   {
+    "fn": "limitBanner",
+    "count": 1,
+    "fn_chars": 823,
+    "fn_start_line": 3265
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "limitBanner",
+    "line": 3268,
+    "ctx": "(${bkkClock(L.resetAt)} น.)`;  return `<div class=\"ev-limit\" role=\"status\" data-key=\"limit\"><span c"
+   }
+  ]
+ },
+ "ev-limit-ic": {
+  "creators": [
+   {
+    "fn": "limitBanner",
+    "count": 1,
+    "fn_chars": 823,
+    "fn_start_line": 3265
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "limitBanner",
+    "line": 3268,
+    "ctx": "-limit\" role=\"status\" data-key=\"limit\"><span class=\"ev-limit-ic\">${icon('clock')}</span><div class=\""
+   }
+  ]
+ },
+ "ev-notice": {
+  "creators": [
+   {
+    "fn": "noticeHTML",
+    "count": 2,
+    "fn_chars": 943,
+    "fn_start_line": 3269
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "noticeHTML",
+    "line": 3270,
+    "ctx": "return '';  if(n.kind==='error')return `<div class=\"ev-notice\" data-key=\"notice\"><b>ส่งข้อความไม่สำเ"
+   },
+   {
+    "fn": "noticeHTML",
+    "line": 3271,
+    "ctx": "`;  const g=n.reason==='global';return `<div class=\"ev-notice\" data-key=\"notice\"><b>ข้อความนี้ยังไม่"
+   }
+  ]
+ },
+ "ev-composer-bar": {
+  "creators": [
+   {
+    "fn": "composerHTML",
+    "count": 1,
+    "fn_chars": 605,
+    "fn_start_line": 3272
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "composerHTML",
+    "line": 3273,
+    "ctx": "ามถึง AI\" ${L?'disabled':''}></textarea><div class=\"ev-composer-bar\"><button type=\"button\" class=\"ev"
+   }
+  ]
+ },
+ "ev-plus": {
+  "creators": [
+   {
+    "fn": "composerHTML",
+    "count": 1,
+    "fn_chars": 605,
+    "fn_start_line": 3272
+   },
+   {
+    "fn": "<document.on:mousedown>",
+    "count": 1,
+    "fn_chars": 114,
+    "fn_start_line": 3607
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "composerHTML",
+    "line": 3273,
+    "ctx": "lass=\"ev-composer-bar\"><button type=\"button\" class=\"ev-plus\" data-act=\"ai-plus\" aria-haspopup=\"menu\""
+   },
+   {
+    "fn": "<document.on:mousedown>",
+    "line": 3607,
+    "ctx": ",e=>{if(e.target.closest?.('.ev-sugg button,.ev-plus'))e.preventDefault()}); document.addEventListen",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-send": {
+  "creators": [
+   {
+    "fn": "composerHTML",
+    "count": 1,
+    "fn_chars": 605,
+    "fn_start_line": 3272
+   },
+   {
+    "fn": "aiAutosize",
+    "count": 1,
+    "fn_chars": 626,
+    "fn_start_line": 3296
+   },
+   {
+    "fn": "<document.on:click#2>",
+    "count": 1,
+    "fn_chars": 138,
+    "fn_start_line": 3610
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "composerHTML",
+    "line": 3273,
+    "ctx": "isabled':''}>${icon('plus')}</button><button class=\"ev-send\" data-empty=\"true\" aria-label=\"ส่ง\" ${L?"
+   },
+   {
+    "fn": "aiAutosize",
+    "line": 3300,
+    "ctx": "--ta-h','37px');  const sb=f.querySelector('.ev-send');if(sb)sb.dataset.empty=String(!t.value.trim()",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:click#2>",
+    "line": 3610,
+    "ctx": "ner('click',e=>{const b=e.target.closest?.('.ev-send');if(!b||b.disabled)return;e.preventDefault();a",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-ai-mark": {
+  "creators": [
+   {
+    "fn": "<const AI_MARK>",
+    "count": 1,
+    "fn_chars": 236,
+    "fn_start_line": 3275
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<const AI_MARK>",
+    "line": 3275,
+    "ctx": "=AI.draft;aiAutosize()} const AI_MARK='<span class=\"ev-ai-mark\" aria-hidden=\"true\">'+icon('spark')+'"
+   }
+  ]
+ },
+ "ev-msg-actions": {
+  "creators": [
+   {
+    "fn": "msgActions",
+    "count": 1,
+    "fn_chars": 482,
+    "fn_start_line": 3276
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "msgActions",
+    "line": 3276,
+    "ctx": "ลมพื้นเดียว */ const msgActions=(m,i)=>`<div class=\"ev-msg-actions\"><button data-act=\"ai-copy\" data-"
+   }
+  ]
+ },
+ "ev-bubble-user": {
+  "creators": [
+   {
+    "fn": "aiMsgHTML",
+    "count": 1,
+    "fn_chars": 319,
+    "fn_start_line": 3278
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiMsgHTML",
+    "line": 3278,
+    "ctx": "iMsgHTML(m,i,lastA){return m.who==='u'?`<div class=\"ev-bubble-user\" data-key=\"m${i}\">${esc(m.text)}<"
+   }
+  ]
+ },
+ "ev-bubble-ai": {
+  "creators": [
+   {
+    "fn": "aiMsgHTML",
+    "count": 1,
+    "fn_chars": 319,
+    "fn_start_line": 3278
+   },
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiMsgHTML",
+    "line": 3278,
+    "ctx": "data-key=\"m${i}\">${esc(m.text)}</div>`:`<div class=\"ev-bubble-ai ev-md\" data-key=\"m${i}\">${mdToHtml("
+   },
+   {
+    "fn": "aiBodyHTML",
+    "line": 3282,
+    "ctx": "gHTML(m,i,lastA)).join('')}${AI.typing?'<div class=\"ev-bubble-ai ev-typing\" data-key=\"typing\"><i></i"
+   }
+  ]
+ },
+ "ev-md": {
+  "creators": [
+   {
+    "fn": "aiMsgHTML",
+    "count": 1,
+    "fn_chars": 319,
+    "fn_start_line": 3278
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiMsgHTML",
+    "line": 3278,
+    "ctx": "data-key=\"m${i}\">${esc(m.text)}</div>`:`<div class=\"ev-bubble-ai ev-md\" data-key=\"m${i}\">${mdToHtml("
+   }
+  ]
+ },
+ "ev-disc": {
+  "creators": [
+   {
+    "fn": "aiMsgHTML",
+    "count": 1,
+    "fn_chars": 319,
+    "fn_start_line": 3278
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiMsgHTML",
+    "line": 3278,
+    "ctx": "{msgActions(m,i)}${i===lastA&&!AI.typing?'<p class=\"ev-disc\">AI อาจผิดพลาดได้ ตรวจสอบคำตอบอีกครั้ง</"
+   }
+  ]
+ },
+ "ev-ai-hello": {
+  "creators": [
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBodyHTML",
+    "line": 3280,
+    "ctx": "!c||!c.msgs.length)&&!AI.typing)return `<div class=\"ev-ai-hello\" data-key=\"hello\">${AI_MARK}<h3>${fi"
+   }
+  ]
+ },
+ "ev-sugg": {
+  "creators": [
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   },
+   {
+    "fn": "<document.on:mousedown>",
+    "count": 1,
+    "fn_chars": 114,
+    "fn_start_line": 3607
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBodyHTML",
+    "line": 3280,
+    "ctx": "margin-top:-6px\">มีอะไรให้ช่วยวันนี้</p><div class=\"ev-sugg\">${SUGG.map((s,i)=>`<button type=\"button"
+   },
+   {
+    "fn": "<document.on:mousedown>",
+    "line": 3607,
+    "ctx": "ener('mousedown',e=>{if(e.target.closest?.('.ev-sugg button,.ev-plus'))e.preventDefault()}); documen",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-chat": {
+  "creators": [
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBodyHTML",
+    "line": 3282,
+    "ctx": "ap(m=>m.who).lastIndexOf('a');  return `<div class=\"ev-chat\">${ms.map((m,i)=>aiMsgHTML(m,i,lastA)).j"
+   }
+  ]
+ },
+ "ev-typing": {
+  "creators": [
+   {
+    "fn": "aiBodyHTML",
+    "count": 1,
+    "fn_chars": 680,
+    "fn_start_line": 3279
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBodyHTML",
+    "line": 3282,
+    "ctx": "gHTML(m,i,lastA)).join('')}${AI.typing?'<div class=\"ev-bubble-ai ev-typing\" data-key=\"typing\"><i></i"
+   }
+  ]
+ },
+ "ev-drawer-grp": {
+  "creators": [
+   {
+    "fn": "aiRenderDrawer",
+    "count": 1,
+    "fn_chars": 947,
+    "fn_start_line": 3284
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiRenderDrawer",
+    "line": 3286,
+    "ctx": "ned?'ปักหมุด':'ล่าสุด';if(g!==last){h+=`<div class=\"ev-drawer-grp\" data-key=\"g-${g}\">${g}</div>`;las"
+   }
+  ]
+ },
+ "ev-chat-row": {
+  "creators": [
+   {
+    "fn": "aiRenderDrawer",
+    "count": 1,
+    "fn_chars": 947,
+    "fn_start_line": 3284
+   },
+   {
+    "fn": "<document.on:pointerdown#3>",
+    "count": 1,
+    "fn_chars": 462,
+    "fn_start_line": 3630
+   },
+   {
+    "fn": "<document.on:click#4>",
+    "count": 1,
+    "fn_chars": 161,
+    "fn_start_line": 3634
+   },
+   {
+    "fn": "<document.on:contextmenu>",
+    "count": 1,
+    "fn_chars": 104,
+    "fn_start_line": 3635
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiRenderDrawer",
+    "line": 3287,
+    "ctx": "-key=\"g-${g}\">${g}</div>`;last=g}   h+=`<div class=\"ev-chat-row\" data-key=\"c${c.id}\" data-cur=\"${c.i"
+   },
+   {
+    "fn": "<document.on:pointerdown#3>",
+    "line": 3630,
+    "ctx": "nterdown',e=>{const row=e.target.closest?.('.ev-chat-row');if(!row||e.button)return;if(e.target.clos",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:click#4>",
+    "line": 3634,
+    "ctx": "lick',e=>{if(LP3.fired&&e.target.closest?.('.ev-chat-row')){e.stopImmediatePropagation();e.preventDe",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:contextmenu>",
+    "line": 3635,
+    "ctx": "er('contextmenu',e=>{if(e.target.closest?.('.ev-chat-row'))e.preventDefault()}); document.addEventLi",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-use2": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3306,
+    "ctx": "้ว ใช้ต่อได้ในวันถัดไป'}[st];   return `<div class=\"ev-use2\" data-st=\"${st}\"><div class=\"ev-use2-top"
+   }
+  ]
+ },
+ "ev-use2-top": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3306,
+    "ctx": "n `<div class=\"ev-use2\" data-st=\"${st}\"><div class=\"ev-use2-top\"><i class=\"ev-use2-ic\">${icon('spark"
+   }
+  ]
+ },
+ "ev-use2-ic": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3306,
+    "ctx": "data-st=\"${st}\"><div class=\"ev-use2-top\"><i class=\"ev-use2-ic\">${icon('spark')}</i><div><b>ผู้ช่วย"
+   }
+  ]
+ },
+ "ev-use2-row": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 2,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3307,
+    "ctx": "?'soon':'done'}\">${lab}</span></div>    <div class=\"ev-use2-row\"><span>ถามไปแล้ว</span><em>${c.used}"
+   },
+   {
+    "fn": "usageCardHTML",
+    "line": 3308,
+    "ctx": "o=\"${cp}\" data-lv=\"${st}\"></i></div>    <div class=\"ev-use2-row\"><span>ความยาวบทสนทนา</span><em>ใช้ไ"
+   }
+  ]
+ },
+ "ev-bar-lg": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 2,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3307,
+    "ctx": "em>${c.used}/${c.limit} ครั้ง</em></div><div class=\"ev-bar ev-bar-lg\"><i data-k=\"u-calls\" data-to=\"$"
+   },
+   {
+    "fn": "usageCardHTML",
+    "line": 3308,
+    "ctx": "ทสนทนา</span><em>ใช้ไป ${tp}%</em></div><div class=\"ev-bar ev-bar-lg\"><i data-k=\"u-tok\" data-to=\"${t"
+   }
+  ]
+ },
+ "ev-use2-note": {
+  "creators": [
+   {
+    "fn": "usageCardHTML",
+    "count": 1,
+    "fn_chars": 1417,
+    "fn_start_line": 3302
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "usageCardHTML",
+    "line": 3309,
+    "ctx": "-to=\"${tp}\" data-lv=\"${st}\"></i></div>    <p class=\"ev-use2-note\">รีเซ็ตทุกเที่ยงคืน · ${resetIn(v.r"
+   }
+  ]
+ },
+ "ev-aibar": {
+  "creators": [
+   {
+    "fn": "aiBarHTML",
+    "count": 1,
+    "fn_chars": 413,
+    "fn_start_line": 3316
+   },
+   {
+    "fn": "aiBindOverlay",
+    "count": 1,
+    "fn_chars": 601,
+    "fn_start_line": 3326
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBarHTML",
+    "line": 3316,
+    "ctx": "ีละส่วนได้อิสระ */ const aiBarHTML=()=>`<div class=\"ev-aibar\"><button class=\"ev-roundbtn\" data-act=\""
+   },
+   {
+    "fn": "aiBindOverlay",
+    "line": 3326,
+    "ctx": ");if(!pg)return;const bar=pg.querySelector('.ev-aibar'),cw=pg.querySelector('.ev-composer-wrap');if(",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-roundbtn": {
+  "creators": [
+   {
+    "fn": "aiBarHTML",
+    "count": 1,
+    "fn_chars": 413,
+    "fn_start_line": 3316
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBarHTML",
+    "line": 3316,
+    "ctx": "aiBarHTML=()=>`<div class=\"ev-aibar\"><button class=\"ev-roundbtn\" data-act=\"ai-hist\" aria-label=\"เมนู"
+   }
+  ]
+ },
+ "ev-aititle": {
+  "creators": [
+   {
+    "fn": "aiBarHTML",
+    "count": 1,
+    "fn_chars": 413,
+    "fn_start_line": 3316
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBarHTML",
+    "line": 3316,
+    "ctx": "ชท\">${icon('list')}</button><h2 id=\"aiTitle\" class=\"ev-aititle\">AI</h2><div class=\"ev-capsule\"><butt"
+   }
+  ]
+ },
+ "ev-capsule": {
+  "creators": [
+   {
+    "fn": "aiBarHTML",
+    "count": 1,
+    "fn_chars": 413,
+    "fn_start_line": 3316
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiBarHTML",
+    "line": 3316,
+    "ctx": "id=\"aiTitle\" class=\"ev-aititle\">AI</h2><div class=\"ev-capsule\"><button data-act=\"ai-new\" aria-label"
+   }
+  ]
+ },
+ "ev-composer-wrap": {
+  "creators": [
+   {
+    "fn": "aiComposerWrapHTML",
+    "count": 1,
+    "fn_chars": 114,
+    "fn_start_line": 3318
+   },
+   {
+    "fn": "aiBindOverlay",
+    "count": 1,
+    "fn_chars": 601,
+    "fn_start_line": 3326
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiComposerWrapHTML",
+    "line": 3318,
+    "ctx": "></div>`; const aiComposerWrapHTML=()=>`<div class=\"ev-composer-wrap\"><form class=\"ev-composer\" id=\""
+   },
+   {
+    "fn": "aiBindOverlay",
+    "line": 3326,
+    "ctx": "ySelector('.ev-aibar'),cw=pg.querySelector('.ev-composer-wrap');if(!bar||!cw)return;  const FT=44,FB",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-composer": {
+  "creators": [
+   {
+    "fn": "aiComposerWrapHTML",
+    "count": 1,
+    "fn_chars": 114,
+    "fn_start_line": 3318
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiComposerWrapHTML",
+    "line": 3318,
+    "ctx": "TML=()=>`<div class=\"ev-composer-wrap\"><form class=\"ev-composer\" id=\"aiForm\"></form></div>`; const a"
+   }
+  ]
+ },
+ "ev-drawer-scrim": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3319,
+    "ctx": "</form></div>`; const aiDrawerHTML=()=>`<div class=\"ev-drawer-scrim\" id=\"dScrim\" data-open=\"false\" d"
+   }
+  ]
+ },
+ "ev-drawer": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3320,
+    "ctx": "en=\"false\" data-act=\"ai-hist\"></div>  <aside class=\"ev-drawer\" id=\"drawer\" data-open=\"false\" aria-la"
+   }
+  ]
+ },
+ "ev-drawer-head": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3320,
+    "ctx": "data-open=\"false\" aria-label=\"เมนูแชท\"><div class=\"ev-drawer-head\"><div class=\"ev-drawer-top\"><butt"
+   }
+  ]
+ },
+ "ev-drawer-top": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3320,
+    "ctx": "l=\"เมนูแชท\"><div class=\"ev-drawer-head\"><div class=\"ev-drawer-top\"><button class=\"ev-icon-btn\" data-"
+   }
+  ]
+ },
+ "ev-navrow": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 3,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3321,
+    "ctx": "</button><h2>Ordivel AI</h2></div>   <button class=\"ev-navrow\" data-act=\"ai-new\" data-cur=\"${CH.cur="
+   },
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3321,
+    "ctx": "'edit')}<span>แชทใหม่</span></button><button class=\"ev-navrow\" data-act=\"ai-search\">${icon('search')"
+   },
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3321,
+    "ctx": "arch')}<span>ค้นหาแชท</span></button><button class=\"ev-navrow\" data-act=\"ai-exit\">${icon('home')}<sp"
+   }
+  ]
+ },
+ "ev-search": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3322,
+    "ctx": "}<span>กลับหน้าหลัก</span></button>   <label class=\"ev-search\" id=\"dSearchWrap\" hidden>${icon('searc"
+   }
+  ]
+ },
+ "ev-drawer-list": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3323,
+    "ctx": "aria-label=\"ค้นหาแชท\"></label></div>   <div class=\"ev-drawer-list\" id=\"drawerList\"></div><div class"
+   }
+  ]
+ },
+ "ev-drawer-foot": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3323,
+    "ctx": "=\"ev-drawer-list\" id=\"drawerList\"></div><div class=\"ev-drawer-foot\"><button class=\"ev-newchat\" data-"
+   }
+  ]
+ },
+ "ev-newchat": {
+  "creators": [
+   {
+    "fn": "aiDrawerHTML",
+    "count": 1,
+    "fn_chars": 1295,
+    "fn_start_line": 3319
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "aiDrawerHTML",
+    "line": 3323,
+    "ctx": "t\"></div><div class=\"ev-drawer-foot\"><button class=\"ev-newchat\" data-act=\"ai-new\">${icon('edit')}<sp"
+   }
+  ]
+ },
+ "ev-chip-g": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "settingsHTML",
+    "line": 3361,
+    "ctx": "psis\">${esc(USER?.email||'')}</p></div><span class=\"ev-chip ev-chip-g\">${USER?.provider==='google'?`"
+   }
+  ]
+ },
+ "ev-stat": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "settingsHTML",
+    "line": 3366,
+    "ctx": ">การใช้งาน</h2><section class=\"ev-card\"><div class=\"ev-stat\"><div><b>การแจ้งเตือน</b><p class=\"ev-su"
+   }
+  ]
+ },
+ "ev-mlist": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 3,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "settingsHTML",
+    "line": 3368,
+    "ctx": "ction>  <h2 class=\"ev-group\">ข้อมูล</h2><div class=\"ev-mlist u-stack\">${mrow('export','download','ดา"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3369,
+    "ctx": "/p>  <h2 class=\"ev-group\">เกี่ยวกับ</h2><div class=\"ev-mlist u-stack\">${mrow('','tag','เวอร์ชัน','',"
+   },
+   {
+    "fn": "settingsHTML",
+    "line": 3370,
+    "ctx": "}</div>  <h2 class=\"ev-group\">บัญชี</h2><div class=\"ev-mlist u-stack\">${mrow('au-signout-ask','logou"
+   }
+  ]
+ },
+ "ev-hint-pad": {
+  "creators": [
+   {
+    "fn": "settingsHTML",
+    "count": 1,
+    "fn_chars": 3011,
+    "fn_start_line": 3359
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "settingsHTML",
+    "line": 3368,
+    "ctx": ",'กลับเป็นข้อมูลตัวอย่าง','danger')}</div><p class=\"ev-hint ev-hint-pad\">ข้อมูลเก็บในเครื่องนี้เท่าน"
+   }
+  ]
+ },
+ "ev-sticky-title": {
+  "creators": [
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "kbSync",
+    "line": 3385,
+    "ctx": ".map(b=>b.outerHTML).join('');const html=`<b class=\"ev-sticky-title\">${ttl}</b><span class=\"ev-stick"
+   }
+  ]
+ },
+ "ev-sticky-end": {
+  "creators": [
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "kbSync",
+    "line": 3385,
+    "ctx": "=`<b class=\"ev-sticky-title\">${ttl}</b><span class=\"ev-sticky-end\">${acts}</span>`;   if(html!==last"
+   }
+  ]
+ },
+ "ev-error": {
+  "creators": [
+   {
+    "fn": "mountCal",
+    "count": 1,
+    "fn_chars": 1139,
+    "fn_start_line": 3420
+   },
+   {
+    "fn": "errorView",
+    "count": 1,
+    "fn_chars": 218,
+    "fn_start_line": 3724
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mountCal",
+    "line": 3420,
+    "ctx": "llCalendar==='undefined'){el.innerHTML=`<div class=\"ev-error\">${empty('cal','โหลดปฏิทินไม่สำเร็จ','ต"
+   },
+   {
+    "fn": "errorView",
+    "line": 3724,
+    "ctx": "},{passive:true}); const errorView=()=>`<div class=\"ev-error\">${empty('x','โหลดข้อมูลไม่สำเร็จ','ตรว"
+   }
+  ]
+ },
+ "ev-fc-wk": {
+  "creators": [
+   {
+    "fn": "mountCal",
+    "count": 1,
+    "fn_chars": 1139,
+    "fn_start_line": 3420
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mountCal",
+    "line": 3422,
+    "ctx": ")} ${TH_MON[a.date.getMonth()]}`:{html:`<div class=\"ev-fc-wk\"><span>${WD[a.date.getDay()]}</span><b>"
+   }
+  ]
+ },
+ "ev-dnum": {
+  "creators": [
+   {
+    "fn": "mainDayContent",
+    "count": 1,
+    "fn_chars": 143,
+    "fn_start_line": 3424
+   },
+   {
+    "fn": "mountHabit",
+    "count": 1,
+    "fn_chars": 351,
+    "fn_start_line": 3438
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mainDayContent",
+    "line": 3424,
+    "ctx": "l} const mainDayContent=()=>a=>({html:`<span class=\"ev-dnum\">${a.date.getDate()}</span><span class=\""
+   },
+   {
+    "fn": "mountHabit",
+    "line": 3439,
+    "ctx": ",UI.cal.m,1),dayCellContent:a=>({html:`<span class=\"ev-dnum\">${a.date.getDate()}</span>`}),dayCellCl"
+   }
+  ]
+ },
+ "ev-fcdots": {
+  "creators": [
+   {
+    "fn": "mainDayContent",
+    "count": 1,
+    "fn_chars": 143,
+    "fn_start_line": 3424
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "mainDayContent",
+    "line": 3424,
+    "ctx": "ss=\"ev-dnum\">${a.date.getDate()}</span><span class=\"ev-fcdots\">${dotsFor(ymd(a.date))}</span>`}); co"
+   }
+  ]
+ },
+ "ev-stats3": {
+  "creators": [
+   {
+    "fn": "detailHabit",
+    "count": 1,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "detailHabit",
+    "line": 3455,
+    "ctx": "k++}}  return `<section class=\"ev-card\"><div class=\"ev-stats3\"><div><b>${FLAME}${streak(it)}</b><spa"
+   }
+  ]
+ },
+ "ev-cal-head": {
+  "creators": [
+   {
+    "fn": "detailHabit",
+    "count": 1,
+    "fn_chars": 1351,
+    "fn_start_line": 3452
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "detailHabit",
+    "line": 3456,
+    "ctx": "iv></section>  <section class=\"ev-card\"><div class=\"ev-cal-head\"><button class=\"ev-icon-btn\" data-fl"
+   }
+  ]
+ },
+ "ev-nx": {
+  "creators": [
+   {
+    "fn": "detailSchedule",
+    "count": 1,
+    "fn_chars": 549,
+    "fn_start_line": 3461
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "detailSchedule",
+    "line": 3462,
+    "ctx": "ป</h2>${next.length?`<ul>${next.map(ds=>`<li class=\"ev-list-item ev-nx\"><div class=\"grow\"><b>${dayLa"
+   }
+  ]
+ },
+ "ev-meta": {
+  "creators": [
+   {
+    "fn": "metaCard",
+    "count": 1,
+    "fn_chars": 651,
+    "fn_start_line": 3464
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "metaCard",
+    "line": 3464,
+    "ctx": "p\" style=\"padding-top:0\">การตั้งค่า</h2><div class=\"ev-meta\"><span class=\"ev-chip\">${TYPES[it.type]}"
+   }
+  ]
+ },
+ "ev-input": {
+  "creators": [
+   {
+    "fn": "promptRename",
+    "count": 1,
+    "fn_chars": 753,
+    "fn_start_line": 3493
+   },
+   {
+    "fn": "fld",
+    "count": 1,
+    "fn_chars": 284,
+    "fn_start_line": 3654
+   },
+   {
+    "fn": "clearErrs",
+    "count": 1,
+    "fn_chars": 276,
+    "fn_start_line": 3689
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "promptRename",
+    "line": 3493,
+    "ctx": "id=\"${id}\" class=\"ev-form\" novalidate><input class=\"ev-input\" name=\"rname\" value=\"${esc(c.title)}\" m"
+   },
+   {
+    "fn": "fld",
+    "line": 3654,
+    "ctx": "}\">${label}</label><div class=\"ev-pw\"><input class=\"ev-input\" id=\"f-${name}\" name=\"${name}\" type=\"${"
+   },
+   {
+    "fn": "clearErrs",
+    "line": 3689,
+    "ctx": "tion clearErrs(form){form.querySelectorAll('.ev-input').forEach(i=>i.setAttribute('aria-invalid','fa",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-rings": {
+  "creators": [
+   {
+    "fn": "<const RINGS>",
+    "count": 1,
+    "fn_chars": 302,
+    "fn_start_line": 3649
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<const RINGS>",
+    "line": 3649,
+    "ctx": "5.5 5.5 10-11.5\"/></svg>'; const RINGS=`<svg class=\"ev-rings\" viewBox=\"0 0 400 260\" preserveAspectRa"
+   }
+  ]
+ },
+ "ev-hero-s": {
+  "creators": [
+   {
+    "fn": "heroS",
+    "count": 1,
+    "fn_chars": 234,
+    "fn_start_line": 3650
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "heroS",
+    "line": 3650,
+    "ctx": "/>`).join('')}</svg>`; const heroS=to=>`<div class=\"ev-hero ev-hero-s\">${RINGS}<div class=\"ev-brand\""
+   }
+  ]
+ },
+ "ev-brand": {
+  "creators": [
+   {
+    "fn": "heroS",
+    "count": 1,
+    "fn_chars": 234,
+    "fn_start_line": 3650
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "heroS",
+    "line": 3650,
+    "ctx": "`<div class=\"ev-hero ev-hero-s\">${RINGS}<div class=\"ev-brand\">${EV_MARK}<b>Ordivel</b></div><button"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3659,
+    "ctx": "iv class=\"ev-hero ev-auth-hero\">${RINGS}<div class=\"ev-brand\"><i class=\"ev-brand-tile\">${EV_MARK}</i"
+   }
+  ]
+ },
+ "ev-btn-auth": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 2,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "gBtn",
+    "count": 1,
+    "fn_chars": 134,
+    "fn_start_line": 3651
+   },
+   {
+    "fn": "submitBtn",
+    "count": 1,
+    "fn_chars": 128,
+    "fn_start_line": 3656
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "gBtn",
+    "line": 3651,
+    "ctx": "/div>`; const gBtn=t=>`<button type=\"button\" class=\"ev-btn-auth\" data-kind=\"google\" data-act=\"au-goo"
+   },
+   {
+    "fn": "submitBtn",
+    "line": 3656,
+    "ctx": "ame@gmail.com\"'; const submitBtn=l=>`<button class=\"ev-btn-auth\" data-kind=\"accent\" type=\"submit\" da"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3661,
+    "ctx": "k\">${gBtn('ดำเนินการต่อด้วย Google')}<button class=\"ev-btn-auth\" data-kind=\"ink\" data-act=\"au-go\" da"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3674,
+    "ctx": "x\"')}${submitBtn('ยืนยัน')}</form>   <button class=\"ev-btn-auth\" data-kind=\"google\" id=\"resendBtn\" d"
+   }
+  ]
+ },
+ "ev-legal": {
+  "creators": [
+   {
+    "fn": "<const legal>",
+    "count": 1,
+    "fn_chars": 242,
+    "fn_start_line": 3652
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<const legal>",
+    "line": 3652,
+    "ctx": "<span>${t}</span></button>`; const legal='<p class=\"ev-legal\">การดำเนินการต่อ ถือว่าคุณยอมรับ <butto"
+   }
+  ]
+ },
+ "ev-ifield": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 2,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "fld",
+    "count": 1,
+    "fn_chars": 284,
+    "fn_start_line": 3654
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "fld",
+    "line": 3654,
+    "ctx": "d=(label,name,type,extra='',after='')=>`<div class=\"ev-ifield\"><label for=\"f-${name}\">${label}</labe"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3668,
+    "ctx": "fld('อีเมล','email','email',EMAIL_X)}   <div class=\"ev-ifield\">${fld('รหัสผ่าน','password','password"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3669,
+    "ctx": "ักษณ์ผสมกันจะปลอดภัยขึ้น</span></div>   <div class=\"ev-ifield\"><label class=\"ev-check-row\"><input ty"
+   }
+  ]
+ },
+ "ev-pw": {
+  "creators": [
+   {
+    "fn": "fld",
+    "count": 1,
+    "fn_chars": 284,
+    "fn_start_line": 3654
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "fld",
+    "line": 3654,
+    "ctx": "><label for=\"f-${name}\">${label}</label><div class=\"ev-pw\"><input class=\"ev-input\" id=\"f-${name}\" na"
+   }
+  ]
+ },
+ "ev-field-err": {
+  "creators": [
+   {
+    "fn": "fld",
+    "count": 1,
+    "fn_chars": 284,
+    "fn_start_line": 3654
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "clearErrs",
+    "count": 1,
+    "fn_chars": 276,
+    "fn_start_line": 3689
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "fld",
+    "line": 3654,
+    "ctx": "\" type=\"${type}\" ${extra}>${after}</div><div class=\"ev-field-err\" id=\"e-${name}\" hidden></div></div>"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3669,
+    "ctx": "ยความเป็นส่วนตัว</button></span></label><div class=\"ev-field-err\" id=\"e-terms\" hidden></div></div>${"
+   },
+   {
+    "fn": "clearErrs",
+    "line": 3689,
+    "ctx": "a-invalid','false'));form.querySelectorAll('.ev-field-err').forEach(b=>{b.hidden=true;b.innerHTML=''",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-banner": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 5,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "demoCodeNote",
+    "count": 1,
+    "fn_chars": 247,
+    "fn_start_line": 3657
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "demoCodeNote",
+    "line": 3657,
+    "ctx": "emoCodeNote=()=>DEMO&&UI.auth.demoCode?`<div class=\"ev-banner\" style=\"background:var(--c-accent-soft"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3664,
+    "ctx": "-authform\" data-kind=\"login\" novalidate><div class=\"ev-banner\" id=\"form-err\" role=\"alert\" hidden></d"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3667,
+    "ctx": "authform\" data-kind=\"signup\" novalidate><div class=\"ev-banner\" id=\"form-err\" role=\"alert\" hidden></d"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3671,
+    "ctx": "authform\" data-kind=\"forgot\" novalidate><div class=\"ev-banner\" id=\"form-err\" role=\"alert\" hidden></d"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3673,
+    "ctx": "v-authform\" data-kind=\"code\" novalidate><div class=\"ev-banner\" id=\"form-err\" role=\"alert\" hidden></d"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3676,
+    "ctx": "-authform\" data-kind=\"newpw\" novalidate><div class=\"ev-banner\" id=\"form-err\" role=\"alert\" hidden></d"
+   }
+  ]
+ },
+ "ev-auth-hero": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3659,
+    "ctx": ">`:''; const AUTH_VIEWS={  welcome:()=>`<div class=\"ev-hero ev-auth-hero\">${RINGS}<div class=\"ev-bra"
+   }
+  ]
+ },
+ "ev-brand-tile": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3659,
+    "ctx": "-auth-hero\">${RINGS}<div class=\"ev-brand\"><i class=\"ev-brand-tile\">${EV_MARK}</i><b>Ordivel</b><span"
+   }
+  ]
+ },
+ "ev-tag": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3659,
+    "ctx": "rand-tile\">${EV_MARK}</i><b>Ordivel</b><span class=\"ev-tag\">จัดการกิจวัตรและชีวิตให้ง่ายขึ้น</span><"
+   }
+  ]
+ },
+ "ev-auth-body": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3660,
+    "ctx": "ละชีวิตให้ง่ายขึ้น</span></div></div>   <div class=\"ev-auth-body\"><div><h1 class=\"ev-auth-title\">เริ"
+   }
+  ]
+ },
+ "ev-auth-title": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 6,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3660,
+    "ctx": "></div>   <div class=\"ev-auth-body\"><div><h1 class=\"ev-auth-title\">เริ่มต้นใช้งาน</h1><p class=\"ev-s"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3663,
+    "ctx": "l}`,  login:()=>`${heroS('welcome')}<div><h1 class=\"ev-auth-title\">เข้าสู่ระบบ</h1><p class=\"ev-sub\""
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3666,
+    "ctx": "}`,  signup:()=>`${heroS('welcome')}<div><h1 class=\"ev-auth-title\">สร้างบัญชี</h1><p class=\"ev-sub\""
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3670,
+    "ctx": "/p>`,  forgot:()=>`${heroS('login')}<div><h1 class=\"ev-auth-title\">ลืมรหัสผ่าน</h1><p class=\"ev-sub\""
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3672,
+    "ctx": "ype==='recovery'?'forgot':'signup')}<div><h1 class=\"ev-auth-title\">ใส่รหัส 6 หลัก</h1><p class=\"ev-s"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3675,
+    "ctx": "d\" disabled></button>`,  newpw:()=>`<div><h1 class=\"ev-auth-title\">ตั้งรหัสผ่านใหม่</h1><p class=\"ev"
+   }
+  ]
+ },
+ "ev-stack": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3661,
+    "ctx": "งของนิสัย ทั้งหมดในที่เดียว</p></div>   <div class=\"ev-stack\">${gBtn('ดำเนินการต่อด้วย Google')}<but"
+   }
+  ]
+ },
+ "ev-auth-sw": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 3,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3662,
+    "ctx": "้างบัญชีด้วยอีเมล</span></button></div>   <p class=\"ev-auth-sw\">มีบัญชีอยู่แล้ว? <button data-act=\"a"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3665,
+    "ctx": "/button>${submitBtn('เข้าสู่ระบบ')}</form><p class=\"ev-auth-sw\">ยังไม่มีบัญชี? <button data-act=\"au-"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3669,
+    "ctx": "iv></div>${submitBtn('สร้างบัญชี')}</form><p class=\"ev-auth-sw\">มีบัญชีอยู่แล้ว? <button data-act=\"a"
+   }
+  ]
+ },
+ "ev-or": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 2,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3663,
+    "ctx": "></div>${gBtn('เข้าสู่ระบบด้วย Google')}<div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3666,
+    "ctx": "าที</p></div>${gBtn('สมัครด้วย Google')}<div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form"
+   }
+  ]
+ },
+ "ev-authform": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 5,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   },
+   {
+    "fn": "<document.on:submit>",
+    "count": 1,
+    "fn_chars": 883,
+    "fn_start_line": 3611
+   },
+   {
+    "fn": "<document.on:input#3>",
+    "count": 1,
+    "fn_chars": 793,
+    "fn_start_line": 3709
+   },
+   {
+    "fn": "<document.on:input#4>",
+    "count": 1,
+    "fn_chars": 360,
+    "fn_start_line": 3713
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3664,
+    "ctx": "div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form ev-authform\" data-kind=\"login\" novalidat"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3667,
+    "ctx": "div class=\"ev-or\">หรือใช้อีเมล</div>   <form class=\"ev-form ev-authform\" data-kind=\"signup\" novalida"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3671,
+    "ctx": "ร เราจะส่งรหัส 6 หลักไปให้</p></div>   <form class=\"ev-form ev-authform\" data-kind=\"forgot\" novalida"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3673,
+    "ctx": "10 นาที)</p></div>${demoCodeNote()}   <form class=\"ev-form ev-authform\" data-kind=\"code\" novalidate"
+   },
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3676,
+    "ctx": ">${esc(UI.auth.email)}</b></p></div>   <form class=\"ev-form ev-authform\" data-kind=\"newpw\" novalidat"
+   },
+   {
+    "fn": "<document.on:submit>",
+    "line": 3612,
+    "ctx": "tDefault();  if(e.target.classList.contains('ev-authform')){authSubmit(e.target.dataset.kind,e.targe",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-link": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3665,
+    "ctx": "eBtn('f-password'))}   <button type=\"button\" class=\"ev-link\" style=\"justify-self:end;padding:0\" data"
+   }
+  ]
+ },
+ "ev-meter": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3668,
+    "ctx": "W_MIN} ตัวอักษร\"`,eyeBtn('f-password'))}<div class=\"ev-meter\" id=\"pwMeter\" data-lv=\"0\"><i></i><i></i"
+   }
+  ]
+ },
+ "ev-check-row": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3669,
+    "ctx": "/span></div>   <div class=\"ev-ifield\"><label class=\"ev-check-row\"><input type=\"checkbox\" class=\"ev-c"
+   }
+  ]
+ },
+ "ev-cb": {
+  "creators": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "count": 1,
+    "fn_chars": 4520,
+    "fn_start_line": 3658
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<AUTH_VIEWS>",
+    "line": 3669,
+    "ctx": "class=\"ev-check-row\"><input type=\"checkbox\" class=\"ev-cb\" name=\"terms\"><span>ฉันยอมรับ <button type"
+   }
+  ]
+ },
+ "ev-splash": {
+  "creators": [
+   {
+    "fn": "<const AUTH_SPLASH>",
+    "count": 1,
+    "fn_chars": 186,
+    "fn_start_line": 3677
+   },
+   {
+    "fn": "<const GOOGLE_SPLASH>",
+    "count": 1,
+    "fn_chars": 220,
+    "fn_start_line": 3679
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<const AUTH_SPLASH>",
+    "line": 3677,
+    "ctx": "หัสผ่าน')}</form>`}; const AUTH_SPLASH=`<div class=\"ev-splash\">${EV_MARK}<b style=\"font-size:28px;le"
+   },
+   {
+    "fn": "<const GOOGLE_SPLASH>",
+    "line": 3679,
+    "ctx": "จริง 2026.2.65) */ const GOOGLE_SPLASH=`<div class=\"ev-splash\">${EV_MARK}<b style=\"font-size:28px;le"
+   }
+  ]
+ },
+ "ev-auth-in": {
+  "creators": [
+   {
+    "fn": "renderAuthRoot",
+    "count": 1,
+    "fn_chars": 531,
+    "fn_start_line": 3680
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "renderAuthRoot",
+    "line": 3681,
+    "ctx": "rn;au.dataset.screen=sc;  au.innerHTML=`<div class=\"ev-auth-in\">${sc==='loading'?AUTH_SPLASH:AUTH_VI"
+   }
+  ]
+ },
+ "ev-spin": {
+  "creators": [
+   {
+    "fn": "resendReset",
+    "count": 1,
+    "fn_chars": 383,
+    "fn_start_line": 3687
+   },
+   {
+    "fn": "setBusy",
+    "count": 1,
+    "fn_chars": 233,
+    "fn_start_line": 3690
+   },
+   {
+    "fn": "authGoogle",
+    "count": 1,
+    "fn_chars": 358,
+    "fn_start_line": 3707
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "resendReset",
+    "line": 3687,
+    "ctx": "sendBtn');b.disabled=true;b.innerHTML='<span class=\"ev-spin\"></span>';try{const r=await Auth.resend("
+   },
+   {
+    "fn": "setBusy",
+    "line": 3690,
+    "ctx": "bmit\"]');b.disabled=on;b.innerHTML=on?'<span class=\"ev-spin\"></span>':`<span>${b.dataset.label}</spa"
+   },
+   {
+    "fn": "authGoogle",
+    "line": 3707,
+    "ctx": "rHTML;btn.disabled=true;btn.innerHTML='<span class=\"ev-spin\"></span>';root.innerHTML=GOOGLE_SPLASH;a"
+   }
+  ]
+ },
+ "pill": {
+  "creators": [
+   {
+    "fn": "navHTML",
+    "count": 1,
+    "fn_chars": 457,
+    "fn_start_line": 3733
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "navHTML",
+    "line": 3733,
+    "ctx": "{UI.tab===id?'aria-current=\"page\"':''}><span class=\"pill\">${icon(ic)}</span>${l}</button></li>`);tab"
+   }
+  ]
+ },
+ "add": {
+  "creators": [
+   {
+    "fn": "navHTML",
+    "count": 1,
+    "fn_chars": 457,
+    "fn_start_line": 3733
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "navHTML",
+    "line": 3733,
+    "ctx": "abs.splice(2,0,`<li data-key=\"t-add\"><button class=\"add\" data-act=\"add\" aria-label=\"เพิ่มรายการ\">${i"
+   }
+  ]
+ },
+ "ev-page": {
+  "creators": [
+   {
+    "fn": "openPage",
+    "count": 1,
+    "fn_chars": 1648,
+    "fn_start_line": 2925
+   },
+   {
+    "fn": "aiBindOverlay",
+    "count": 1,
+    "fn_chars": 601,
+    "fn_start_line": 3326
+   },
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   },
+   {
+    "fn": "<const enterT>",
+    "count": 1,
+    "fn_chars": 281,
+    "fn_start_line": 3753
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openPage",
+    "line": 2925,
+    "ctx": "onst el=document.createElement('section');el.className='ev-page';el.setAttribute('role','dialog');el"
+   },
+   {
+    "fn": "aiBindOverlay",
+    "line": 3326,
+    "ctx": "Frame(()=>{const pg=document.querySelector('.ev-page[data-page=\"ai\"]');if(!pg)return;const bar=pg.qu",
+    "kind": "referenced"
+   },
+   {
+    "fn": "kbSync",
+    "line": 3387,
+    "ctx": "llTop||0,on=y>110&&!document.querySelector('.ev-page[data-open=\"true\"],.ev-sheet[data-open=\"true\"]')",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<const enterT>",
+    "line": 3753,
+    "ctx": "move('ev-enter');document.querySelectorAll('.ev-page[data-enter]').forEach(p=>p.removeAttribute('dat",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-in": {
+  "creators": [
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "patch",
+    "line": 2994,
+    "ctx": "v-set-row,#nav,nav,.ev-sheet-foot'))return;n.classList.add('ev-in');n.addEventListener('animationend"
+   }
+  ]
+ },
+ "ev-dialog": {
+  "creators": [
+   {
+    "fn": "openSubDialog",
+    "count": 1,
+    "fn_chars": 424,
+    "fn_start_line": 3128
+   },
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "openSubDialog",
+    "line": 3128,
+    "ctx": "e){const el=document.createElement('div');el.className='ev-dialog';el.setAttribute('role','dialog');"
+   },
+   {
+    "fn": "<static-shell>",
+    "line": 2678,
+    "ctx": "h\" aria-live=\"polite\" hidden></section> <div class=\"ev-dialog\" id=\"dialog\" role=\"alertdialog\" aria-m"
+   }
+  ]
+ },
+ "ev-sticky": {
+  "creators": [
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "kbSync",
+    "line": 3383,
+    "ctx": "rn bar;bar=document.createElement('div');bar.className='ev-sticky';bar.setAttribute('data-show','fal"
+   }
+  ]
+ },
+ "ev-enter": {
+  "creators": [
+   {
+    "fn": "render",
+    "count": 1,
+    "fn_chars": 831,
+    "fn_start_line": 3735
+   },
+   {
+    "fn": "<const enterT>",
+    "count": 1,
+    "fn_chars": 281,
+    "fn_start_line": 3753
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "render",
+    "line": 3737,
+    "ctx": "t.innerHTML=html;root.dataset.view=view;root.classList.toggle('ev-enter',enter);[...root.children].f"
+   },
+   {
+    "fn": "<const enterT>",
+    "line": 3753,
+    "ctx": "=setTimeout(()=>{$('app')?.classList.remove('ev-enter');document.querySelectorAll('.ev-page[data-ent",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-btn-solid-danger": {
+  "creators": [
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   },
+   {
+    "fn": "confirmDialog",
+    "count": 1,
+    "fn_chars": 525,
+    "fn_start_line": 2920
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<DLG_KIND>",
+    "line": 2918,
+    "ctx": "ev-btn-primary',ghost:'ev-btn-ghost',danger:'ev-btn-solid-danger',text:'ev-pb ev-pb-text',line:'ev-p",
+    "kind": "referenced"
+   },
+   {
+    "fn": "confirmDialog",
+    "line": 2920,
+    "ctx": "lass=\"${o.tone==='primary'?'ev-btn-primary':'ev-btn-solid-danger'}\" data-act=\"cf-ok\">${o.ok}</button",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-pb": {
+  "creators": [
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<DLG_KIND>",
+    "line": 2918,
+    "ctx": "tn-ghost',danger:'ev-btn-solid-danger',text:'ev-pb ev-pb-text',line:'ev-pb ev-pb-line',tonal:'ev-pb",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-pb-text": {
+  "creators": [
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<DLG_KIND>",
+    "line": 2918,
+    "ctx": "st',danger:'ev-btn-solid-danger',text:'ev-pb ev-pb-text',line:'ev-pb ev-pb-line',tonal:'ev-pb ev-pb-",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-pb-line": {
+  "creators": [
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<DLG_KIND>",
+    "line": 2918,
+    "ctx": "-danger',text:'ev-pb ev-pb-text',line:'ev-pb ev-pb-line',tonal:'ev-pb ev-pb-tonal'}; const dlgAction",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-pb-tonal": {
+  "creators": [
+   {
+    "fn": "<DLG_KIND>",
+    "count": 1,
+    "fn_chars": 167,
+    "fn_start_line": 2918
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<DLG_KIND>",
+    "line": 2918,
+    "ctx": "b-text',line:'ev-pb ev-pb-line',tonal:'ev-pb ev-pb-tonal'}; const dlgActions=(layout,items,style='')",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-set-row": {
+  "creators": [
+   {
+    "fn": "patch",
+    "count": 1,
+    "fn_chars": 1375,
+    "fn_start_line": 2985
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "patch",
+    "line": 2994,
+    "ctx": ".ev-sub,.ev-sheet-foot')||n.closest('button,.ev-set-row,#nav,nav,.ev-sheet-foot'))return;n.classList",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-sheet": {
+  "creators": [
+   {
+    "fn": "kbSync",
+    "count": 1,
+    "fn_chars": 3072,
+    "fn_start_line": 3378
+   },
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "kbSync",
+    "line": 3387,
+    "ctx": "t.querySelector('.ev-page[data-open=\"true\"],.ev-sheet[data-open=\"true\"]');   if(on&&fill()){if(!show",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<static-shell>",
+    "line": 2676,
+    "ctx": "<div class=\"ev-scrim\" id=\"scrim\"></div> <div class=\"ev-sheet\" id=\"sheet\" role=\"dialog\" aria-modal=\"t"
+   }
+  ]
+ },
+ "ev-fcday": {
+  "creators": [
+   {
+    "fn": "habitDayClasses",
+    "count": 1,
+    "fn_chars": 76,
+    "fn_start_line": 3437
+   },
+   {
+    "fn": "<document.on:pointerdown#4>",
+    "count": 1,
+    "fn_chars": 324,
+    "fn_start_line": 3637
+   },
+   {
+    "fn": "<document.on:pointerout>",
+    "count": 1,
+    "fn_chars": 140,
+    "fn_start_line": 3640
+   },
+   {
+    "fn": "<document.on:contextmenu#3>",
+    "count": 1,
+    "fn_chars": 180,
+    "fn_start_line": 3641
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "habitDayClasses",
+    "line": 3437,
+    "ctx": "}</section>`} const habitDayClasses=it=>a=>['ev-fcday',`st-${dayState(it,ymd(a.date))}`]; function m",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:pointerdown#4>",
+    "line": 3637,
+    "ctx": "'pointerdown',e=>{const b=e.target.closest('.ev-fcday');if(!b||b.disabled)return;LP.fired=false;clea",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:pointerout>",
+    "line": 3640,
+    "ctx": "pointerout',e=>{const d=e.target.closest?.('.ev-fcday');if(d&&!d.contains(e.relatedTarget))clearTime",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:contextmenu#3>",
+    "line": 3641,
+    "ctx": "er('contextmenu',e=>{if(e.target.closest?.('.ev-fcday'))e.preventDefault()});  /* ===== MODULE: view",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-panel": {
+  "creators": [
+   {
+    "fn": "<ACTIONS>",
+    "count": 1,
+    "fn_chars": 12857,
+    "fn_start_line": 3496
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<ACTIONS>",
+    "line": 3582,
+    "ctx": "n=D.open===id?'':id;sheet.querySelectorAll('.ev-panel').forEach(p=>{p.dataset.open=String(p.dataset.",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-prog": {
+  "creators": [
+   {
+    "fn": "setBar",
+    "count": 1,
+    "fn_chars": 245,
+    "fn_start_line": 3730
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "setBar",
+    "line": 3730,
+    "ctx": "form=`scaleY(${v/100})`;else if(el.closest('.ev-prog'))el.style.setProperty('--w',v);else el.style.w",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-tbox": {
+  "creators": [
+   {
+    "fn": "<document.on:input#6>",
+    "count": 1,
+    "fn_chars": 219,
+    "fn_start_line": 3755
+   },
+   {
+    "fn": "<document.on:change#3>",
+    "count": 1,
+    "fn_chars": 142,
+    "fn_start_line": 3757
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<document.on:input#6>",
+    "line": 3755,
+    "ctx": "='remTime')return;const l=e.target.closest('.ev-tbox'),v=e.target.value;if(l){l.dataset.empty=String",
+    "kind": "referenced"
+   },
+   {
+    "fn": "<document.on:change#3>",
+    "line": 3757,
+    "ctx": ",e=>{if(e.target.closest&&e.target.closest('.ev-tbox,.ev-dbox')&&D)renderForm()}); </script>  </body",
+    "kind": "referenced"
+   }
+  ]
+ },
+ "ev-app": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2671,
+    "ctx": "nt-weight:700;margin-left:6px} </style> <div class=\"ev-app\" id=\"app\"></div> <button class=\"ev-live\""
+   }
+  ]
+ },
+ "ev-live": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2672,
+    "ctx": "<div class=\"ev-app\" id=\"app\"></div> <button class=\"ev-live\" id=\"live\" data-show=\"false\" aria-label="
+   }
+  ]
+ },
+ "ev-nav": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2673,
+    "ctx": "aria-label=\"เปิดหน้าจับเวลา\"></button> <nav class=\"ev-nav\" aria-label=\"เมนูหลัก\"><ul id=\"nav\"></ul>"
+   }
+  ]
+ },
+ "ev-toast": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2674,
+    "ctx": "bel=\"เมนูหลัก\"><ul id=\"nav\"></ul></nav> <div class=\"ev-toast\" id=\"toast\" role=\"status\" aria-live=\"po"
+   }
+  ]
+ },
+ "ev-scrim": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2675,
+    "ctx": "-live=\"polite\" data-open=\"false\"></div> <div class=\"ev-scrim\" id=\"scrim\"></div> <div class=\"ev-sheet"
+   }
+  ]
+ },
+ "ev-auth": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2677,
+    "ctx": "belledby=\"sheetTitle\" hidden></div> <section class=\"ev-auth\" role=\"main\" id=\"auth\" aria-live=\"polite"
+   }
+  ]
+ },
+ "ev-pop": {
+  "creators": [
+   {
+    "fn": "<static-shell>",
+    "count": 1,
+    "fn_chars": 234055,
+    "fn_start_line": 3
+   }
+  ],
+  "evidence": [
+   {
+    "fn": "<static-shell>",
+    "line": 2679,
+    "ctx": "dialog\" aria-modal=\"true\" hidden></div> <div class=\"ev-pop\" id=\"pop\" role=\"menu\" hidden></div> <scri"
+   }
+  ]
+ }
+}

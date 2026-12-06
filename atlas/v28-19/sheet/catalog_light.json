@@ -1,0 +1,264 @@
+{
+ ".ev-grab": {
+  "w": 457,
+  "h": 17,
+  "x": 0,
+  "y": 579,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "10px 0px 2px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-grab",
+    "declared": "10px 0px 2px"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-icon-btn": {
+  "w": 34,
+  "h": 34,
+  "x": 409,
+  "y": 600,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "color": {
+    "rule": ".ev-sheet h2 .ev-icon-btn[data-flat]",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-sheet h2 .ev-icon-btn[data-flat]",
+    "declared": "34px"
+   },
+   "box-shadow": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-icon": {
+  "w": 20,
+  "h": 20,
+  "x": 416,
+  "y": 607,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "color": {
+    "inherited": true,
+    "from": "button, input, select"
+   },
+   "height": {
+    "rule": ".ev-icon-btn .ev-icon",
+    "declared": "20px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-sheet-body": {
+  "w": 457,
+  "h": 380,
+  "x": 0,
+  "y": 644,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "8px 22px 32px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-sheet-body",
+    "declared": "8px 22px 28px"
+   }
+  },
+  "tag": "div",
+  "text": "กิจวัตรทำซ้ำเป็นประจำ เช่น ดื่"
+ },
+ ".ev-types": {
+  "w": 413,
+  "h": 340,
+  "x": 22,
+  "y": 652,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "initial"
+   },
+   "background-image": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "0px"
+   },
+   "padding": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "0px"
+   },
+   "box-shadow": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "none"
+   }
+  },
+  "tag": "div",
+  "text": "กิจวัตรทำซ้ำเป็นประจำ เช่น ดื่"
+ },
+ ".ev-type": {
+  "w": 413,
+  "h": 76,
+  "x": 22,
+  "y": 652,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "16px 18px 16px 16px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": "button, input, select",
+    "declared": "inherit"
+   },
+   "background-color": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "var(--c-surface)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-group + ul)",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-types .ev-type",
+    "declared": "16px 18px 16px 16px"
+   },
+   "box-shadow": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "var(--shadow)",
+    "important": true
+   }
+  },
+  "tag": "button",
+  "text": "กิจวัตรทำซ้ำเป็นประจำ เช่น ดื่"
+ }
+}

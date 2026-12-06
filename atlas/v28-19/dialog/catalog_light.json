@@ -1,0 +1,261 @@
+{
+ ".ev-dlg-ic": {
+  "w": 44,
+  "h": 44,
+  "x": 83,
+  "y": 435,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(229, 72, 77)",
+   "bg": "rgb(253, 236, 236)",
+   "r": "16px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-dlg-ic",
+    "declared": "var(--c-danger)"
+   },
+   "background-color": {
+    "rule": ".ev-dlg-ic",
+    "declared": "var(--c-danger-soft)"
+   },
+   "border-radius": {
+    "rule": ".ev-dlg-ic",
+    "declared": "16px"
+   },
+   "height": {
+    "rule": ".ev-dlg-ic",
+    "declared": "44px"
+   }
+  },
+  "tag": "i",
+  "text": ""
+ },
+ ".ev-icon": {
+  "w": 24,
+  "h": 24,
+  "x": 93,
+  "y": 445,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(229, 72, 77)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-dlg-ic"
+   },
+   "height": {
+    "rule": ".ev-dlg-ic svg",
+    "declared": "24px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-sub": {
+  "w": 292,
+  "h": 22,
+  "x": 83,
+  "y": 518,
+  "computed": {
+   "fs": "14px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 2px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dialog-card .ev-sub, .ev-dialog-card > p",
+    "declared": "14px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-dialog-card > p, .ev-dialog-card .ev-dlg-msg",
+    "declared": "var(--c-muted)"
+   },
+   "padding": {
+    "rule": ".ev-dialog-card > p, .ev-dialog-card .ev-sub",
+    "declared": "0px 2px"
+   }
+  },
+  "tag": "p",
+  "text": "ข้อมูลทั้งหมดจะถูกแทนที่ด้วยข้"
+ },
+ ".ev-dlg-actions": {
+  "w": 292,
+  "h": 44,
+  "x": 83,
+  "y": 551,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ยกเลิกรีเซ็ต"
+ },
+ ".ev-btn-ghost": {
+  "w": 81,
+  "h": 44,
+  "x": 216,
+  "y": 551,
+  "computed": {
+   "fs": "14.5px",
+   "fw": "600",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "999px",
+   "pad": "0px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "14.5px"
+   },
+   "font-weight": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-ghost",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-ghost",
+    "declared": "var(--c-text)",
+    "important": true
+   },
+   "background-color": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-ghost",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-ghost",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "0px 20px"
+   },
+   "height": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button, .ev-dialog .ev-dlg-actions >",
+    "declared": "44px",
+    "important": true
+   },
+   "box-shadow": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-ghost",
+    "declared": "inset 0 0 0 1.5px var(--c-line)",
+    "important": true
+   }
+  },
+  "tag": "button",
+  "text": "ยกเลิก"
+ },
+ ".ev-btn-solid-danger": {
+  "w": 70,
+  "h": 44,
+  "x": 304,
+  "y": 551,
+  "computed": {
+   "fs": "14.5px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(199, 49, 47)",
+   "r": "999px",
+   "pad": "0px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "14.5px"
+   },
+   "font-weight": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-solid-danger",
+    "declared": "rgb(255, 255, 255)",
+    "important": true
+   },
+   "background-color": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > .ev-btn-solid-danger",
+    "declared": "var(--c-danger-fill)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "999px"
+   },
+   "padding": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "0px 20px"
+   },
+   "height": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button, .ev-dialog .ev-dlg-actions >",
+    "declared": "44px",
+    "important": true
+   },
+   "box-shadow": {
+    "rule": ".ev-dialog-card .ev-dlg-actions > button",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "button",
+  "text": "รีเซ็ต"
+ }
+}

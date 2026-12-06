@@ -1,0 +1,756 @@
+{
+ ".ev-grab": {
+  "w": 457,
+  "h": 17,
+  "x": 0,
+  "y": 191,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "10px 0px 2px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-grab",
+    "declared": "10px 0px 2px"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-icon-btn": {
+  "w": 34,
+  "h": 34,
+  "x": 20,
+  "y": 212,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "color": {
+    "rule": ".ev-sheet h2 .ev-icon-btn[data-flat]",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-sheet h2 .ev-icon-btn[data-flat]",
+    "declared": "34px"
+   },
+   "box-shadow": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-icon": {
+  "w": 20,
+  "h": 20,
+  "x": 27,
+  "y": 219,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": ".ev-sheet h2"
+   },
+   "color": {
+    "inherited": true,
+    "from": "button, input, select"
+   },
+   "height": {
+    "rule": ".ev-icon-btn .ev-icon",
+    "declared": "20px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-sheet-body": {
+  "w": 457,
+  "h": 768,
+  "x": 0,
+  "y": 256,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "8px 22px 32px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-sheet-body",
+    "declared": "8px 22px 28px"
+   }
+  },
+  "tag": "div",
+  "text": "วิชา/หมวดไม่บังคับเมื่อไหร่วัน"
+ },
+ ".ev-form": {
+  "w": 413,
+  "h": 658,
+  "x": 22,
+  "y": 264,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "form",
+  "text": "วิชา/หมวดไม่บังคับเมื่อไหร่วัน"
+ },
+ ".ev-title-input": {
+  "w": 413,
+  "h": 52,
+  "x": 22,
+  "y": 264,
+  "computed": {
+   "fs": "18px",
+   "fw": "600",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "26px",
+   "pad": "0px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-title-input",
+    "declared": "18px"
+   },
+   "font-weight": {
+    "rule": ".ev-title-input",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-input, .ev-title-input, .ev-tf, .ev-in2, .ev-dbox, .ev-sel, select",
+    "declared": "var(--r-field)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "0px 20px"
+   },
+   "height": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "52px"
+   },
+   "box-shadow": {
+    "rule": ".ev-sheet .ev-title-input, .ev-dialog .ev-title-input, .ev-title-input",
+    "declared": "none"
+   }
+  },
+  "tag": "input",
+  "text": ""
+ },
+ ".ev-sect": {
+  "w": 413,
+  "h": 160,
+  "x": 22,
+  "y": 336,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-sheet .ev-sect, .ev-sheet .ev-title-input",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-card, .ev-sect, .ev-set, .ev-hero, .ev-fc-wrap",
+    "declared": "var(--r-xl)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card, .ev-sect",
+    "declared": "var(--pad-card)"
+   },
+   "box-shadow": {
+    "rule": ".ev-sheet .ev-sect, .ev-sheet .ev-title-input",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "section",
+  "text": "วิชา/หมวดไม่บังคับ"
+ },
+ ".ev-sect-h": {
+  "w": 365,
+  "h": 44,
+  "x": 46,
+  "y": 360,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "วิชา/หมวดไม่บังคับ"
+ },
+ ".ev-in2": {
+  "w": 365,
+  "h": 52,
+  "x": 46,
+  "y": 420,
+  "computed": {
+   "fs": "15px",
+   "fw": "500",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "26px",
+   "pad": "0px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "15px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-input, .ev-title-input, .ev-tf, .ev-in2, .ev-dbox, .ev-sel, select",
+    "declared": "var(--r-field)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "0px 20px"
+   },
+   "height": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "52px"
+   },
+   "box-shadow": {
+    "rule": ".ev-title-input, .ev-in2, .ev-dialog .ev-in2",
+    "declared": "none"
+   }
+  },
+  "tag": "input",
+  "text": ""
+ },
+ ".ev-fld": {
+  "w": 365,
+  "h": 120,
+  "x": 46,
+  "y": 580,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "วันครบกำหนดอาทิตย์ที่ 6 ธ.ค.วั"
+ },
+ ".ev-cap": {
+  "w": 365,
+  "h": 18,
+  "x": 46,
+  "y": 580,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 0px 0px 4px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-cap",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-cap",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-cap",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "span",
+  "text": "วันครบกำหนด"
+ },
+ ".ev-dbox": {
+  "w": 365,
+  "h": 52,
+  "x": 46,
+  "y": 606,
+  "computed": {
+   "fs": "15px",
+   "fw": "600",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "26px",
+   "pad": "0px 20px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dbox",
+    "declared": "15px"
+   },
+   "font-weight": {
+    "rule": ".ev-dbox",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-dbox",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-input, .ev-title-input, .ev-tf, .ev-in2, .ev-dbox, .ev-sel, select",
+    "declared": "var(--r-field)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-dbox",
+    "declared": "0px 20px"
+   },
+   "height": {
+    "rule": ".ev-dbox",
+    "declared": "52px"
+   },
+   "box-shadow": {
+    "rule": ".ev-tf, .ev-dbox",
+    "declared": "none"
+   }
+  },
+  "tag": "label",
+  "text": "อาทิตย์ที่ 6 ธ.ค."
+ },
+ ".ev-qd": {
+  "w": 365,
+  "h": 34,
+  "x": 46,
+  "y": 666,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "วันนี้พรุ่งนี้สัปดาห์หน้า"
+ },
+ ".ev-seg": {
+  "w": 365,
+  "h": 44,
+  "x": 46,
+  "y": 742,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "4px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-seg, .ev-link-btn, .ev-badge, .ev-legend, .ev-sect .ev-seg, .ev-se",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-seg",
+    "declared": "999px"
+   },
+   "padding": {
+    "rule": ".ev-seg",
+    "declared": "4px"
+   }
+  },
+  "tag": "div",
+  "text": "ทั้งวันระบุเวลา"
+ },
+ ".ev-switch": {
+  "w": 46,
+  "h": 28,
+  "x": 365,
+  "y": 862,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(235, 235, 235)",
+   "r": "16px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": "button, input, select",
+    "declared": "inherit"
+   },
+   "background-color": {
+    "rule": ".ev-switch:not([aria-checked=\"true\"])",
+    "declared": "var(--c-fill-neutral-2)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-switch",
+    "declared": "var(--r-sm)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-switch",
+    "declared": "28px"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-sheet-foot": {
+  "w": 413,
+  "h": 70,
+  "x": 22,
+  "y": 922,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "20px 0px 0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-sheet-body > .ev-sheet-foot",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-sheet-body > .ev-sheet-foot",
+    "declared": "none",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-sheet-body > .ev-sheet-foot",
+    "declared": "20px 0px 0px",
+    "important": true
+   },
+   "box-shadow": {
+    "rule": ".ev-sheet-body > .ev-sheet-foot",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "div",
+  "text": "เพิ่มงาน"
+ },
+ ".ev-btn-primary": {
+  "w": 413,
+  "h": 50,
+  "x": 22,
+  "y": 942,
+  "computed": {
+   "fs": "15px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(74, 106, 244)",
+   "r": "999px",
+   "pad": "0px 26px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dnum, .ev-srow b, .ev-sect-row .ev-srow b, .ev-sheet-foot .ev-btn-",
+    "declared": "var(--fs-md)"
+   },
+   "font-weight": {
+    "rule": ".ev-btn-primary, .ev-pb",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-btn-primary",
+    "declared": "var(--c-on-accent)"
+   },
+   "background-color": {
+    "rule": ".ev-btn-primary",
+    "declared": "var(--c-accent)"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-solid-danger, ",
+    "declared": "0px 26px"
+   },
+   "height": {
+    "rule": ".ev-btn-primary",
+    "declared": "50px"
+   },
+   "box-shadow": {
+    "rule": ".ev-sheet .ev-btn-primary",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": "เพิ่มงาน"
+ },
+ ".ev-btn-block": {
+  "w": 413,
+  "h": 50,
+  "x": 22,
+  "y": 942,
+  "computed": {
+   "fs": "15px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(74, 106, 244)",
+   "r": "999px",
+   "pad": "0px 26px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-dnum, .ev-srow b, .ev-sect-row .ev-srow b, .ev-sheet-foot .ev-btn-",
+    "declared": "var(--fs-md)"
+   },
+   "font-weight": {
+    "rule": ".ev-btn-primary, .ev-pb",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-btn-primary",
+    "declared": "var(--c-on-accent)"
+   },
+   "background-color": {
+    "rule": ".ev-btn-primary",
+    "declared": "var(--c-accent)"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-solid-danger, ",
+    "declared": "0px 26px"
+   },
+   "height": {
+    "rule": ".ev-btn-primary",
+    "declared": "50px"
+   },
+   "box-shadow": {
+    "rule": ".ev-sheet .ev-btn-primary",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": "เพิ่มงาน"
+ }
+}

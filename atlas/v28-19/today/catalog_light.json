@@ -1,0 +1,2110 @@
+{
+ ".ev-app": {
+  "w": 457,
+  "h": 1308,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 0px 100px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-app",
+    "declared": "0 0 calc(var(--dock) + 76px)"
+   }
+  },
+  "tag": "div",
+  "text": "อาทิตย์ที่ 6 ธ.ค.ถาม AIทสวัสดี"
+ },
+ ".ev-header": {
+  "w": 457,
+  "h": 62,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "20px 24px 0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-header",
+    "declared": "20px 24px 0px"
+   }
+  },
+  "tag": "header",
+  "text": "อาทิตย์ที่ 6 ธ.ค.ถาม AIท"
+ },
+ ".ev-sub": {
+  "w": 81,
+  "h": 20,
+  "x": 24,
+  "y": 31,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-header > .ev-sub",
+    "declared": "13px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-sub",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "span",
+  "text": "อาทิตย์ที่ 6 ธ.ค."
+ },
+ ".ev-row": {
+  "w": 142,
+  "h": 42,
+  "x": 291,
+  "y": 20,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "ถาม AIท"
+ },
+ ".ev-ai-pill": {
+  "w": 90,
+  "h": 38,
+  "x": 291,
+  "y": 22,
+  "computed": {
+   "fs": "13px",
+   "fw": "600",
+   "color": "rgb(52, 83, 220)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "999px",
+   "pad": "0px 16px 0px 12px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-ai-pill",
+    "declared": "var(--c-accent-text)"
+   },
+   "background-color": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "var(--c-bg)"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-ai-pill",
+    "declared": "0px 16px 0px 12px"
+   },
+   "height": {
+    "rule": ".ev-ai-pill",
+    "declared": "38px"
+   },
+   "box-shadow": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "0 0 0 1px var(--c-line)"
+   }
+  },
+  "tag": "button",
+  "text": "ถาม AI"
+ },
+ ".ev-icon": {
+  "w": 16,
+  "h": 16,
+  "x": 303,
+  "y": 33,
+  "computed": {
+   "fs": "13px",
+   "fw": "600",
+   "color": "rgb(52, 83, 220)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "button, input, select"
+   },
+   "height": {
+    "rule": ".ev-ai-pill svg",
+    "declared": "16px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-avatar": {
+  "w": 42,
+  "h": 42,
+  "x": 391,
+  "y": 20,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "16.8px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-avatar",
+    "declared": "calc(var(--sz,42px)*.4)"
+   },
+   "font-weight": {
+    "rule": ".ev-avatar",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-avatar",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-avatar",
+    "declared": "var(--av,var(--c-accent))"
+   },
+   "border-radius": {
+    "rule": ".ev-avatar",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-avatar",
+    "declared": "var(--sz,42px)"
+   }
+  },
+  "tag": "button",
+  "text": "ท"
+ },
+ ".ev-title": {
+  "w": 457,
+  "h": 63,
+  "x": 0,
+  "y": 62,
+  "computed": {
+   "fs": "24px",
+   "fw": "700",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "8px 24px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-title",
+    "declared": "var(--t-title)"
+   },
+   "font-weight": {
+    "rule": ".ev-title",
+    "declared": "700"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-title",
+    "declared": "8px 24px 24px"
+   }
+  },
+  "tag": "h1",
+  "text": "สวัสดีตอนเช้า ทดสอบ"
+ },
+ ".ev-weekbar": {
+  "w": 457,
+  "h": 50,
+  "x": 0,
+  "y": 125,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 10px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-weekbar",
+    "declared": "0px 20px 10px"
+   }
+  },
+  "tag": "div",
+  "text": "ธันวาคม 2569"
+ },
+ ".ev-in": {
+  "w": 457,
+  "h": 50,
+  "x": 0,
+  "y": 125,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 10px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-weekbar",
+    "declared": "0px 20px 10px"
+   }
+  },
+  "tag": "div",
+  "text": "ธันวาคม 2569"
+ },
+ ".ev-icon-btn": {
+  "w": 40,
+  "h": 40,
+  "x": 353,
+  "y": 125,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "40px"
+   },
+   "box-shadow": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-flip": {
+  "w": 40,
+  "h": 40,
+  "x": 397,
+  "y": 125,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-title-input, .ev-dbox, .ev-in2, .ev-tf, .ev-icon-btn, .ev-chip-g, ",
+    "declared": "var(--c-fill-neutral)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "40px"
+   },
+   "box-shadow": {
+    "rule": ".ev-icon-btn[data-flat]",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-week": {
+  "w": 457,
+  "h": 77,
+  "x": 0,
+  "y": 175,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 22px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-week",
+    "declared": "0px 20px 22px"
+   }
+  },
+  "tag": "div",
+  "text": "อา6จ7อ8พ9พฤ10ศ11ส12"
+ },
+ ".ev-main": {
+  "w": 457,
+  "h": 950,
+  "x": 0,
+  "y": 258,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-main",
+    "declared": "0 var(--s2)"
+   }
+  },
+  "tag": "main",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-card": {
+  "w": 417,
+  "h": 134,
+  "x": 20,
+  "y": 258,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "34px",
+   "pad": "22px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "background-image": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "linear-gradient(160deg,var(--c-ink-a),var(--c-ink-c))"
+   },
+   "border-radius": {
+    "rule": ".ev-tile, .ev-card.ev-sum, .ev-card[data-tone=\"ink\"]",
+    "declared": "var(--r-card-lg)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "22px 24px"
+   },
+   "height": {
+    "rule": ".ev-hero",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-sum": {
+  "w": 417,
+  "h": 134,
+  "x": 20,
+  "y": 258,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "34px",
+   "pad": "22px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "background-image": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "linear-gradient(160deg,var(--c-ink-a),var(--c-ink-c))"
+   },
+   "border-radius": {
+    "rule": ".ev-tile, .ev-card.ev-sum, .ev-card[data-tone=\"ink\"]",
+    "declared": "var(--r-card-lg)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "22px 24px"
+   },
+   "height": {
+    "rule": ".ev-hero",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-hero": {
+  "w": 417,
+  "h": 134,
+  "x": 20,
+  "y": 258,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "34px",
+   "pad": "22px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "background-image": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "linear-gradient(160deg,var(--c-ink-a),var(--c-ink-c))"
+   },
+   "border-radius": {
+    "rule": ".ev-tile, .ev-card.ev-sum, .ev-card[data-tone=\"ink\"]",
+    "declared": "var(--r-card-lg)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "22px 24px"
+   },
+   "height": {
+    "rule": ".ev-hero",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-hero-top": {
+  "w": 369,
+  "h": 28,
+  "x": 44,
+  "y": 280,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-card[data-tone=\"ink\"]"
+   }
+  },
+  "tag": "div",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-hero-lab": {
+  "w": 91,
+  "h": 20,
+  "x": 44,
+  "y": 284,
+  "computed": {
+   "fs": "13px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hero-lab",
+    "declared": "var(--t-sub)"
+   },
+   "font-weight": {
+    "rule": ".ev-hero-lab",
+    "declared": "600"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-card[data-tone=\"ink\"]"
+   }
+  },
+  "tag": "span",
+  "text": "ความคืบหน้าวันนี้"
+ },
+ ".ev-streak": {
+  "w": 112,
+  "h": 28,
+  "x": 301,
+  "y": 280,
+  "computed": {
+   "fs": "12px",
+   "fw": "700",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(255, 255, 255, 0.16)",
+   "r": "999px",
+   "pad": "5px 12px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-streak, .ev-wk > div, .ev-legend span, .ev-sub small, .ev-wkh",
+    "declared": "var(--fs-xs)"
+   },
+   "font-weight": {
+    "rule": ".ev-streak",
+    "declared": "700"
+   },
+   "color": {
+    "rule": ".ev-streak",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-streak",
+    "declared": "rgba(255, 255, 255, 0.16)"
+   },
+   "background-image": {
+    "rule": ".ev-streak",
+    "declared": "initial"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-streak",
+    "declared": "5px 12px"
+   }
+  },
+  "tag": "span",
+  "text": "ต่อเนื่อง 6 วัน"
+ },
+ ".ev-hero-main": {
+  "w": 369,
+  "h": 52,
+  "x": 44,
+  "y": 318,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-card[data-tone=\"ink\"]"
+   }
+  },
+  "tag": "div",
+  "text": "0/4เหลืออีก 4 รายการ"
+ },
+ ".ev-sum-num": {
+  "w": 51,
+  "h": 52,
+  "x": 44,
+  "y": 318,
+  "computed": {
+   "fs": "52px",
+   "fw": "700",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hero .ev-sum-num",
+    "declared": "var(--t-display)"
+   },
+   "font-weight": {
+    "rule": ".ev-hero .ev-sum-num",
+    "declared": "700"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-card[data-tone=\"ink\"]"
+   }
+  },
+  "tag": "div",
+  "text": "0/4"
+ },
+ ".ev-hero-msg": {
+  "w": 109,
+  "h": 23,
+  "x": 113,
+  "y": 347,
+  "computed": {
+   "fs": "15px",
+   "fw": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hero-msg",
+    "declared": "var(--t-body)"
+   },
+   "font-weight": {
+    "rule": ".ev-hero-msg",
+    "declared": "500"
+   },
+   "color": {
+    "inherited": true,
+    "from": ".ev-card[data-tone=\"ink\"]"
+   }
+  },
+  "tag": "div",
+  "text": "เหลืออีก 4 รายการ"
+ },
+ ".ev-nextrow": {
+  "w": 417,
+  "h": 69,
+  "x": 20,
+  "y": 420,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "13px 16px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-nextrow",
+    "declared": "var(--c-surface)",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-nextrow, .ev-list-item, .ev-stile",
+    "declared": "var(--r-item)"
+   },
+   "padding": {
+    "rule": ".ev-nextrow",
+    "declared": "13px 16px"
+   },
+   "box-shadow": {
+    "rule": ".ev-nextrow",
+    "declared": "var(--shadow)",
+    "important": true
+   }
+  },
+  "tag": "div",
+  "text": "ถัดไปการบ้านคณิตศาสตร์16:00 น."
+ },
+ ".ev-chip": {
+  "w": 53,
+  "h": 28,
+  "x": 36,
+  "y": 441,
+  "computed": {
+   "fs": "12px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(74, 106, 244)",
+   "r": "999px",
+   "pad": "5px 13px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-chip",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-chip",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-nextrow .ev-chip",
+    "declared": "var(--c-on-accent)"
+   },
+   "background-color": {
+    "rule": ".ev-nextrow .ev-chip",
+    "declared": "var(--c-accent)"
+   },
+   "border-radius": {
+    "rule": ".ev-chip",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-chip",
+    "declared": "5px 13px"
+   }
+  },
+  "tag": "span",
+  "text": "ถัดไป"
+ },
+ ".ev-next-txt": {
+  "w": 290,
+  "h": 43,
+  "x": 101,
+  "y": 433,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "การบ้านคณิตศาสตร์16:00 น. · อี"
+ },
+ ".ev-flat": {
+  "w": 417,
+  "h": 370,
+  "x": 20,
+  "y": 517,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "0px",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "0px",
+    "important": true
+   },
+   "box-shadow": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "กิจวัตรวันนี้0/3อ่านหนังสือ30/"
+ },
+ ".ev-sec-head": {
+  "w": 417,
+  "h": 23,
+  "x": 20,
+  "y": 517,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 16px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul) > .ev-sec-head, .ev-flat > .ev-sec-h",
+    "declared": "0px 16px"
+   }
+  },
+  "tag": "div",
+  "text": "กิจวัตรวันนี้0/3"
+ },
+ ".ev-group": {
+  "w": 98,
+  "h": 23,
+  "x": 36,
+  "y": 517,
+  "computed": {
+   "fs": "15px",
+   "fw": "700",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-group",
+    "declared": "var(--fs-md)",
+    "important": true
+   },
+   "font-weight": {
+    "rule": ".ev-group",
+    "declared": "700",
+    "important": true
+   },
+   "color": {
+    "rule": ".ev-group",
+    "declared": "var(--c-text)"
+   },
+   "padding": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul) > .ev-sec-head .ev-group, .ev-flat >",
+    "declared": "0px"
+   }
+  },
+  "tag": "h2",
+  "text": "กิจวัตรวันนี้0/3"
+ },
+ ".cnt": {
+  "w": 22,
+  "h": 20,
+  "x": 111,
+  "y": 518,
+  "computed": {
+   "fs": "15px",
+   "fw": "500",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-sec-head h2, .ev-sec-head b"
+   },
+   "font-weight": {
+    "rule": ".ev-sec-head .ev-group span",
+    "declared": "500"
+   },
+   "color": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "var(--c-muted)"
+   },
+   "background-color": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "initial"
+   },
+   "background-image": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "none"
+   },
+   "padding": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "0px"
+   },
+   "box-shadow": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "none"
+   }
+  },
+  "tag": "span",
+  "text": "0/3"
+ },
+ ".ev-tiles": {
+  "w": 417,
+  "h": 336,
+  "x": 20,
+  "y": 552,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "อ่านหนังสือ30/30 นาทีนอนก่อน 2"
+ },
+ ".ev-tile": {
+  "w": 202,
+  "h": 161,
+  "x": 20,
+  "y": 552,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "22px 12px 18px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-tile",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-tile",
+    "declared": "var(--r-item)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-tile",
+    "declared": "22px 12px 18px"
+   },
+   "box-shadow": {
+    "rule": ".ev-card, .ev-stile, .ev-tile, .ev-mrow, .ev-set, .ev-sect",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "div",
+  "text": "อ่านหนังสือ30/30 นาที"
+ },
+ ".ev-tilebtn": {
+  "w": 64,
+  "h": 64,
+  "x": 89,
+  "y": 574,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": "button, input, select",
+    "declared": "inherit"
+   },
+   "background-image": {
+    "rule": ".ev-tilebtn",
+    "declared": "radial-gradient(circle at calc(var(--h) + var(--k)*sin(var(-",
+    "media": "(width:calc(sin(30deg)*1px))"
+   },
+   "border-radius": {
+    "rule": ".ev-tilebtn",
+    "declared": "50%"
+   },
+   "padding": {
+    "rule": ".ev-tilebtn",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-tilebtn",
+    "declared": "64px"
+   },
+   "box-shadow": {
+    "rule": ".ev-tilebtn",
+    "declared": "none"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-hint": {
+  "w": 409,
+  "h": 20,
+  "x": 24,
+  "y": 946,
+  "computed": {
+   "fs": "13px",
+   "fw": "400",
+   "color": "rgb(91, 99, 119)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-hint",
+    "declared": "13px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-hint",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "p",
+  "text": "ยังไม่เสร็จและเลยกำหนดส่งแล้ว "
+ },
+ ".ev-cards": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 978,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "initial"
+   },
+   "background-image": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "0px"
+   },
+   "padding": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "0px"
+   },
+   "box-shadow": {
+    "rule": ".ev-flat > ul.ev-cards, .ev-card:has(> .ev-sec-head + ul) > ul, .ev-ca",
+    "declared": "none"
+   }
+  },
+  "tag": "ul",
+  "text": "ท่องคำศัพท์ Unit 4เลยกำหนดมา 1"
+ },
+ ".ev-list-item": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 978,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "14px 18px 14px 16px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "var(--c-surface)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item:only-child, .ev-cards > .ev-lis",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "14px 18px 14px 16px"
+   },
+   "box-shadow": {
+    "rule": ".ev-flat[data-tone] > ul.ev-cards > .ev-list-item, .ev-flat > ul.ev-ca",
+    "declared": "var(--e1)",
+    "important": true
+   }
+  },
+  "tag": "li",
+  "text": "ท่องคำศัพท์ Unit 4เลยกำหนดมา 1"
+ },
+ ".ev-check": {
+  "w": 30,
+  "h": 30,
+  "x": 36,
+  "y": 999,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgba(0, 0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-check",
+    "declared": "transparent"
+   },
+   "background-color": {
+    "rule": ".ev-flat[data-tone=\"late\"] .ev-check",
+    "declared": "var(--c-surface)"
+   },
+   "background-image": {
+    "rule": ".ev-check",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-check",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-check",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-check",
+    "declared": "30px"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-live": {
+  "w": 36,
+  "h": 48,
+  "x": 211,
+  "y": 864,
+  "computed": {
+   "fs": "14px",
+   "fw": "500",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(11, 15, 30)",
+   "r": "999px",
+   "pad": "0px 18px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-live",
+    "declared": "var(--c-bg)"
+   },
+   "background-color": {
+    "rule": ".ev-live",
+    "declared": "var(--c-text)"
+   },
+   "border-radius": {
+    "rule": ".ev-live",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-live",
+    "declared": "0px 18px"
+   },
+   "height": {
+    "rule": ".ev-live",
+    "declared": "48px"
+   },
+   "box-shadow": {
+    "rule": ".ev-live",
+    "declared": "var(--shadow-float)"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-nav": {
+  "w": 457,
+  "h": 76,
+  "x": 0,
+  "y": 948,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "44px 44px 0px 0px",
+   "pad": "8px 10px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-nav",
+    "declared": "var(--c-bg)"
+   },
+   "border-radius": {
+    "rule": ".ev-nav",
+    "declared": "var(--r-surface) var(--r-surface) 0 0",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-nav",
+    "declared": "8px 10px calc(8px + env(safe-area-inset-bottom,0px))"
+   },
+   "box-shadow": {
+    "rule": ".ev-nav",
+    "declared": "var(--e3)",
+    "important": true
+   }
+  },
+  "tag": "nav",
+  "text": "วันนี้รายการปฏิทินสถิติ"
+ },
+ ".pill": {
+  "w": 64,
+  "h": 34,
+  "x": 22,
+  "y": 959,
+  "computed": {
+   "fs": "11px",
+   "fw": "700",
+   "color": "rgb(52, 83, 220)",
+   "bg": "rgb(242, 242, 242)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": ".ev-nav button"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": ".ev-nav button"
+   },
+   "color": {
+    "inherited": true,
+    "from": "button, input, select"
+   },
+   "background-color": {
+    "rule": ".ev-nav button[aria-current=\"page\"] .pill",
+    "declared": "var(--c-fill-neutral)"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "height": {
+    "rule": ".ev-nav .pill",
+    "declared": "34px"
+   }
+  },
+  "tag": "span",
+  "text": ""
+ },
+ ".add": {
+  "w": 58,
+  "h": 46,
+  "x": 199,
+  "y": 963,
+  "computed": {
+   "fs": "11px",
+   "fw": "600",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgb(74, 106, 244)",
+   "r": "999px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-nav button",
+    "declared": "11px"
+   },
+   "font-weight": {
+    "rule": ".ev-nav button",
+    "declared": "600"
+   },
+   "color": {
+    "rule": ".ev-nav .add",
+    "declared": "var(--c-on-accent)"
+   },
+   "background-color": {
+    "rule": ".ev-nav .add",
+    "declared": "var(--c-accent)"
+   },
+   "background-image": {
+    "rule": ".ev-nav button",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-btn-primary, .ev-btn-ghost, .ev-btn-danger, .ev-btn-sm, .ev-pb, .e",
+    "declared": "var(--r-pill)",
+    "important": true
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-nav .add",
+    "declared": "46px"
+   },
+   "box-shadow": {
+    "rule": ".ev-nav .add",
+    "declared": "0 0 0 5px var(--c-bg),0 5px 12px color-mix(in srgb,var(--c-a"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-toast": {
+  "w": 408,
+  "h": 54,
+  "x": 25,
+  "y": 909,
+  "computed": {
+   "fs": "14px",
+   "fw": "500",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "18px",
+   "pad": "8px 8px 8px 12px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-toast",
+    "declared": "14px"
+   },
+   "font-weight": {
+    "rule": ".ev-toast",
+    "declared": "500"
+   },
+   "color": {
+    "rule": ".ev-toast",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-toast",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-toast",
+    "declared": "18px",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-toast",
+    "declared": "8px 8px 8px 12px"
+   },
+   "box-shadow": {
+    "rule": ".ev-toast",
+    "declared": "var(--shadow-float)"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-scrim": {
+  "w": 457,
+  "h": 1024,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(10, 12, 24, 0.42)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-scrim, .ev-dialog",
+    "declared": "var(--c-scrim)"
+   },
+   "background-image": {
+    "rule": ".ev-scrim",
+    "declared": "initial"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-card[data-tone=\"ink\"]": {
+  "w": 417,
+  "h": 134,
+  "x": 20,
+  "y": 258,
+  "overriddenBg": "background-image ทับ background-color",
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "34px",
+   "pad": "22px 24px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "rgb(255, 255, 255)"
+   },
+   "background-color": {
+    "rule": ".ev-card",
+    "declared": "var(--c-surface)"
+   },
+   "background-image": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "linear-gradient(160deg,var(--c-ink-a),var(--c-ink-c))"
+   },
+   "border-radius": {
+    "rule": ".ev-tile, .ev-card.ev-sum, .ev-card[data-tone=\"ink\"]",
+    "declared": "var(--r-card-lg)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card[data-tone=\"ink\"]",
+    "declared": "22px 24px"
+   },
+   "height": {
+    "rule": ".ev-hero",
+    "declared": "auto"
+   },
+   "box-shadow": {
+    "rule": ".ev-card",
+    "declared": "var(--e2)",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ความคืบหน้าวันนี้ต่อเนื่อง 6 ว"
+ },
+ ".ev-tile[data-done=\"false\"]": {
+  "w": 202,
+  "h": 161,
+  "x": 20,
+  "y": 552,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "22px 12px 18px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-tile",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-tile",
+    "declared": "var(--r-item)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-tile",
+    "declared": "22px 12px 18px"
+   },
+   "box-shadow": {
+    "rule": ".ev-card, .ev-stile, .ev-tile, .ev-mrow, .ev-set, .ev-sect",
+    "declared": "var(--shadow)"
+   }
+  },
+  "tag": "div",
+  "text": "อ่านหนังสือ30/30 นาที"
+ },
+ ".ev-flat[data-tone=\"late\"]": {
+  "w": 417,
+  "h": 135,
+  "x": 20,
+  "y": 915,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "0px",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "0px",
+    "important": true
+   },
+   "box-shadow": {
+    "rule": ".ev-card:has(> .ev-sec-head + ul), .ev-card:has(> .ev-group + ul), .ev",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "section",
+  "text": "ค้างอยู่1ยังไม่เสร็จและเลยกำหน"
+ },
+ ".cnt[data-late=\"\"]": {
+  "w": 24,
+  "h": 24,
+  "x": 85,
+  "y": 916,
+  "computed": {
+   "fs": "12px",
+   "fw": "700",
+   "color": "rgb(180, 35, 24)",
+   "bg": "rgb(253, 236, 236)",
+   "r": "999px",
+   "pad": "0px 8px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-sec-head .cnt[data-late], .ev-group .cnt[data-late]",
+    "declared": "12px"
+   },
+   "font-weight": {
+    "rule": ".ev-sec-head .cnt[data-late], .ev-group .cnt[data-late]",
+    "declared": "700"
+   },
+   "color": {
+    "rule": ".ev-sec-head .cnt[data-late]",
+    "declared": "var(--c-danger-text)"
+   },
+   "background-color": {
+    "rule": ".ev-sec-head .cnt[data-late]",
+    "declared": "var(--c-danger-soft)"
+   },
+   "background-image": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "none"
+   },
+   "border-radius": {
+    "rule": ".ev-sec-head .cnt[data-late], .ev-group .cnt[data-late]",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-sec-head .cnt[data-late], .ev-group .cnt[data-late]",
+    "declared": "0px 8px"
+   },
+   "height": {
+    "rule": ".ev-sec-head .cnt[data-late], .ev-group .cnt[data-late]",
+    "declared": "24px"
+   },
+   "box-shadow": {
+    "rule": ".ev-sec-head .cnt",
+    "declared": "none"
+   }
+  },
+  "tag": "span",
+  "text": "1"
+ },
+ ".ev-list-item[data-state=\"todo\"]": {
+  "w": 417,
+  "h": 72,
+  "x": 20,
+  "y": 978,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "32px",
+   "pad": "14px 18px 14px 16px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "var(--c-surface)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item:only-child, .ev-cards > .ev-lis",
+    "declared": "var(--r-row)",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-flat > ul.ev-cards > .ev-list-item, .ev-card:has(> .ev-sec-head + ",
+    "declared": "14px 18px 14px 16px"
+   },
+   "box-shadow": {
+    "rule": ".ev-flat[data-tone] > ul.ev-cards > .ev-list-item, .ev-flat > ul.ev-ca",
+    "declared": "var(--e1)",
+    "important": true
+   }
+  },
+  "tag": "li",
+  "text": "ท่องคำศัพท์ Unit 4เลยกำหนดมา 1"
+ },
+ ".ev-toast[data-open=\"false\"]": {
+  "w": 408,
+  "h": 54,
+  "x": 25,
+  "y": 909,
+  "computed": {
+   "fs": "14px",
+   "fw": "500",
+   "color": "rgb(11, 15, 30)",
+   "bg": "rgb(255, 255, 255)",
+   "r": "18px",
+   "pad": "8px 8px 8px 12px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-toast",
+    "declared": "14px"
+   },
+   "font-weight": {
+    "rule": ".ev-toast",
+    "declared": "500"
+   },
+   "color": {
+    "rule": ".ev-toast",
+    "declared": "var(--c-text)"
+   },
+   "background-color": {
+    "rule": ".ev-toast",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": ".ev-toast",
+    "declared": "18px",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-toast",
+    "declared": "8px 8px 8px 12px"
+   },
+   "box-shadow": {
+    "rule": ".ev-toast",
+    "declared": "var(--shadow-float)"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ }
+}

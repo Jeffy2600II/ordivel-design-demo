@@ -1,0 +1,682 @@
+{
+ ".ev-aibar": {
+  "w": 457,
+  "h": 90,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "6px 12px 44px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-aibar, .ev-aibar:is(*)",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-aibar, .ev-aibar:is(*)",
+    "declared": "none",
+    "important": true
+   },
+   "padding": {
+    "rule": ".ev-aibar",
+    "declared": "calc(env(safe-area-inset-top,0px) + 6px) 12px 6px"
+   }
+  },
+  "tag": "div",
+  "text": "AI"
+ },
+ ".ev-roundbtn": {
+  "w": 40,
+  "h": 40,
+  "x": 12,
+  "y": 6,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(12, 13, 18)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": "button, input, select",
+    "declared": "inherit"
+   },
+   "background-color": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "var(--c-bg)"
+   },
+   "border-radius": {
+    "rule": ".ev-roundbtn",
+    "declared": "50%"
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-roundbtn",
+    "declared": "40px"
+   },
+   "box-shadow": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "0 0 0 1px var(--c-line)"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-icon": {
+  "w": 19,
+  "h": 19,
+  "x": 23,
+  "y": 17,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "button, input, select"
+   },
+   "height": {
+    "rule": ".ev-roundbtn .ev-icon, .ev-capsule .ev-icon",
+    "declared": "19px"
+   }
+  },
+  "tag": "svg",
+  "text": ""
+ },
+ ".ev-aititle": {
+  "w": 301,
+  "h": 18,
+  "x": 58,
+  "y": 17,
+  "computed": {
+   "fs": "14px",
+   "fw": "600",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 4px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-aibar .ev-aititle",
+    "declared": "14px",
+    "important": true
+   },
+   "font-weight": {
+    "rule": ".ev-aibar .ev-aititle",
+    "declared": "600"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-aititle",
+    "declared": "0px 4px"
+   }
+  },
+  "tag": "h2",
+  "text": "AI"
+ },
+ ".ev-capsule": {
+  "w": 80,
+  "h": 40,
+  "x": 365,
+  "y": 6,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(12, 13, 18)",
+   "r": "999px",
+   "pad": "2px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "var(--c-bg)"
+   },
+   "border-radius": {
+    "rule": ".ev-capsule",
+    "declared": "var(--r-pill)"
+   },
+   "padding": {
+    "rule": ".ev-capsule",
+    "declared": "2px"
+   },
+   "box-shadow": {
+    "rule": ".ev-roundbtn, .ev-capsule, .ev-ai-pill",
+    "declared": "0 0 0 1px var(--c-line)"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-page-scroll": {
+  "w": 457,
+  "h": 1024,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "54px 20px 76px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-page-scroll",
+    "declared": "var(--s1) var(--s2) calc(var(--s4) + env(safe-area-inset-bot"
+   }
+  },
+  "tag": "div",
+  "text": "สวัสดี ทดสอบมีอะไรให้ช่วยวันนี"
+ },
+ ".ev-ai-hello": {
+  "w": 417,
+  "h": 882,
+  "x": 20,
+  "y": 60,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 8px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-ai-hello",
+    "declared": "0px 20px 8px"
+   }
+  },
+  "tag": "div",
+  "text": "สวัสดี ทดสอบมีอะไรให้ช่วยวันนี"
+ },
+ ".ev-in": {
+  "w": 417,
+  "h": 882,
+  "x": 20,
+  "y": 60,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px 20px 8px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "padding": {
+    "rule": ".ev-ai-hello",
+    "declared": "0px 20px 8px"
+   }
+  },
+  "tag": "div",
+  "text": "สวัสดี ทดสอบมีอะไรให้ช่วยวันนี"
+ },
+ ".ev-ai-mark": {
+  "w": 88,
+  "h": 88,
+  "x": 185,
+  "y": 202,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(169, 184, 255)",
+   "bg": "rgb(29, 36, 66)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "var(--c-accent-text)"
+   },
+   "background-color": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "var(--c-accent-soft)",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "none",
+    "important": true
+   },
+   "border-radius": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "50%"
+   },
+   "padding": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "84px"
+   },
+   "box-shadow": {
+    "rule": ".ev-ai-hello .ev-ai-mark",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "span",
+  "text": ""
+ },
+ ".ev-sub": {
+  "w": 98,
+  "h": 23,
+  "x": 179,
+  "y": 400,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(160, 164, 181)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "rule": ".ev-ai-hello > .ev-sub",
+    "declared": "15px"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-ai-hello > .ev-sub",
+    "declared": "var(--c-muted)"
+   }
+  },
+  "tag": "p",
+  "text": "มีอะไรให้ช่วยวันนี้"
+ },
+ ".ev-sugg": {
+  "w": 340,
+  "h": 182,
+  "x": 59,
+  "y": 752,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "24px 0px 0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   }
+  },
+  "tag": "div",
+  "text": "สรุปวันนี้ให้หน่อยเพิ่มงาน การ"
+ },
+ ".ev-composer-wrap": {
+  "w": 457,
+  "h": 132,
+  "x": 0,
+  "y": 892,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "r": "0px",
+   "pad": "64px 0px 0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-composer-wrap, .ev-composer-wrap:is(*)",
+    "declared": "initial",
+    "important": true
+   },
+   "background-image": {
+    "rule": ".ev-composer-wrap, .ev-composer-wrap:is(*)",
+    "declared": "none",
+    "important": true
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-composer": {
+  "w": 433,
+  "h": 56,
+  "x": 12,
+  "y": 956,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(22, 24, 31)",
+   "r": "36px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-composer",
+    "declared": "var(--c-surface)"
+   },
+   "border-radius": {
+    "rule": "#aiForm.ev-composer, .ev-composer",
+    "declared": "36px",
+    "important": true
+   },
+   "padding": {
+    "rule": "#aiForm.ev-composer",
+    "declared": "0px",
+    "important": true
+   },
+   "height": {
+    "rule": "#aiForm.ev-composer",
+    "declared": "56px"
+   },
+   "box-shadow": {
+    "rule": ".ev-composer",
+    "declared": "var(--shadow-float)"
+   }
+  },
+  "tag": "form",
+  "text": ""
+ },
+ ".ev-plus": {
+  "w": 40,
+  "h": 40,
+  "x": 20,
+  "y": 964,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgb(30, 32, 41)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": "button, input, select",
+    "declared": "inherit"
+   },
+   "background-color": {
+    "rule": ".ev-plus",
+    "declared": "var(--c-fill)"
+   },
+   "border-radius": {
+    "rule": ".ev-plus",
+    "declared": "50%"
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": "#aiForm .ev-plus",
+    "declared": "40px"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-send": {
+  "w": 40,
+  "h": 40,
+  "x": 397,
+  "y": 964,
+  "computed": {
+   "fs": "13.3333px",
+   "fw": "400",
+   "color": "rgb(14, 14, 18)",
+   "bg": "rgb(124, 147, 255)",
+   "r": "50%",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "rule": ".ev-send",
+    "declared": "var(--c-on-accent)"
+   },
+   "background-color": {
+    "rule": ".ev-send",
+    "declared": "var(--c-accent)"
+   },
+   "border-radius": {
+    "rule": ".ev-send",
+    "declared": "50%"
+   },
+   "padding": {
+    "rule": "button",
+    "declared": "0px"
+   },
+   "height": {
+    "rule": "#aiForm .ev-send",
+    "declared": "40px"
+   }
+  },
+  "tag": "button",
+  "text": ""
+ },
+ ".ev-drawer-scrim": {
+  "w": 457,
+  "h": 1024,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(10, 10, 20, 0.45)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-drawer-scrim",
+    "declared": "rgba(10, 10, 20, 0.45)"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ },
+ ".ev-drawer-scrim[data-open=\"false\"]": {
+  "w": 457,
+  "h": 1024,
+  "x": 0,
+  "y": 0,
+  "computed": {
+   "fs": "15px",
+   "fw": "400",
+   "color": "rgb(242, 243, 247)",
+   "bg": "rgba(10, 10, 20, 0.45)",
+   "r": "0px",
+   "pad": "0px"
+  },
+  "winners": {
+   "font-size": {
+    "inherited": true,
+    "from": "body"
+   },
+   "font-weight": {
+    "inherited": true,
+    "from": "body"
+   },
+   "color": {
+    "inherited": true,
+    "from": "body"
+   },
+   "background-color": {
+    "rule": ".ev-drawer-scrim",
+    "declared": "rgba(10, 10, 20, 0.45)"
+   }
+  },
+  "tag": "div",
+  "text": ""
+ }
+}
