@@ -187,4 +187,29 @@ Playwright: viewport 457x980 / 360x740 / 820x1180, 10 รอบ เอา p95</p
 <tr><td>P3</td><td>Benchmark บน Android จริง + long session</td><td>ยืนยันผลนอก sandbox</td><td>ตัวเลขครบ 6 กลุ่ม</td></tr></table>
 
 <div class="box"><p style="margin:0"><span class="tag u">ยังสรุปไม่ได้</span>สัดส่วนภายใน Tailwind CDN, พฤติกรรมบน Android จริง, และผลของ long session ยังไม่ได้วัด รายงานนี้จึงยืนยันได้เฉพาะสิ่งที่ระบุว่า "ตรวจแล้ว" เท่านั้น</p></div>
-</main></html>
+</main><h2 id="p0">P0 RESULTS — Eliminate Runtime CSS Compilation (2026-12-09)</h2>
+<p class="k">VERIFIED</p>
+<ul>
+<li>ไฟล์ใหม่ <code>Ordivel-v28-45.html</code> (909,471 ไบต์) ถอด <code>cdn.tailwindcss.com/3.4.17</code> ออก และฝัง CSS ที่คอมไพล์แล้ว 276,814 ไบต์เป็น <code>&lt;style id="tw-precompiled"&gt;</code> วางก่อนบล็อก CSS ใหญ่ของแอปเพื่อคงลำดับ cascade ไฟล์ v28-44 ไม่ถูกแตะ</li>
+<li>วิธีคอมไพล์: ให้เอนจิน Tailwind 3.4.17 ตัวเดิมคอมไพล์ใน headless Chromium แล้วดึงบล็อกที่มันสร้าง ไม่ได้เขียน CSS เอง เก็บ 10 สถานะ (load, all, calendar, stats, today, settings, sheet-type, form, ai, composer) ขนาด 274,628 → 274,646 → 276,814 ไบต์</li>
+<li>Performance สภาพเดียวกัน (457×980 light, เปิด bottom sheet): long task 171ms → ไม่เกิด, TaskDuration 0.20s → 0.02s, RecalcStyleDuration 0.01 → 0.01, LayoutDuration 0.01 → 0.01, RecalcStyleCount 18 → 18, LayoutCount 2 → 2</li>
+<li>Visual regression 8 สถานะ: today, all, calendar, sheet, form, ai ต่าง 0 พิกเซล; stats ต่าง 10 พิกเซล (x44-52 y181-182), settings ต่าง 12 พิกเซล (x46-58 y521-798) ค่าสีต่างราว 10/255 ตามขอบเงา = antialias ไม่ใช่คลาสหาย</li>
+</ul>
+<p class="k">OPEN / NOT VERIFIED</p>
+<ul>
+<li>ยังไม่ได้เก็บและทดสอบสถานะ dialog, toast, dropdown, ปฏิทินรายเดือน ในชุดคอมไพล์</li>
+<li>ยังไม่ได้ทดสอบ 820 แท็บเล็ตหลัง P0 และยังไม่มีอุปกรณ์ Android จริง</li>
+<li>ไฟล์ใหญ่ขึ้น 351,089 ไบต์จากการฝัง CSS ในตัว</li>
+<li>ยังไม่มีตัวตรวจอัตโนมัติว่า DOM ใช้คลาสที่ไม่มีใน CSS คอมไพล์</li>
+</ul>
+<p class="k">ข้อเสนอเชิงโครงสร้างสำหรับผู้วิเคราะห์ท่านถัดไป</p>
+<ol>
+<li>เปลี่ยน Play CDN เป็นไปป์ไลน์ build จริง (Tailwind CLI/PostCSS) ออกเป็นไฟล์ CSS มีเวอร์ชัน พร้อม safelist สำหรับคลาสที่ JS สร้าง และเพิ่มด่าน CI ที่เทียบชุดคลาสใน DOM กับ CSS ที่คอมไพล์ ถ้าเจอคลาสไม่รู้จักให้ fail</li>
+<li>แยกไฟล์ 909KB เป็นโมดูล (CSS แยกตามองค์ประกอบ, JS เป็น ES module) โดยคงไฟล์เดียวไว้เฉพาะเป็น artifact สำหรับแจก</li>
+<li>ยุบ transition ความสูงของชีตที่ประกาศซ้ำ 6 บล็อกให้เหลือชุดเดียว และรวมกฎต่อองค์ประกอบให้อยู่ด้วยกัน</li>
+<li>ประเมินว่า morphdom ยังจำเป็นไหม เพราะ patch วัดได้ 1.1ms และ FullCalendar ควร vendor พร้อม SRI แทน CDN</li>
+<li>ใช้ Motion Engine ตามสเปกในรายงานนี้ โดยใช้ WAAPI เฉพาะแอนิเมชันที่ต้องถูกขัดจังหวะ</li>
+<li>ตั้ง benchmark บน Android ระดับกลางด้วย CPU throttle 4x ก่อนปิดงาน P1</li>
+</ol>
+<p>ข้อมูลแบบเครื่องอ่านได้: <a href="audit-p0-data.json">audit-p0-data.json</a></p>
+</html>

@@ -1,0 +1,109 @@
+{
+  "report": "Ordivel P0 — Eliminate Runtime CSS Compilation",
+  "date": "2026-12-09",
+  "stack": {
+    "verified": [
+      "HTML single file",
+      "Vanilla JS",
+      "CSS 2 style blocks",
+      "Tailwind Play CDN 3.4.17",
+      "FullCalendar 6.1.19",
+      "morphdom 2.7.4"
+    ],
+    "absent": [
+      "React",
+      "Twin",
+      "TypeScript"
+    ]
+  },
+  "files": {
+    "created": [
+      "Ordivel-v28-45.html"
+    ],
+    "untouched": [
+      "Ordivel-v28-44.html"
+    ],
+    "size": {
+      "v28_44_bytes": 558382,
+      "v28_45_bytes": 909471,
+      "delta_bytes": 351089
+    }
+  },
+  "build": {
+    "method": "original Tailwind 3.4.17 engine compiled in headless Chromium; injected style element captured",
+    "states_captured": [
+      "load",
+      "all",
+      "calendar",
+      "stats",
+      "today",
+      "settings",
+      "sheet-type",
+      "form",
+      "ai",
+      "composer"
+    ],
+    "css_bytes_by_state": {
+      "load": 274628,
+      "settings": 274646,
+      "ai": 276814
+    },
+    "insertion": "before the app large style block, preserving cascade order",
+    "cdn_removed": true
+  },
+  "perf_before_after_same_env": {
+    "viewport": "457x980 light",
+    "scenario": "bottom sheet open",
+    "long_task_ms": {
+      "before": 171,
+      "after": 0
+    },
+    "task_duration_s": {
+      "before": 0.2,
+      "after": 0.02
+    },
+    "recalc_style_duration_s": {
+      "before": 0.01,
+      "after": 0.01
+    },
+    "layout_duration_s": {
+      "before": 0.01,
+      "after": 0.01
+    },
+    "recalc_style_count": {
+      "before": 18,
+      "after": 18
+    },
+    "layout_count": {
+      "before": 2,
+      "after": 2
+    }
+  },
+  "visual_regression": {
+    "states": 8,
+    "identical": [
+      "today",
+      "all",
+      "calendar",
+      "sheet",
+      "form",
+      "ai"
+    ],
+    "diff_px": {
+      "stats": 10,
+      "settings": 12
+    },
+    "bbox": {
+      "stats": "x44-52 y181-182",
+      "settings": "x46-58 y521-798"
+    },
+    "classification": "hairline shadow-edge antialias, color delta ~10/255"
+  },
+  "open_risks": [
+    "dialog/toast/dropdown/calendar-month states not captured nor tested",
+    "820 tablet not re-tested after P0",
+    "real Android device not tested",
+    "file size +351089 bytes",
+    "no automated class-coverage guard yet"
+  ]
+}
