@@ -1,0 +1,200 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordivel Motion & Rendering Audit</title>
+<style>
+:root{--bg:#fff;--tx:#0b0f1e;--mu:#5b6377;--ln:#e8eaf0;--ac:#4a6af4;--ok:#12a06a;--wn:#c8811a;--er:#d2453f}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fa;color:var(--tx);font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--mu);margin:0 0 28px;font-size:15px}
+h2{font-size:21px;margin:38px 0 10px;letter-spacing:-.2px}
+h3{font-size:16px;margin:20px 0 6px}
+.card{background:var(--bg);border-radius:18px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 2px rgba(15,19,36,.04),0 6px 18px rgba(15,19,36,.05)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:600;font-size:13px;text-transform:none}
+code{background:#f1f2f6;padding:1px 6px;border-radius:6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.v{background:#e7f7ef;color:#0d7d52}.o{background:#eef1fe;color:#3453dc}.a{background:#fdf3e3;color:#9a6412}.u{background:#fdecec;color:#b3322d}
+ul,ol{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
+.k{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.k div{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 1px 2px rgba(15,19,36,.05);min-width:150px}
+.k b{display:block;font-size:22px;letter-spacing:-.3px}
+.k span{color:var(--mu);font-size:12.5px}
+.note{border-left:3px solid var(--ac);padding:8px 14px;background:#f3f5ff;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.5px}
+.warn{border-left-color:var(--wn);background:#fdf7ec}
+</style>
+<main>
+<h1>Ordivel · UI Motion &amp; Rendering Performance Audit</h1>
+<p class="sub">รอบสำรวจและวิเคราะห์เท่านั้น ไม่มีการแก้ซอร์สโค้ด ติดตั้งแพ็กเกจ หรือเปลี่ยนไลบรารี · 9 ธ.ค. 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">0. ขอบเขตที่ตรวจได้จริง และข้อขัดแย้งของโจทย์</h2>
+<p><span class="tag u">ไม่สามารถสรุปได้</span> โจทย์ระบุว่าโปรเจกต์ใช้ React, TypeScript และ Twin แต่โปรเจกต์ที่อยู่ในงานนี้คือ Ordivel ซึ่งเป็นไฟล์เดียว <code>Ordivel-v28-44.html</code> ไม่มี React ไม่มี Twin และไม่มี TypeScript</p>
+<ul>
+<li><span class="tag v">ตรวจแล้ว</span> ค้นทั้งไฟล์: <code>twin</code> = 0 ครั้ง, <code>typescript</code> = 0, <code>framer</code> = 0, <code>gsap</code> = 0, <code>react</code> = 1 ครั้ง และเป็นการ出现在ในคอมเมนต์ CSS ไม่ใช่ dependency</li>
+<li><span class="tag v">ตรวจแล้ว</span> บนเครื่องมีโปรเจกต์อื่นที่มี TS จริง: <code>/tmp/evarel-repo</code> (typescript 7.0.2, tailwindcss 3.4.17) และ <code>/app/fanhoard-page</code> (typescript 6.0.3, vite 8.3.0) แต่ทั้งคู่ไม่มี React และไม่มี Twin ใน dependency</li>
+</ul>
+<p class="note warn">ผลกระทบ: ข้อที่อ้างถึง React re-render, React Profiler และ Twin styling <b>ไม่มีอยู่ในโปรเจกต์นี้</b> จึงประเมินไม่ได้และไม่ควรกุผลขึ้นมา ถ้าต้องการให้ตรวจ Evarel หรือ fanhoard แทน ต้องระบุให้ชัดว่าโปรเจกต์ไหน因为在สแตกคนละแบบ</p>
+</div>
+
+<h2>1. Current Architecture Overview</h2>
+<div class="card">
+<table>
+<tr><th>มิติ</th><th>ข้อเท็จจริงที่ตรวจแล้ว</th></tr>
+<tr><td>Framework</td><td>ไม่มีเฟรมเวิร์ก ใช้ Vanilla DOM + event delegation ผ่าน <code>data-act</code></td></tr>
+<tr><td>ขนาด</td><td>4,259 บรรทัด · 558,382 ไบต์ · CSS 273,189 ไบต์ (2 บล็อก) · JS 170,786 ไบต์ (2 บล็อก)</td></tr>
+<tr><td>State</td><td>ออบเจ็กต์ระดับโมดูล (<code>D</code>, <code>AI</code>, <code>LAYERS</code>) ไม่มี reactivity layer</td></tr>
+<tr><td>Rendering</td><td>สร้าง HTML เป็นสตริงแล้ว <code>patch()</code> ลง DOM เฉพาะจุด ไม่มี virtual DOM</td></tr>
+<tr><td>Motion engine</td><td>CSS transition เป็นหลัก + <code>linear()</code> spring curves 23 เส้น + <code>@keyframes</code> 23 ชุด</td></tr>
+<tr><td>Gesture engine</td><td>มี primitive กลางตัวเดียว <code>attachGesture()</code> ใช้ร่วมกับ bottom sheet และ drawer</td></tr>
+<tr><td>Accessibility</td><td>มี <code>prefers-reduced-motion</code> 21 บล็อก (ครบกว่าที่คาด)</td></tr>
+</table>
+</div>
+
+<h2>2. Motion System Inventory</h2>
+<div class="card">
+<div class="k">
+<div><b>147</b><span>transition declarations</span></div>
+<div><b>114</b><span>ผูก transform/opacity (compositor)</span></div>
+<div><b>21</b><span>ผูก height/width (layout)</span></div>
+<div><b>23</b><span>@keyframes</span></div>
+<div><b>13</b><span>requestAnimationFrame</span></div>
+<div><b>0</b><span>transition: all (ดี)</span></div>
+</div>
+<table>
+<tr><th>องค์ประกอบ</th><th>กลไกที่ใช้จริง</th><th>ต้นทุนที่คาด</th></tr>
+<tr><td>Bottom sheet</td><td><code>transform: translateY</code> + spring curve 2.2% overshoot + tail ชดเชย 80px</td><td>composite เป็นหลัก</td></tr>
+<tr><td>Drawer (AI sidebar)</td><td><code>translateX</code> + gesture เดียวกัน ไม่มีสปริง</td><td>composite</td></tr>
+<tr><td>Dialog / Popup</td><td>scale + opacity + spring 8.5%</td><td>composite</td></tr>
+<tr><td>Dropdown</td><td>scale จากจุดกด (<code>--pop-from</code>) + overshoot 4.8%</td><td>composite</td></tr>
+<tr><td>Sheet resize</td><td><code>transition: height</code> 21 จุดในกลุ่มนี้</td><td><b>layout ทุกเฟรม</b></td></tr>
+<tr><td>Toast</td><td>CSS variable <code>--toast-ms</code> + transform</td><td>composite</td></tr>
+<tr><td>หน้าเต็มจอ</td><td>translate + opacity</td><td>composite</td></tr>
+</table>
+<p><span class="tag o">ข้อสังเกต</span> <code>will-change</code> มีเพียง 1 จุด, <code>contain</code> 2 จุด, <code>content-visibility</code> 0 จุด และมี <code>box-shadow</code> 219 จุดกับ <code>backdrop-filter</code> 2 จุด ซึ่งเป็นตัวกำหนดต้นทุน paint บนอุปกรณ์กลาง-ล่าง</p>
+</div>
+
+<h2>3. Performance Bottleneck Analysis (วัดจริงด้วย CDP)</h2>
+<div class="card">
+<table>
+<tr><th>ช่วงที่วัด</th><th>Layout</th><th>Recalc style</th><th>Layout ms</th><th>Recalc ms</th><th>Task ms</th></tr>
+<tr><td>หลังโหลด + seed</td><td>17</td><td>106</td><td>102.7</td><td>40.3</td><td>1,441</td></tr>
+<tr><td>หลังเปิด bottom sheet</td><td>20 (+3)</td><td>149 (+43)</td><td>106.4 (+3.7)</td><td>57.5 (+17.2)</td><td>1,616</td></tr>
+<tr><td>หลังลากชีต 12 สเต็ป</td><td>20 (+0)</td><td>171 (+22)</td><td>106.4 (+0)</td><td>62.8 (+5.3)</td><td>1,641</td></tr>
+</table>
+<div class="k">
+<div><b>135 ms</b><span>long task สูงสุด (1 ครั้ง)</span></div>
+<div><b>18.0 ms</b><span>เฟรมเฉลี่ยตอนเปิดชีต</span></div>
+<div><b>16.8 ms</b><span>p95 frame time</span></div>
+<div><b>116.6 ms</b><span>เฟรมแย่สุด</span></div>
+<div><b>0</b><span>forced reflow ระหว่างลาก</span></div>
+</div>
+<ul>
+<li><span class="tag v">ตรวจแล้ว</span> การลากชีต<b>ไม่</b>ทำให้เกิด forced synchronous layout: นับการเรียก <code>getBoundingClientRect</code> ระหว่างลากได้ 0 ครั้ง และ LayoutCount ไม่เพิ่มเลย เพราะเขียนแค่ <code>transform</code></li>
+<li><span class="tag v">ตรวจแล้ว</span> ต้นทุนก้อนใหญ่ที่สุดคือ long task 135 ms ตอนสร้าง/วาดชีตครั้งแรก ไม่ใช่ระหว่าง animation</li>
+<li><span class="tag v">ตรวจแล้ว</span> เปิดชีตทำให้ RecalcStyle เพิ่ม 43 ครั้ง (+17.2 ms) มากกว่าต้นทุน layout ที่เพิ่มแค่ +3.7 ms</li>
+<li><span class="tag o">ข้อสังเกต</span> กลุ่ม <code>transition: height</code> 21 จุดเป็นจุดเดียวที่บังคับ layout ทุกเฟรมระหว่างขยับ ซึ่งขัดกับเป้าหมาย native-like บนอุปกรณ์กลาง</li>
+<li><span class="tag u">ไม่สามารถสรุปได้</span> ตัวเลข heap ที่อ่านได้ (43.8 → 8.6 MB) เชื่อถือไม่ได้ เพราะ GC ทำงานระหว่างการอ่าน ไม่ได้ทำ allocation profile</li>
+<li><span class="tag u">ไม่สามารถสรุปได้</span> ยังไม่มีอุปกรณ์ Android จริงในเครื่องนี้ ตัวเลขทั้งหมดมาจาก Chromium บน sandbox</li>
+</ul>
+</div>
+
+<h2>4. Gesture &amp; Interaction Assessment</h2>
+<div class="card">
+<table>
+<tr><th>ความสามารถ</th><th>สถานะ</th><th>หลักฐาน</th></tr>
+<tr><td>Touch / pointer tracking</td><td>มี</td><td><code>pointerdown</code> 14 จุด, <code>pointermove</code> 5 จุด, <code>pointercancel</code> 5 จุด</td></tr>
+<tr><td>ติดตามนิ้วแบบต่อเนื่อง</td><td>มี</td><td><code>onMove</code> เขียน <code>style.transform</code> ตรงทุก event ไม่รอ animation</td></tr>
+<tr><td>Velocity tracking</td><td>มี (EMA)</td><td><code>st.v = .6*st.v + .4*((delta-last)/(now-lastT))</code></td></tr>
+<tr><td>Slop / direction lock</td><td>มี</td><td><code>G.SLOP</code> + เทียบระยะแกนหลักกับแกนรอง</td></tr>
+<tr><td>Scroll conflict</td><td>มี</td><td><code>gScrolledAway()</code> + <code>touch-action</code> 7 จุด + <code>passive</code> 7 จุด</td></tr>
+<tr><td>Momentum / inertia projection</td><td><b>ไม่มี</b></td><td>คำว่า momentum/inertia = 0 ครั้ง</td></tr>
+<tr><td>Snap points</td><td>จำกัด</td><td><code>snap</code> 2 ครั้ง ไม่ใช่ระบบ snap หลายจุด</td></tr>
+<tr><td>Elastic / rubber-band</td><td><b>ไม่มี</b></td><td>คำว่า rubber/elastic = 0 ครั้ง</td></tr>
+<tr><td>Pointer capture</td><td><b>ไม่มี</b></td><td><code>setPointerCapture</code> = 0 ครั้ง เสี่ยงหลุด pointer นอก element</td></tr>
+<tr><td>Gesture interruption</td><td>บางส่วน</td><td>ตั้ง <code>transition:'none'</code> ตอนเริ่มลาก แต่ไม่มีการยกเลิก transition ที่กำลังวิ่งกลางทาง</td></tr>
+</table>
+<p><span class="tag o">ข้อสังเกต</span> โครงนี้ดีกว่าที่คาด: มี primitive กลางตัวเดียวใช้ทั้งชีตและ drawer และไม่เกิด forced reflow สิ่งที่ยังขาดจนรู้สึกไม่เท่า native คือ momentum projection, elastic constraint และการขัดจังหวะแอนิเมชันที่กำลังเล่น</p>
+</div>
+
+<h2>5. Technology Comparison</h2>
+<div class="card">
+<table>
+<tr><th>ทางเลือก</th><th>จุดแข็ง</th><th>ข้อจำกัด</th><th>เหมาะกับโครงนี้</th></tr>
+<tr><td>CSS transition (ที่ใช้อยู่)</td><td>compositor, ไม่มี JS ต่อเฟรม, เบาที่สุด</td><td>ขัดจังหวะกลางทางไม่ได้, อ่านค่าปัจจุบันยาก</td><td>เหมาะกับเปิด/ปิดที่ไม่มี interaction แทรก</td></tr>
+<tr><td>Web Animations API</td><td>ขัดจังหวะ/พลิกทิศได้, อ่าน <code>currentTime</code>, ไม่ต้องเพิ่ม dependency</td><td>ต้องเขียน lifecycle เอง</td><td><b>เหมาะที่สุดสำหรับชีตที่ถูกลากแทรก</b></td></tr>
+<tr><td>Motion (motion.dev)</td><td>API สั้น, spring ในตัว, รองรับ JS/TS</td><td>เพิ่ม bundle, ต้องพิสูจน์ด้วย benchmark</td><td>เป็นทางเลือกถ้าต้องการ spring หลายจุด</td></tr>
+<tr><td>GSAP</td><td>คุม timeline ซับซ้อนได้ดี</td><td>หนักที่สุดในกลุ่ม, เกินความจำเป็นของงานนี้</td><td>ไม่แนะนำ</td></tr>
+<tr><td>React Spring</td><td>ergonomic กับ React</td><td><b>ใช้ไม่ได้</b> เพราะโปรเจกต์ไม่มี React</td><td>ไม่เกี่ยวข้อง</td></tr>
+<tr><td>requestAnimationFrame เอง</td><td>คุมได้ 100%</td><td>ต้องจัดการ frame budget เอง เสี่ยง jank</td><td>ใช้เฉพาะ physics loop สั้นๆ</td></tr>
+</table>
+<p class="note">ไม่มีการเปรียบเทียบใดในตารางนี้ที่บอกว่า "ไลบรารีไหนเร็วที่สุด" เพราะยังไม่ได้ benchmark บนอุปกรณ์เป้าหมาย ตัวเลขจะเปลี่ยนตามอุปกรณ์และลักษณะแอนิเมชัน</p>
+</div>
+
+<h2>6. Proposed Unified Motion Architecture</h2>
+<div class="card">
+<ol>
+<li><b>Gesture Engine</b> — ต่อยอด <code>attachGesture()</code> ที่มีอยู่ เพิ่ม <code>setPointerCapture</code>, projection จาก velocity, และ hook <code>onInterrupt</code></li>
+<li><b>Motion Engine</b> — CSS transition สำหรับ declarative, WAAPI สำหรับสิ่งที่ต้องขัดจังหวะได้</li>
+<li><b>Physics Engine</b> — โมดูลสปริง/โมเมนตัมขนาดเล็กที่คำนวณจากสมการจริง (มีอยู่แล้วในงานนี้เป็น <code>linear()</code>) ใช้ร่วมทั้งระบบ</li>
+<li><b>Animation Lifecycle Manager</b> — ทะเบียนกลางว่าอะไรกำลังวิ่ง เพื่อยกเลิก/แทนที่ก่อนเริ่มใหม่ ป้องกันแอนิเมชันซ้อน</li>
+<li><b>Interaction State Management</b> — สถานะ <code>idle → tracking → settling</code> ต่อ component</li>
+<li><b>Rendering Optimization Layer</b> — <code>will-change</code> เฉพาะช่วงแอนิเมชัน, <code>contain</code> ให้ container, เลี่ยง transition บน height</li>
+<li><b>Component Integration Layer</b> — ผูกทุกอย่างผ่าน API เดียว เช่น <code>motion.open(el,{from,to,physics})</code></li>
+</ol>
+<p><span class="tag o">ข้อสังเกต</span> ระบบนี้มี 4 จาก 7 ชั้นอยู่แล้วในรูปแบบอ่อน (gesture, motion, physics เป็น curve, lifecycle ผ่าน dataset) สิ่งที่ขาดคือ lifecycle ที่จริงจังและการขัดจังหวะ</p>
+</div>
+
+<h2>7. Migration Strategy</h2>
+<div class="card">
+<ol>
+<li><b>ขั้น 0</b> สร้าง benchmark harness ก่อนแตะโค้ด (ข้อ 8) เพื่อมี baseline</li>
+<li><b>ขั้น 1</b> เพิ่ม lifecycle manager แบบห่อของเดิม ไม่เปลี่ยนพฤติกรรม (เสี่ยงต่ำ)</li>
+<li><b>ขั้น 2</b> เปลี่ยน <code>transition: height</code> เป็น transform/WAAPI ทีละจุด เริ่มจาก sheet resize</li>
+<li><b>ขั้น 3</b> เพิ่ม momentum projection + elastic ใน gesture engine แล้ววัดซ้ำ</li>
+<li><b>ขั้น 4</b> พิจารณาไลบรารีเฉพาะเมื่อขั้น 2-3 พิสูจน์แล้วว่ายังไม่พอ</li>
+</ol>
+<p>ทุกขั้นต้องมี baseline เทียบก่อน/หลัง และย้อนกลับได้ทีละ component</p>
+</div>
+
+<h2>8. Performance Benchmark Plan</h2>
+<div class="card">
+<table>
+<tr><th>ตัวชี้วัด</th><th>วิธีวัด</th><th>เกณฑ์ผ่านที่เสนอ</th></tr>
+<tr><td>Frame time</td><td>rAF sampling ระหว่างแอนิเมชัน (ใช้แล้วในรอบนี้)</td><td>p95 ≤ 16.7 ms, ไม่มีเฟรม > 50 ms</td></tr>
+<tr><td>Long tasks</td><td><code>PerformanceObserver</code> entryTypes longtask</td><td>ไม่มี task > 50 ms ระหว่าง interaction</td></tr>
+<tr><td>Layout / Recalc</td><td>CDP <code>Performance.getMetrics</code></td><td>LayoutCount +0 ระหว่างลาก, Recalc เพิ่ม &lt; 10 ต่อ interaction</td></tr>
+<tr><td>Paint / Composite</td><td>CDP LayerTree + tracing categories</td><td>ไม่มี layer ใหม่ต่อเฟรม</td></tr>
+<tr><td>Forced reflow</td><td>นับการเรียก layout API ระหว่าง drag</td><td>= 0 (ปัจจุบันผ่านแล้ว)</td></tr>
+<tr><td>อุปกรณ์</td><td>Android กลาง/ล่าง + CPU throttle 4x</td><td>ยังวัดไม่ได้ในเครื่องนี้</td></tr>
+</table>
+</div>
+
+<h2>9. Risk Assessment</h2>
+<div class="card">
+<table>
+<tr><th>ความเสี่ยง</th><th>ระดับ</th><th>มาตรการ</th></tr>
+<tr><td>แก้ motion แล้วกระทบดีไซน์ที่อนุมัติไปแล้ว</td><td>สูง</td><td>ทำทีละ component + ภาพเทียบก่อน/หลังทุกครั้ง</td></tr>
+<tr><td>ตัวเลขบน sandbox ไม่ตรงอุปกรณ์จริง</td><td>สูง</td><td>ประกาศชัดว่าเป็น Chromium sandbox, ต้องวัดบนเครื่องจริงก่อนตัดสิน</td></tr>
+<tr><td>เพิ่ม dependency แล้ว bundle โต</td><td>กลาง</td><td>ห้ามติดตั้งจนมี benchmark พิสูจน์ว่าคุ้ม</td></tr>
+<tr><td>WAAPI ทำให้ reduced-motion หลุด</td><td>กลาง</td><td>ทุก animation ใหม่ต้องเคารพ <code>prefers-reduced-motion</code> เหมือนของเดิม 21 บล็อก</td></tr>
+<tr><td>ไลบรารีภายนอกขัดกับสแตกที่ไม่มี React</td><td>ต่ำ</td><td>เลือกเฉพาะ vanilla-compatible</td></tr>
+</table>
+</div>
+
+<h2>10. Prioritized Recommendations</h2>
+<div class="card">
+<table>
+<tr><th>ลำดับ</th><th>งาน</th><th>ผลที่คาด</th><th>แรง</th></tr>
+<tr><td>P0</td><td>ยืนยันขอบเขตโปรเจกต์ (Ordivel vs Evarel vs fanhoard)</td><td>กันการวิเคราะห์ผิดสแตก</td><td>ต่ำ</td></tr>
+<tr><td>P0</td><td>หาแหล่งของ long task 135 ms ตอนเปิดชีต</td><td>ลดต้นทุนเปิดครั้งแรกได้จริง</td><td>ต่ำ</td></tr>
+<tr><td>P1</td><td>เลิก transition บน height (21 จุด) ใช้ transform/WAAPI</td><td>ตัด layout ระหว่างขยับ</td><td>กลาง</td></tr>
+<tr><td>P1</td><td>เพิ่ม momentum projection + elastic + pointer capture ใน gesture engine</td><td>ความรู้สึกติดนิ้วเท่า native</td><td>กลาง</td></tr>
+<tr><td>P2</td><td>เพิ่ม will-change/contain เฉพาะช่วงแอนิเมชัน</td><td>ลด paint บนอุปกรณ์ล่าง</td><td>ต่ำ</td></tr>
+<tr><td>P2</td><td>ลดจำนวน box-shadow 219 จุดที่ซ้อนกัน</td><td>ลดต้นทุน paint</td><td>กลาง</td></tr>
+<tr><td>P3</td><td>พิจารณา Motion (motion.dev) หลังมี benchmark</td><td>ทางเลือก ไม่ใช่คำตอบแรก</td><td>กลาง</td></tr>
+</table>
+<p class="note warn">สรุปตรงๆ: โปรเจกต์นี้ไม่ได้มีปัญหาประสิทธิภาพร้ายแรงอย่างที่กังวล ตัวเลขชี้ว่าการลากไม่เกิด reflow เลย และเฟรมส่วนใหญ่ติด 60fps ปัญหาจริงคือ long task 135 ms ตอนเปิดชีต, การขยับด้วย height 21 จุด และการขาด momentum/elastic ใน gesture ซึ่งเป็นเรื่องความรู้สึกไม่เท่า native มากกว่าตัวเลข FPS</p>
+</div>
+</main></html>
