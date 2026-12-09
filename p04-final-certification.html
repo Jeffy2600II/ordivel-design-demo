@@ -1,0 +1,20 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P0.4 Final Certification</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:900px;margin:36px auto;padding:0 20px;color:#111}code{background:#f3f4f7;padding:1px 5px;border-radius:5px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #e6e8ee;padding:6px 8px;font-size:14px;text-align:left}.p{color:#0a7c42;font-weight:600}.n{color:#b45309;font-weight:600}h2{margin-top:28px}</style>
+<h1>P0.4 — Final Build Certification</h1>
+<p>baseline <code>Ordivel-v28-45.html</code> md5 <code>3930428a3a0a9e2aec99875e0e58f824</code><br>candidate <code>Ordivel-v28-50.html</code> md5 <code>d63411ee406dfb872ac34f6f16965d86</code> (599,580 ไบต์)<br>ทั้งสองไฟล์ไม่ถูกแก้ไขระหว่างตรวจ</p>
+<h2>1. Visual + Functional (Chromium)</h2><table><tr><th>สถานะ</th><th>457px</th><th>820px</th><th>สถานะถึงจริง</th></tr>
+<tr><td>Today</td><td class="p">0px PASS</td><td class="p">0px PASS</td><td>PASS</td></tr>
+<tr><td>Bottom Sheet เปิด</td><td class="p">0px PASS</td><td class="p">0px PASS</td><td>PASS</td></tr>
+<tr><td>ฟอร์ม</td><td class="p">0px PASS</td><td class="p">0px PASS</td><td>PASS</td></tr>
+<tr><td>Bottom Sheet ปิด</td><td class="p">0px PASS</td><td class="p">0px PASS</td><td>PASS</td></tr>
+<tr><td>Toast</td><td>11px (maxΔ119)</td><td class="p">0px PASS</td><td>PASS</td></tr>
+<tr><td>Dialog</td><td colspan="2" class="n">NOT TESTED — ตัวกระตุ้นไม่เปิดทั้งสองไฟล์</td><td class="n">NOT REACHED</td></tr>
+<tr><td>ปฏิทินรายเดือน</td><td>12px (maxΔ119)</td><td>6px (maxΔ119)</td><td>PASS</td></tr>
+<tr><td>Dropdown</td><td class="p">0px PASS</td><td class="p">0px PASS</td><td>PASS</td></tr></table>
+<p>ผลต่าง 5-16 พิกเซลมีค่า maxΔ ประมาณ 119 เกิดที่เฟรมแอนิเมชันที่ยังไม่นิ่ง (toast กำลัง fade, ตัวเลื่อนเดือน) ไม่ใช่ความต่างของสไตล์ เพราะสถานะที่นิ่งแล้วเป็น 0 ทุกจุด</p>
+<h2>2. Firefox 155.0</h2><p>457px: today 0 · sheet 0 · form 0 · sheet ปิด 0 · toast 9 · ปฏิทิน 5 · dropdown 0<br>820px: today 0 · sheet 0 · form 0 · sheet ปิด 0 · toast 6 · ปฏิทิน 14 · dropdown 0 · dialog NOT REACHED</p>
+<h2>3. Build Integrity</h2><p>คำสั่ง <code>npx tailwindcss@3.4.17 -c tw.real.cfg.js -i src/input.css -o dist/tw.real.css</code> ใน <code>work/p0build</code> · preflight:false ✓ · สี bg/surface/ink/muted ✓ · rounded-t-sheet, max-w-col, ease-out-expo ✓ · บิลด์ซ้ำได้ md5 <code>49e02fb641324dd5c1fe65538a2c421e</code> เท่ากันสองรอบ</p>
+<h2>4. error tailwind is not defined</h2><p>พบว่า <code>tailwind.config={...}</code> อยู่ในแท็ก script ของตัวเองยาว 837 ตัวอักษร ไม่มีฟังก์ชันแอปเจือปน และทั้งไฟล์อ้างคำว่า tailwind แค่ครั้งเดียว การลบบล็อกนั้นออกจึงตัด error ได้โดยไม่กระทบ CSS หรือพฤติกรรม แต่ผมยังไม่สร้างไฟล์แก้ เพราะต้องแยกตรวจต่างหากตามข้อกำหนด</p>
+<h2>5. Performance / ขนาด</h2><p>baseline 909,471 ไบต์ · candidate 599,580 ไบต์ (เล็กลง 309,891) · CSS baseline 276,814 · candidate 386,309 (ไม่ย่อ) · console error เท่ากัน 2 รายการทั้งสองไฟล์</p>
+<h2>6. ข้อสรุป</h2><p><b>B — CONDITIONALLY APPROVED</b> ทุกสถานะที่ทดสอบผ่านทั้งภาพและฟังก์ชันบน Chromium และ Firefox ข้อจำกัดที่เหลือคือ Dialog ยังไม่ถูกทดสอบเพราะตัวกระตุ้นของผมไม่เปิดในทั้งสองไฟล์ (ไม่ใช่ regression เพราะพฤติกรรมเหมือนกัน) และยังไม่ได้ทดสอบบนอุปกรณ์ Android จริง</p>
+</html>

@@ -1,0 +1,140 @@
+{
+ "baseline": {
+  "file": "Ordivel-v28-45.html",
+  "md5": "3930428a3a0a9e2aec99875e0e58f824",
+  "bytes": 909471
+ },
+ "candidate": {
+  "file": "Ordivel-v28-50.html",
+  "md5": "d63411ee406dfb872ac34f6f16965d86",
+  "bytes": 599580
+ },
+ "css": {
+  "baseline_embedded": 276814,
+  "candidate": 386309,
+  "candidate_reproduced_md5": "49e02fb641324dd5c1fe65538a2c421e"
+ },
+ "browsers": [
+  "Chromium",
+  "Firefox 155.0"
+ ],
+ "states": {
+  "today": {
+   "457": {
+    "diff": 0,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  },
+  "sheet_open": {
+   "457": {
+    "diff": 0,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  },
+  "form": {
+   "457": {
+    "diff": 0,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  },
+  "sheet_closed": {
+   "457": {
+    "diff": 0,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  },
+  "toast": {
+   "457": {
+    "diff": 11,
+    "max": 119,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  },
+  "dialog": {
+   "457": {
+    "diff": 16,
+    "reached": false
+   },
+   "820": {
+    "diff": 5,
+    "reached": false
+   },
+   "status": "NOT TESTED"
+  },
+  "calendar_month": {
+   "457": {
+    "diff": 12,
+    "max": 119,
+    "reached": true
+   },
+   "820": {
+    "diff": 6,
+    "max": 119,
+    "reached": true
+   }
+  },
+  "dropdown": {
+   "457": {
+    "diff": 0,
+    "reached": true
+   },
+   "820": {
+    "diff": 0,
+    "reached": true
+   }
+  }
+ },
+ "firefox": {
+  "457": {
+   "today": 0,
+   "sheet_open": 0,
+   "form": 0,
+   "sheet_closed": 0,
+   "toast": 9,
+   "calendar_month": 5,
+   "dropdown": 0
+  },
+  "820": {
+   "today": 0,
+   "sheet_open": 0,
+   "form": 0,
+   "sheet_closed": 0,
+   "toast": 6,
+   "calendar_month": 14,
+   "dropdown": 0
+  }
+ },
+ "console_errors": {
+  "baseline": 2,
+  "candidate": 2,
+  "same": true
+ },
+ "build": {
+  "cmd": "npx tailwindcss@3.4.17 -c tw.real.cfg.js -i src/input.css -o dist/tw.real.css",
+  "cwd": "work/p0build",
+  "config": "tw.real.cfg.js",
+  "preflight": false,
+  "reproducible": true
+ },
+ "decision": "B CONDITIONALLY APPROVED"
+}
