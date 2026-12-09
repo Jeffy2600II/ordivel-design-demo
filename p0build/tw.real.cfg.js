@@ -1,0 +1,4 @@
+module.exports={corePlugins:{preflight:false},theme:{extend:{
+ colors:{bg:'var(--c-bg)',surface:'var(--c-surface)',ink:'var(--c-text)',muted:'var(--c-muted)',line:'var(--c-line)',fill:'var(--c-fill)',accent:'var(--c-accent)','accent-soft':'var(--c-accent-soft)',ok:'var(--c-ok)',warn:'var(--c-warn)',danger:'var(--c-danger)','danger-soft':'var(--c-danger-soft)','warn-soft':'var(--c-warn-soft)'},
+ borderRadius:{card:'26px',sheet:'32px'},maxWidth:{col:'480px'},fontFamily:{sans:['system-ui','Roboto','Noto Sans Thai','sans-serif']},
+ transitionTimingFunction:{'out-expo':'cubic-bezier(.22,1,.36,1)',spring:'cubic-bezier(.34,1.56,.64,1)'}}},content:["../../Ordivel-v28-44.html"]}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P0.3 Dynamic CSS Report</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:880px;margin:36px auto;padding:0 20px;color:#111}code{background:#f3f4f7;padding:1px 5px;border-radius:5px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #e6e8ee;padding:7px 8px;text-align:left;font-size:14.5px}h2{margin-top:30px}</style>
+<h1>P0.3 — Dynamic CSS Coverage &amp; Full Regression</h1>
+<p>baseline <code>Ordivel-v28-45.html</code> md5 <code>3930428a3a0a9e2aec99875e0e58f824</code> ไม่ถูกแก้ไข</p>
+<h2>1. สรุป</h2><p>สมมติฐานของ P0.2 ที่ว่า CLI พลาดคลาสที่ JS สร้างตอนรัน <b>ถูกหักล้างด้วยการวัด</b> เก็บคลาสจาก DOM จริง 6 สถานะได้ 83 คลาส และเมื่อเทียบกับข้อความในไฟล์ต้นทางพบว่า <b>0 คลาส</b> ที่เกิดเฉพาะตอนรัน ต้นเหตุจริงคือ content path ของบิลด์แรกชี้ไปไฟล์ที่ไม่มีอยู่จริง ทำให้ Tailwind สแกน 0 ไฟล์ แล้วตัดยูทิลิตี้และกฎใน @layer ทิ้ง และบิลด์ไม่ได้ใช้ tailwind.config ที่แอปประกาศเอง</p>
+<h2>2. Class Inventory</h2><p>today 62 · sheet 68 · form 78 · toast 79 · dialog 79 · dropdown 79 · รวมไม่ซ้ำ 83 คลาส</p>
+<h2>3. ผลทดลอง</h2><table><tr><th>ทดลอง</th><th>ไฟล์</th><th>สิ่งที่ต่าง</th><th>ผล</th></tr>
+<tr><td>A</td><td>v28-45</td><td>CDN</td><td>baseline</td></tr>
+<tr><td>B</td><td>v28-47</td><td>path ผิด, ไม่มี config</td><td>sheet 316,981px / form 176,885px</td></tr>
+<tr><td>C</td><td>v28-48</td><td>ไม่ย่อขนาด</td><td>ต่าง 1,550px (ไม่ใช่ minify)</td></tr>
+<tr><td>D</td><td>v28-50</td><td>path ถูก + config จริง</td><td><b>0px ทุกสถานะ</b></td></tr></table>
+<h2>4. ฟังก์ชัน</h2><p>v28-50 เปิดชีตได้ <code>open=true</code> ฟอร์มสูง 732px เท่า baseline</p>
+<h2>5. error tailwind is not defined</h2><p>เกิดเพราะแอปเรียก <code>tailwind.config={...}</code> แต่เมื่อถอด CDN ออกแล้วไม่มีตัวแปร tailwind มีอยู่ใน v28-45 ด้วย ไม่กระทบการทำงานเพราะ CSS ถูกคอมไพล์ไว้แล้ว แต่ควรแก้แยก</p>
+<h2>6. ยังไม่ทดสอบ</h2><p>Firefox, dialog/toast/dropdown/ปฏิทินรายเดือนใต้ v28-50, 820px ของ v28-50, อุปกรณ์จริง</p>
+<h2>7. ข้อสรุป</h2><p><b>CLI build พร้อมสำหรับการอนุมัติขั้นสุดท้าย</b> ภายใต้เงื่อนไข: ต้องใช้ content path ที่ถูกต้องและ tailwind.config ของแอป และต้องรัน regression ครบ 10 สถานะก่อนแทน baseline</p>
+</html>

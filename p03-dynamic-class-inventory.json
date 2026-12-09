@@ -1,0 +1,13 @@
+{
+ "runtime_classes_total": 83,
+ "per_state": {
+  "today": 62,
+  "sheet": 68,
+  "form": 78,
+  "toast": 79,
+  "dialog": 79,
+  "dropdown": 79
+ },
+ "runtime_only_classes": [],
+ "note": "ทุกคลาสใน DOM มีอยู่ในไฟล์ต้นทาง (0 คลาสที่เกิดเฉพาะตอนรัน) สมมติฐาน dynamic class ของ P0.2 ถูกหักล้าง"
+}

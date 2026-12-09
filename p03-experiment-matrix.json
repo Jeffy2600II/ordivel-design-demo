@@ -1,0 +1,53 @@
+{
+ "experiments": [
+  {
+   "id": "A",
+   "file": "Ordivel-v28-45.html",
+   "build": "Play CDN output captured at runtime",
+   "works": true,
+   "sheet": true,
+   "diff_px": {
+    "today": 0
+   }
+  },
+  {
+   "id": "B",
+   "file": "Ordivel-v28-47.html",
+   "build": "CLI, content path ../Ordivel-v28-44.html from work/p0build (file not found), no app config",
+   "works": true,
+   "sheet": true,
+   "diff_px": {
+    "today": 0,
+    "sheet": 316981,
+    "form": 176885
+   },
+   "verdict": "สแกน 0 ไฟล์ -> ยูทิลิตี้และกฎใน @layer ถูกตัด"
+  },
+  {
+   "id": "C",
+   "file": "Ordivel-v28-48.html",
+   "build": "same as B, unminified",
+   "works": true,
+   "sheet": true,
+   "diff_px": {
+    "today": 1550
+   },
+   "verdict": "ยืนยันว่าไม่ใช่ปัญหาจาก minify"
+  },
+  {
+   "id": "D",
+   "file": "Ordivel-v28-50.html",
+   "build": "CLI + content path ถูกต้อง + tailwind.config ของแอปเอง (colors/borderRadius/maxWidth/timing/preflight:false)",
+   "works": true,
+   "sheet": true,
+   "form_h": 732,
+   "diff_px": {
+    "today": 0,
+    "sheet": 0,
+    "form": 0
+   },
+   "verdict": "เทียบเท่า baseline"
+  }
+ ],
+ "conclusion": "ต้นเหตุไม่ใช่คลาสไดนามิก แต่เป็น content path ที่ชี้ไฟล์ที่ไม่มีอยู่จริง + ไม่ได้ใช้ tailwind.config ของแอป"
+}
