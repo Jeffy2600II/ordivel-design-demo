@@ -32,10 +32,10 @@ ul,ol{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
 <h2 style="margin-top:0">0. ขอบเขตที่ตรวจได้จริง และข้อขัดแย้งของโจทย์</h2>
 <p><span class="tag u">ไม่สามารถสรุปได้</span> โจทย์ระบุว่าโปรเจกต์ใช้ React, TypeScript และ Twin แต่โปรเจกต์ที่อยู่ในงานนี้คือ Ordivel ซึ่งเป็นไฟล์เดียว <code>Ordivel-v28-44.html</code> ไม่มี React ไม่มี Twin และไม่มี TypeScript</p>
 <ul>
-<li><span class="tag v">ตรวจแล้ว</span> ค้นทั้งไฟล์: <code>twin</code> = 0 ครั้ง, <code>typescript</code> = 0, <code>framer</code> = 0, <code>gsap</code> = 0, <code>react</code> = 1 ครั้ง และเป็นการ出现在ในคอมเมนต์ CSS ไม่ใช่ dependency</li>
+<li><span class="tag v">ตรวจแล้ว</span> ค้นทั้งไฟล์: <code>twin</code> = 0 ครั้ง, <code>typescript</code> = 0, <code>framer</code> = 0, <code>gsap</code> = 0, <code>react</code> = 1 ครั้ง และเป็นการปรากฏในคอมเมนต์ CSS ไม่ใช่ dependency</li>
 <li><span class="tag v">ตรวจแล้ว</span> บนเครื่องมีโปรเจกต์อื่นที่มี TS จริง: <code>/tmp/evarel-repo</code> (typescript 7.0.2, tailwindcss 3.4.17) และ <code>/app/fanhoard-page</code> (typescript 6.0.3, vite 8.3.0) แต่ทั้งคู่ไม่มี React และไม่มี Twin ใน dependency</li>
 </ul>
-<p class="note warn">ผลกระทบ: ข้อที่อ้างถึง React re-render, React Profiler และ Twin styling <b>ไม่มีอยู่ในโปรเจกต์นี้</b> จึงประเมินไม่ได้และไม่ควรกุผลขึ้นมา ถ้าต้องการให้ตรวจ Evarel หรือ fanhoard แทน ต้องระบุให้ชัดว่าโปรเจกต์ไหน因为在สแตกคนละแบบ</p>
+<p class="note warn">ผลกระทบ: ข้อที่อ้างถึง React re-render, React Profiler และ Twin styling <b>ไม่มีอยู่ในโปรเจกต์นี้</b> จึงประเมินไม่ได้และไม่ควรกุผลขึ้นมา ถ้าต้องการให้ตรวจ Evarel หรือ fanhoard แทน ต้องระบุให้ชัดว่าโปรเจกต์ไหนเพราะเป็นสแตกคนละแบบ</p>
 </div>
 
 <h2>1. Current Architecture Overview</h2>
