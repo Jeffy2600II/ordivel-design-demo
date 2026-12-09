@@ -1,0 +1,36 @@
+{
+ "dialog_trigger": "[data-act=au-signout-ask] on settings page",
+ "pixels": {
+  "457": {
+   "diff": 0,
+   "max": 0,
+   "size": [
+    457,
+    980
+   ]
+  },
+  "820": {
+   "diff": 0,
+   "max": 0,
+   "size": [
+    820,
+    1180
+   ]
+  }
+ },
+ "open_state": {
+  "457": {
+   "card": "328x139 @(65,421)",
+   "buttons": 2
+  },
+  "820": {
+   "card": "328x139 @(246,521)",
+   "buttons": 2
+  }
+ },
+ "close_works": true,
+ "console_errors": [
+  "tailwind is not defined (both builds)"
+ ],
+ "verdict": "PASS"
+}

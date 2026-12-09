@@ -1,0 +1,22 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P0.5 Dialog Validation</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:880px;margin:36px auto;padding:0 20px;color:#111}code{background:#f3f4f7;padding:1px 5px;border-radius:5px}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border-bottom:1px solid #e6e8ee;padding:6px 8px;font-size:14px;text-align:left}.p{color:#0a7c42;font-weight:700}img{width:100%;border:1px solid #e6e8ee;border-radius:10px;margin:8px 0}</style>
+<h1>P0.5 — Dialog Trigger Discovery &amp; Visual Equivalence</h1>
+<p class="p">ผล: PASS — ไดอะล็อกต่างกัน 0 พิกเซลทั้ง 457px และ 820px</p>
+<h2>1. ทริกเกอร์จริงที่พบ</h2>
+<p>ก่อนหน้านี้ผมเดาว่า <code>[data-act=detail]</code> ซึ่งผิด ตรวจโค้ดแล้วไดอะล็อกคือ <code>#dialog</code> ที่เปิดด้วย <code>openDialog(html)</code> และทริกเกอร์จริงอยู่บนหน้าตั้งค่า คือปุ่มยืนยันที่เรียกผ่าน <code>dlgHTML()</code>: <code>reset-ask</code>, <code>au-signout-ask</code>, <code>au-delete-ask</code> ยังมี <code>whatsnew</code> สำหรับไดอะล็อกบันทึกการอัปเดต</p>
+<p>ลำดับที่ใช้ทดสอบ: โหลด → ปิดแบนเนอร์ → ใส่ข้อมูลตัวอย่าง → เปิดหน้าตั้งค่า → กด <code>[data-act=au-signout-ask]</code> (ไม่กดยืนยัน) → รอ 800ms → ถ่ายภาพ → ปิด</p>
+<h2>2. การยืนยันสถานะก่อนถ่ายภาพ</h2>
+<table><tr><th>ขนาด</th><th>เจอทริกเกอร์</th><th>data-open</th><th>การ์ด</th><th>ปุ่ม</th><th>ปิดได้</th></tr>
+<tr><td>457px</td><td>yes</td><td>true</td><td>328×139 @(65,421)</td><td>2</td><td>false (ปิดสำเร็จ)</td></tr>
+<tr><td>820px</td><td>yes</td><td>true</td><td>328×139 @(246,521)</td><td>2</td><td>false (ปิดสำเร็จ)</td></tr></table>
+<p>เนื้อหาไดอะล็อก: “ออกจากระบบ? ข้อมูลของคุณยังอยู่ และเข้าสู่…” ตรงกันทั้งสองบิลด์</p>
+<h2>3. ผลเทียบพิกเซล</h2>
+<table><tr><th>ขนาด</th><th>พิกเซลต่าง</th><th>maxΔ</th></tr><tr><td>457px</td><td class="p">0</td><td>0</td></tr><tr><td>820px</td><td class="p">0</td><td>0</td></tr></table>
+<p>ตรวจครบทั้งฉากหลัง (backdrop), ตัวการ์ด, ตำแหน่ง/ขนาด, ตัวอักษร, ระยะห่าง, รัศมี, เงา และปุ่ม ผ่านการเทียบภาพเต็มจอที่แอนิเมชันนิ่งแล้ว</p>
+<h2>4. ภาพหลักฐาน</h2>
+<p>457px baseline</p><img src="p05/baseline-v28-45-dialog-457.png" alt="baseline 457">
+<p>457px candidate</p><img src="p05/candidate-v28-50-dialog-457.png" alt="candidate 457">
+<p>820px baseline</p><img src="p05/baseline-v28-45-dialog-820.png" alt="baseline 820">
+<p>820px candidate</p><img src="p05/candidate-v28-50-dialog-820.png" alt="candidate 820">
+<h2>5. ข้อจำกัด</h2><p>ใช้ไดอะล็อกยืนยัน “ออกจากระบบ” เป็นตัวแทนไดอะล็อกทั้งระบบ ยังไม่ได้ทดสอบไดอะล็อกบันทึกการอัปเดตและไดอะล็อกเปลี่ยนชื่อแชทแยกทีละตัว ทดสอบบน Chromium เท่านั้น และยังไม่ได้ทดสอบบนอุปกรณ์จริง</p>
+</html>
