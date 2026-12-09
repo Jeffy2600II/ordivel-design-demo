@@ -8,7 +8,8 @@ def classes(t):
         out.update(m.group(1).split())
     for m in re.finditer(r'classList\.(?:add|toggle)\(([^)]*)\)', t):
         out.update(re.findall(r'["\']([\w\-\[\]\/\.:]+)["\']', m.group(1)))
-    return {c for c in out if c}
+    bad=('${',"'",'+','?','"','(',')')
+    return {c for c in out if c and not any(b in c for b in bad)}
 def main(path):
     t=open(path,encoding='utf-8').read()
     css=' '.join(css_blocks(t)).replace('\\','')

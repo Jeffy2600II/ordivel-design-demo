@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0.1 + P0.2 Coverage Regression Pipeline Baseline</title>
+<style>body{font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:880px;margin:0 auto;padding:28px 20px 64px;color:#0b0f1e;background:#fff}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}h2{font-size:18px;margin:34px 0 10px;padding-top:14px;border-top:1px solid #eceef3}
+code{background:#f3f4f7;padding:1px 5px;border-radius:5px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}
+th,td{border-bottom:1px solid #eceef3;padding:7px 8px;text-align:left}th{color:#5b6377;font-weight:600}
+.k{font-size:12px;font-weight:700;letter-spacing:.06em;color:#5b6377;text-transform:uppercase;margin:18px 0 6px}
+.ok{color:#1a7f4b;font-weight:600}.bad{color:#b4232c;font-weight:600}</style>
+<h1>P0.1 + P0.2 — Coverage, Regression, Build Pipeline, Baseline</h1>
+<p>Ordivel · 9 ธ.ค. 2026 · เทียบ Ordivel-v28-44 (มี CDN) กับ Ordivel-v28-45 (precompiled CSS)</p>
+<h2>1. CSS Coverage Report (Phase A)</h2><div class="k">VERIFIED</div>
+<ul><li>class token ทั้งไฟล์ v28-45: <b>240</b> ตัว</li><li>หน้าตาเป็นยูทิลิตี้ Tailwind: <b>3</b> ตัว</li>
+<li>คลาสที่ไม่มี CSS รองรับ: <b>0</b> ตัว (ไม่มี)</li>
+<li>วิธี: สกัด class="...", classList.add/toggle และ template string ใน JS แล้วเทียบกับ style ทั้งหมดหลังถอด escape (กรอง fragment อย่าง ${...} ออก)</li>
+<li>ตัวตรวจ: <code>p01/check-coverage.py</code> exit 1 เมื่อพบคลาสขาด ใช้เป็นด่าน CI ได้</li></ul>
+<h2>2. Missing Utility Classes Report</h2><div class="k">VERIFIED</div><p>ไม่มีคลาสที่ขาด CSS จากชุดที่สแกนได้ 240 คลาส</p>
+<div class="k">OBSERVATION</div><p>.flex .hidden .sr-only ไม่ปรากฏเป็นกฎเดี่ยวใน CSS ที่ฝัง แต่หน้าเรนเดอร์ถูก เพราะไม่ถูกใช้กับ element จริง</p>
+<h2>3. Regression Results (Phase B)</h2><div class="k">VERIFIED</div>
+<p>8 สถานะ × 2 ขนาด (457×980, 820×1180) เทียบ v28-44 กับ v28-45</p>
+<table><tr><th>สถานะ</th><th>457px</th><th>820px</th></tr>
+<tr><td>today / all / calendar / stats / settings / sheet / ai</td><td class="ok">0 px</td><td class="ok">0 px</td></tr>
+<tr><td>form</td><td>2 px (maxΔ9/255)</td><td>0 px (maxΔ6/255)</td></tr></table>
+<p>ความต่างที่ฟอร์มเป็น antialiasing ที่ขอบเงา bbox กว้าง 1px ค่าสีต่างไม่ถึง 10 จาก 255 ไม่ใช่ styling error</p>
+<div class="k">UNKNOWN</div><p>dialog, toast, dropdown, ปฏิทินรายเดือน ยังไม่ได้กระตุ้นด้วยสคริปต์ที่ยืนยันได้ จึงยังไม่มีการยืนยันด้วยภาพ</p>
+<h2>4. Build Pipeline Specification (Phase C)</h2>
+<p>ไฟล์เต็ม <a href="build-pipeline.md">p01/build-pipeline.md</a> · ตัวตรวจ <a href="check-coverage.py">p01/check-coverage.py</a></p>
+<div class="k">VERIFIED — การทดลองที่ล้มเหลว</div>
+<p>พยายามตัดบล็อกที่ Tailwind ฉีดให้เล็กลง (8,320 จาก 276,816 ไบต์) เป็น v28-46 ผลคือหน้าเพี้ยน ค่าเฉลี่ยสี 191,191,191 เทียบ 243,244,252 และแถบนำทางน้ำเงินหาย จึงไม่เผยแพร่ เหตุผลคือบล็อกนั้น re-emit CSS ของแอปมาด้วย 1,954 selector ไม่ใช่มีแต่ยูทิลิตี้</p>
+<div class="k">RECOMMENDATION</div><ol><li>แยก src/app.css กับ src/utilities.css ที่สร้างด้วย Tailwind CLI 3.4.17 + safelist แล้ว bundle เป็น single-file ตอน release</li>
+<li>ต่อ check-coverage.py เป็นด่าน CI ให้ build fail เมื่อคลาสขาด</li><li>ใส่ content hash ในชื่อไฟล์ release เพื่อ cache busting</li></ol>
+<h2>5. Performance Baseline Reconciliation (Phase D)</h2>
+<table><tr><th>ตัวเลข</th><th>ที่มา</th><th>ประเภท metric</th></tr>
+<tr><td>135 ms</td><td>เปิดชีตครั้งแรก มี CDN, PerformanceObserver</td><td>Long Task เดี่ยว</td></tr>
+<tr><td>150.9 ms</td><td>เปิดชีต วัดผ่าน CDP ก่อน/หลังคลิก</td><td>TaskDuration สะสม 1.2s</td></tr>
+<tr><td>171 ms</td><td>เปิดชีตบน v28-44 รอบ P0</td><td>Long Task เดี่ยว คนละรันกับ 135</td></tr></table>
+<p>ทั้งสามเป็นสถานการณ์เดียวกันแต่คนละ metric และคนละรัน จึงเทียบตรงๆ ไม่ได้</p>
+<div class="k">BASELINE รอบถัดไป</div><ul><li>Max single Long Task ตอนเปิดชีต: ก่อน P0 124-171ms / หลัง P0 = 0</li>
+<li>Cumulative TaskDuration delta 1.2s: ก่อน 150.9ms / หลัง 6.0-20ms</li><li>บันทึกคู่กับ RecalcStyleDuration, LayoutDuration, RecalcStyleCount, LayoutCount ทุกครั้ง</li>
+<li>เงื่อนไขคงที่: Chromium sandbox, 457×980 + 820×1180, light, seed demo, ไม่ลบ data-perf</li></ul>
+<h2>6. Remaining Risks</h2>
+<ul><li>dialog / toast / dropdown / ปฏิทินรายเดือน ยังไม่ทดสอบด้วยภาพ</li><li>ไม่มีอุปกรณ์ Android จริง ตัวเลขเป็น relative</li>
+<li>v28-45 มี CSS แอปซ้ำ 268,494 ไบต์ ไฟล์โต 351KB ยังไม่แก้เพราะต้องใช้ Tailwind CLI จริง</li><li>v28-46 ถูกทิ้ง ไม่เผยแพร่</li></ul></html>
