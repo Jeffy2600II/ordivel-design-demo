@@ -1,0 +1,190 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordivel Motion Deep Analysis</title>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f7f8fa;--ok:#047857;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:-.4px}
+.sub{color:var(--mut);margin:0 0 28px;font-size:14.5px}
+h2{font-size:21px;margin:38px 0 12px;padding-top:18px;border-top:1px solid var(--line);letter-spacing:-.2px}
+h3{font-size:16.5px;margin:22px 0 8px}
+p,li{font-size:15.2px}
+code{background:#eef1f6;padding:1px 5px;border-radius:5px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f3f7;font-weight:650;font-size:13px}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.v{background:#dcfce7;color:var(--ok)}.o{background:#e0e7ff;color:#3730a3}.a{background:#fef3c7;color:var(--warn)}.u{background:#fee2e2;color:var(--bad)}
+.box{background:#fff;border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(15,19,36,.05),0 8px 20px rgba(15,19,36,.05)}
+.box.hi{border-left:4px solid #4a6af4}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.55}
+.k{font-weight:700}
+ul{padding-left:20px}
+</style>
+<main>
+<h1>Ordivel · UI Motion &amp; Rendering — Deep Analysis</h1>
+<p class="sub">ต่อจากรายงาน Audit 9 ธ.ค. 2026 · รอบวิเคราะห์เท่านั้น ไม่แก้ซอร์ส ไม่ติดตั้งไลบรารี · สแตกจริง: HTML + Vanilla JS + CSS</p>
+
+<div class="box hi">
+<p style="margin:0"><span class="tag v">ตรวจแล้ว</span><span class="k">ต้นเหตุของ long task 135ms ไม่ใช่ CSS เงา หรือ backdrop-filter แต่คือ Tailwind Play CDN ที่คอมไพล์ CSS ในเบราว์เซอร์</span></p>
+<p style="margin:8px 0 0">ทดลองตัดเฉพาะคำขอไป <code>cdn.tailwindcss.com</code> ออก แล้ววัดจังหวะเดียวกันซ้ำ: long task หายไปทั้งหมด (มี CDN 124ms → ไม่มีเลย), TaskDuration 150.9ms → 6.0ms, RecalcStyleDuration 13.4ms → 0.8ms</p>
+</div>
+
+<h2>0. สแตกจริงที่พบ (แก้ความเข้าใจเดิม)</h2>
+<p><span class="tag v">ตรวจแล้ว</span>ไฟล์เดียว <code>Ordivel-v28-44.html</code> 4,259 บรรทัด 558,382 ไบต์ ไม่มี React ไม่มี TypeScript ไม่มี Twin แต่มี <span class="k">3 ไลบรารีภายนอกจาก CDN</span> ที่ไม่เคยถูกบันทึกไว้ในรายงานเดิม</p>
+<table><tr><th>ไลบรารี</th><th>เวอร์ชัน</th><th>บทบาทจริง</th><th>ต้นทุน</th></tr>
+<tr><td>cdn.tailwindcss.com</td><td>3.4.17</td><td>คอมไพเลอร์ Tailwind รันในเบราว์เซอร์ สแกน DOM แล้วสร้าง CSS ตอน runtime</td><td>สูงที่สุด (long task ทั้งก้อน)</td></tr>
+<tr><td>fullcalendar</td><td>6.1.19</td><td>หน้าปฏิทิน</td><td>ปานกลาง (เฉพาะหน้าปฏิทิน)</td></tr>
+<tr><td>morphdom</td><td>2.7.4</td><td>ตัว patch DOM ที่ <code>patch()</code> เรียกใช้</td><td>ต่ำ (patch 1.1ms)</td></tr></table>
+<p><span class="tag a">สมมติฐาน</span>รายงานเดิมสรุปจากสถิติ CSS/JS ในไฟล์เดียว จึงไม่เห็น dependency ภายนอก นี่คือช่องที่ทำให้การวิเคราะห์รอบก่อนชี้ไปที่เงาและ backdrop-filter ผิดทาง</p>
+
+<h2>1. Root Cause Analysis — Long Task 135ms</h2>
+<h3>1.1 แยกต้นทุนตามขั้นตอน (วัดจริง)</h3>
+<table><tr><th>ขั้น</th><th>เวลา</th><th>วิธีวัด</th></tr>
+<tr><td>สร้าง HTML ฟอร์ม <code>formBody()</code></td><td>0.3 ms</td><td>ห่อฟังก์ชันด้วย performance.now</td></tr>
+<tr><td>ประกอบเปลือกชีต <code>sheetHTML()</code></td><td>&lt; 1 ms</td><td>เดียวกัน</td></tr>
+<tr><td>เขียน DOM <code>patch()</code> (morphdom)</td><td>1.1 ms</td><td>เดียวกัน</td></tr>
+<tr><td><code>renderForm()</code> ทั้งก้อน (ฟอร์ม)</td><td>18.3 ms</td><td>เดียวกัน</td></tr>
+<tr><td><code>renderForm()</code> (หน้าเลือกชนิด)</td><td>11.1 ms</td><td>เดียวกัน</td></tr>
+<tr><td>Style recalc</td><td>13.4–27.3 ms</td><td>CDP Performance.getMetrics</td></tr>
+<tr><td>Layout</td><td>3.5–5.9 ms</td><td>CDP</td></tr>
+<tr><td>GC (MinorGC/Scavenger)</td><td>9–12 ms</td><td>Chrome Tracing + CPU Profile</td></tr>
+<tr><td>EventDispatch</td><td>10.8 ms</td><td>Chrome Tracing</td></tr>
+<tr><td>FunctionCall</td><td>10.3 ms</td><td>Chrome Tracing</td></tr>
+<tr><td>UpdateStyleAndLayout</td><td>9.6 ms</td><td>Chrome Tracing</td></tr></table>
+<p><span class="tag v">ตรวจแล้ว</span>DOM ที่สร้างมีขนาดเล็กมาก: หน้าเลือกชนิด 39 โหนด / 1,785 ตัวอักษร, ฟอร์ม 59 โหนด / 3,053 ตัวอักษร → <span class="k">ไม่ใช่ปัญหา DOM Creation หรือ HTML String ขนาดใหญ่</span></p>
+
+<h3>1.2 สมมติฐานที่ถูกหักล้างด้วยการทดลอง</h3>
+<table><tr><th>สมมติฐาน</th><th>วิธีทดลอง</th><th>ผล</th></tr>
+<tr><td>เงา (219 จุด) และ backdrop-filter เป็นต้นเหตุ</td><td>ฉีด CSS ปิดเฉพาะตอนทดสอบ 4 รูปแบบ</td><td>ไม่ลด: 127 → 140 / 135 / 145 ms <span class="tag u">หักล้าง</span></td></tr>
+<tr><td>Tailwind Play CDN เป็นต้นเหตุ</td><td>ตัดคำขอ cdn.tailwindcss.com</td><td>long task หายทั้งหมด <span class="tag v">ยืนยัน</span></td></tr></table>
+<div class="box"><p style="margin:0"><span class="tag v">ตรวจแล้ว</span>กลไก: ทุกครั้งที่ DOM เปลี่ยน Tailwind Play CDN จะสแกนคลาสใหม่และสร้าง CSS เพิ่มแล้วฉีด stylesheet → บังคับ style recalculation ทั้งหน้า → เกิดงานก้อนใหญ่บน main thread ทันทีที่ชีตถูก insert</p></div>
+<p><span class="tag u">ยังสรุปไม่ได้</span>สัดส่วนภายในของ Tailwind เอง (สแกนคลาส / สร้าง AST / ฉีด CSS) แยกไม่ได้จาก trace ระดับนี้ ต้องใช้ CPU profile แบบละเอียดบนอุปกรณ์จริงหรือ build แบบ precompiled มาเทียบ</p>
+
+<h3>1.3 ผลกระทบที่ตามมา</h3>
+<ul>
+<li>ต้นทุนนี้เกิด<span class="k">ทุกครั้ง</span>ที่มี DOM ใหม่: เปิดชีต, เปลี่ยนหน้า, dropdown, toast, ผลลัพธ์ AI</li>
+<li>จึงเป็นสาเหตุที่ทำให้รู้สึก "หนัก" ทั่วทั้งแอป ไม่ใช่เฉพาะ bottom sheet</li>
+<li>Recalc 15 ครั้งต่อการเปิดชีตหนึ่งครั้ง (ปกติควรเป็น 1–3)</li>
+</ul>
+
+<h2>2. Height / Width Transitions — รายการและคำตัดสิน</h2>
+<p><span class="tag v">ตรวจแล้ว</span>พบ declaration ที่ผูก height/width ทั้งหมด 48 จุด (รายงานเดิมนับ 21 จากวิธีนับที่แคบกว่า) แบ่งเป็น 4 กลุ่ม:</p>
+<table><tr><th>กลุ่ม</th><th>Selector</th><th>เหตุผลที่ใช้</th><th>เปลี่ยนเป็น Transform</th><th>WAAPI</th><th>ผลต่อ Layout/UX</th></tr>
+<tr><td>แถบความคืบหน้า</td><td><code>.ev-bar i</code>, <code>.ev-prog i</code>, <code>.ev-bar-col i</code>, <code>.ev-dot::after</code></td><td>แสดงสัดส่วนจริงของข้อมูล</td><td>ได้ (<code>scaleX</code> + <code>transform-origin:left</code>) แต่ต้องคุมความกว้างขั้นต่ำของ segment</td><td>ได้</td><td>ถ้าเปลี่ยนต้องคงความหมายของสัดส่วน ไม่ให้โก่ง</td></tr>
+<tr><td>ตัวชี้ segmented</td><td><code>.ev-seg[data-sync]::before</code>, <code>.ev-seg-radio[data-sync]::before</code></td><td>เลื่อนกรอบเลือกตามปุ่ม</td><td><span class="k">ได้และคุ้มที่สุด</span> (<code>translateX</code> + <code>scaleX</code> จากความกว้างคงที่)</td><td>ได้</td><td>ลด layout ทุกเฟรม เหลือ composite</td></tr>
+<tr><td>ความสูงชีต</td><td><code>.ev-sheet[data-resize]</code> (นิยามซ้ำ 6 บล็อก)</td><td>ปรับความสูงตามเนื้อหาเมื่อเปลี่ยนขั้น</td><td><span class="k">ไม่ได้</span> เพราะความสูงจริงกำหนดการเลื่อนของเนื้อหาและตำแหน่งปุ่มล่าง</td><td>ได้ (animate height ตรงๆ) แต่ยังเป็น layout</td><td>ทางที่ถูกคือตรึงความสูงและสลับเนื้อหา แทนการ animate height</td></tr>
+<tr><td>ช่องพิมพ์ AI</td><td><code>.ev-composer textarea</code>, <code>#aiForm textarea</code>, <code>#aiForm.ev-comp</code></td><td>ขยายเมื่อพิมพ์</td><td>ไม่ได้ (ต้องดันเนื้อหาจริง)</td><td>ได้</td><td>ยอมรับ layout ได้ แต่ควรหน่วงด้วย rAF และรวมเป็นหนึ่งเฟรม</td></tr></table>
+<div class="box"><p style="margin:0"><span class="tag o">ข้อสังเกต</span>ความสูงชีตถูกประกาศ transition ซ้ำถึง 6 บล็อกในไฟล์เดียว (แต่ละรอบมีตัวชนะทับกัน) ขัดกับกฎ "หนึ่งผู้ชนะต่อจุด" และทำให้การวัด/แก้ไขเสี่ยง — ควรยุบเหลือชุดเดียวตอน refactor</p></div>
+
+<h2>3. Gesture Engineering — attachGesture()</h2>
+<h3>3.1 สิ่งที่มีอยู่จริง</h3>
+<p><span class="tag v">ตรวจแล้ว</span>primitive กลางตัวเดียวใช้ทั้ง bottom sheet (แกน y) และ drawer (แกน x) มี: slop threshold, velocity แบบ EMA (<code>v = .6v + .4·Δ/Δt</code>), การบล็อกเมื่อเนื้อหาถูกเลื่อนค้าง, <code>canStart</code>, จับเฉพาะ handle, และหยุด transition ตอนเริ่มลาก</p>
+<h3>3.2 ช่องว่างที่ทำให้ยังไม่ native</h3>
+<table><tr><th>ความสามารถ</th><th>สถานะ</th><th>ผลต่อความรู้สึก</th></tr>
+<tr><td>Pointer Capture</td><td>ไม่มี (<code>setPointerCapture</code> = 0 ครั้ง)</td><td>นิ้วหลุดขอบแล้วการลากขาด</td></tr>
+<tr><td>Velocity Projection</td><td>มี velocity แต่ไม่ฉายอนาคต</td><td> flick เร็วไม่พาไปต่อ</td></tr>
+<tr><td>Momentum / Inertia</td><td>ไม่มี</td><td>ปล่อยนิ้วแล้วหยุดทันที</td></tr>
+<tr><td>Elastic Resistance</td><td>ไม่มี</td><td>ดึงเกินขอบแล้วแข็ง</td></tr>
+<tr><td>Multi Snap Points</td><td>ไม่มี (snap แค่เปิด/ปิด)</td><td>ไม่มี detent แบบ native sheet</td></tr>
+<tr><td>Animation Interruption</td><td>บางส่วน (ตัด transition ตอนเริ่มลาก)</td><td>แตะระหว่างกำลังเปิดอาจกระตุก</td></tr>
+<tr><td>Gesture Cancellation</td><td>มี pointercancel แต่ไม่คืนสถานะ</td><td>สายเรียกเข้าขัดจังหวะแล้วค้าง</td></tr>
+<tr><td>Nested Coordination</td><td>ไม่มี (ใช้ scroll-block แทน)</td><td>ลากในรายการที่เลื่อนได้อาจชนกัน</td></tr></table>
+<h3>3.3 API ที่เสนอ (ต่อยอดของเดิม ไม่รื้อ)</h3>
+<pre>const g = attachGesture(el, {
+  axis: 'y', dir: 1,
+  size: () => el.offsetHeight,
+  detents: [0, .5, 1],            // 0 = ปิด, 1 = เปิดเต็ม
+  capture: true,                   // setPointerCapture
+  projection: .35,                 // ฉายความเร็วไปข้างหน้า (วินาที)
+  rubber: { at: [0,1], k: .55 },   // ต้านแบบยางเมื่อเกินขอบ
+  onMove: (pos, meta) => {},       // pos เป็น px หลังรวม rubber
+  onSettle: (detent, velocity) => {},   // เรียกหลังปล่อยนิ้ว
+  onCancel: (reason) => {},        // คืนสถานะเมื่อถูกยกเลิก
+  blockScroll: { selector: '.ev-sheet-body', axis: 'y' }
+});
+g.interrupt();   // ตัดแอนิเมชันที่กำลังวิ่งแล้วรับช่วงด้วยนิ้ว
+g.destroy();     // ถอด listener ทั้งหมด (lifecycle)</pre>
+<p><span class="tag o">ข้อสังเกต</span>API นี้เพิ่มเฉพาะฟิลด์ ไม่เปลี่ยนสัญญาเดิม <code>axis/dir/size/onStart/onMove/onEnd/canStart/handle</code> จึงเรียกใช้ของเดิมได้ทันทีระหว่างย้ายทีละจุด</p>
+
+<h2>4. Unified Motion Engine — ข้อกำหนด</h2>
+<h3>4.1 หลักการ</h3>
+<ul>
+<li>ค่าเริ่มต้นใช้ <span class="k">CSS transition</span> เพราะเบาและไม่ต้อง JS ต่อเฟรม (เหมาะกับ open/close ที่ไม่ถูกขัดจังหวะ)</li>
+<li>ใช้ <span class="k">WAAPI</span> เมื่อแอนิเมชันต้องถูก<span class="k">ขัดจังหวะหรือสอบถามสถานะ</span> (sheet settle, drawer, page transition) เพราะอ่าน <code>currentTime</code> และ <code>commitStyles()</code> ได้</li>
+<li>ใช้ <span class="k">JS + rAF</span> เฉพาะระหว่าง<span class="k">ลาก</span> (ค่าต่อเนื่องตามนิ้ว) และกรณี physics ที่ต้องคำนวณเอง (momentum, rubber)</li>
+<li>ห้ามใช้ JS ไล่ animation แบบ frame-by-frame ในเส้นทางปกติ</li>
+</ul>
+<h3>4.2 องค์ประกอบ 7 ชั้น</h3>
+<table><tr><th>ชั้น</th><th>หน้าที่</th><th>สร้างเอง/ใช้ของเดิม</th></tr>
+<tr><td>Gesture Engine</td><td>ติดตามนิ้ว, capture, projection, rubber, detents</td><td>ต่อยอด <code>attachGesture</code></td></tr>
+<tr><td>Motion Engine</td><td>เริ่ม/หยุด/ขัดจังหวะแอนิเมชันด้วย WAAPI + CSS</td><td>สร้างใหม่ (~120 บรรทัด)</td></tr>
+<tr><td>Physics</td><td>สปริงแบบ overshoot, momentum, rubber curve</td><td>สร้างใหม่ (~80 บรรทัด) ใช้ linear() ที่มีอยู่เป็นฐาน</td></tr>
+<tr><td>Lifecycle Manager</td><td>ทะเบียนแอนิเมชันที่กำลังวิ่ง, ยกเลิกเมื่อ unmount, กันซ้อน</td><td>สร้างใหม่ (~60 บรรทัด)</td></tr>
+<tr><td>Interaction State</td><td>สถานะ open/closed/dragging/settling ต่อ component</td><td>ต่อยอด <code>data-open</code>/<code>data-drag</code></td></tr>
+<tr><td>Rendering Layer</td><td>ตัดสินว่าจะ animate พร้อมกันได้กี่ตัว, เลื่อนงานไม่สำคัญออกไป</td><td>สร้างใหม่ (เล็ก)</td></tr>
+<tr><td>Component Adapter</td><td>ผูกชีต/ไดอะล็อก/ดรอปดาวน์/ทอสต์เข้ากับ engine</td><td>แก้ทีละตัว</td></tr></table>
+<h3>4.3 Presets ที่ควรมี</h3>
+<table><tr><th>Preset</th><th>ใช้กับ</th><th>กลไก</th><th>ค่า</th></tr>
+<tr><td><code>sheet</code></td><td>bottom sheet</td><td>WAAPI transform + detents</td><td>overshoot 2.2%, 0.58s</td></tr>
+<tr><td><code>dialog</code></td><td>ป๊อปอัปกลางจอ</td><td>CSS transition</td><td>overshoot 8.5%, 0.55s</td></tr>
+<tr><td><code>pop</code></td><td>dropdown / popover</td><td>CSS transition จากจุดแตะ</td><td>overshoot 4.8%, 0.46s</td></tr>
+<tr><td><code>drawer</code></td><td>sidebar AI</td><td>WAAPI, ไม่มีสปริง</td><td>0.58s ease-out</td></tr>
+<tr><td><code>page</code></td><td>เปลี่ยนหน้า</td><td>WAAPI + view transition ถ้ารองรับ</td><td>0.32s</td></tr>
+<tr><td><code>toast</code></td><td>แจ้งเตือนสั้น</td><td>CSS transition</td><td>0.35s</td></tr></table>
+<p><span class="tag a">สมมติฐาน</span>ตัวเลข preset อ้างจากโทเคนที่ใช้จริงในไฟล์วันนี้ ยังไม่ได้ปรับหลังย้ายมาใช้ engine</p>
+
+<h2>5. Rendering &amp; Resource Optimization</h2>
+<table><tr><th>ประเด็น</th><th>สถานะที่วัดได้</th><th>ข้อเสนอ (เฉพาะที่มีหลักฐาน)</th></tr>
+<tr><td>Tailwind Play CDN</td><td>ต้นเหตุ long task 124ms</td><td><span class="k">เปลี่ยนเป็น CSS ที่คอมไพล์ล่วงหน้า</span> ผลกระทบสูงสุดต่อทั้งระบบ</td></tr>
+<tr><td>box-shadow 219 จุด</td><td>ทดลองปิดแล้วไม่ลด long task</td><td>ไม่ต้องเร่งแก้ แต่ควรลดเฉพาะการ์ดที่ซ้อนกันหลายชั้นเมื่อมีเวลาว่าง</td></tr>
+<tr><td>backdrop-filter 2 จุด</td><td>ทดลองปิดแล้วไม่ลด</td><td>คงไว้ แต่อย่าเพิ่มจุดใหม่บนองค์ประกอบที่ขยับทุกเฟรม</td></tr>
+<tr><td>will-change</td><td>มี 1 จุด</td><td>เพิ่มเฉพาะ <code>#sheet</code>, <code>#drawer</code> ระหว่างแอนิเมชัน แล้วถอดออกเมื่อจบ (ผ่าน lifecycle) ห้ามใส่ครอบจักรวาล</td></tr>
+<tr><td>contain</td><td>มี 2 จุด</td><td>ใส่ <code>contain: layout paint</code> ที่ <code>.ev-sheet-body</code> เพื่อจำกัดผลกระทบของ layout ภายใน</td></tr>
+<tr><td>Event listener</td><td>pointerdown 14, pointermove 5, passive 6</td><td>ผูก pointermove แบบ passive ที่ระดับ document ครั้งเดียว แล้วให้ engine กระจาย event ภายใน ลดการผูกซ้ำต่อ component</td></tr>
+<tr><td>Cleanup</td><td>ไม่มี <code>destroy</code> ใน primitive</td><td>เพิ่ม <code>g.destroy()</code> และเรียกเมื่อปิดหน้า เพื่อกัน listener ค้าง</td></tr>
+<tr><td>DOM</td><td>259–682 โหนด</td><td>ไม่ใช่ปัญหา</td></tr></table>
+
+<h2>6. Benchmark Specification</h2>
+<h3>6.1 ตัวชี้วัด</h3>
+<table><tr><th>กลุ่ม</th><th>ตัวชี้วัด</th><th>เป้า</th></tr>
+<tr><td>Initial Rendering</td><td>long task สูงสุด, TaskDuration, RecalcStyleCount</td><td>long task = 0, recalc ≤ 3</td></tr>
+<tr><td>Popup เปิด/ปิด</td><td>frame p95, long task, layout count</td><td>p95 ≤ 16.8ms, long task = 0</td></tr>
+<tr><td>Bottom Sheet Drag</td><td>forced reflow count, frame p95 ระหว่างลาก</td><td>reflow = 0, p95 ≤ 16.8ms</td></tr>
+<tr><td>Drawer</td><td>frame p95, จำนวน layer ที่เพิ่ม</td><td>p95 ≤ 16.8ms</td></tr>
+<tr><td>Concurrent</td><td>เปิดชีตพร้อมแอนิเมชันอื่น</td><td>ไม่มี long task &gt; 50ms</td></tr>
+<tr><td>Long Session</td><td>heap หลัง 200 ครั้งเปิด/ปิด, listener count</td><td>heap ไม่โต monotonic, listener คงที่</td></tr></table>
+<h3>6.2 วิธีรันที่ใช้ได้จริงในเครื่องนี้</h3>
+<pre>CDP Performance.enable → getMetrics (LayoutCount, RecalcStyleCount, durations)
+PerformanceObserver longtask (buffered:false, เคลียร์ก่อนทุกครั้ง)
+Chrome Tracing: devtools.timeline + blink + cc → ห่อ RunTask และรวม dur ตามชื่อ
+CPU Profiler: sampling 200us → self time ต่อฟังก์ชัน
+Playwright: viewport 457x980 / 360x740 / 820x1180, 10 รอบ เอา p95</pre>
+<h3>6.3 ข้อจำกัดบน Chromium Sandbox และสิ่งที่ต้องทดสอบบน Android จริง</h3>
+<ul>
+<li>ไม่มี CPU throttling แบบอุปกรณ์จริง: ผลที่ได้เป็น<span class="k">เพดานบน</span> ไม่ใช่ตัวแทนมือถือระดับกลาง</li>
+<li>ตัวเลข heap อ่านได้ไม่น่าเชื่อถือ (GC ทำงานระหว่างอ่าน)</li>
+<li>GPU จริงเป็น software rendering ใน sandbox: composite/paint ตัวเลขใช้เทียบสัมพัทธ์ได้ แต่ไม่ใช่ค่าสัมบูรณ์</li>
+<li>ต้องทดสอบบน Android จริง: เปิดชีตซ้ำ 20 ครั้งติดกัน, ลากชีตด้วยนิ้วจริง, พื้นที่หน่วยความจำหลังใช้งาน 10 นาที, และวัดด้วย Chrome Remote Debugging + CPU 4x throttle</li>
+</ul>
+
+<h2>7. Risk Assessment</h2>
+<table><tr><th>ความเสี่ยง</th><th>ระดับ</th><th>มาตรการ</th></tr>
+<tr><td>ถอด Tailwind CDN แล้วสไตล์ยูทิลิตี้หาย</td><td>สูง</td><td>สร้าง CSS ที่คอมไพล์ล่วงหน้าจากคลาสที่ใช้จริง แล้วเทียบภาพก่อน/หลังทุกหน้า</td></tr>
+<tr><td>ย้ายไป WAAPI แล้ว motion เพี้ยน</td><td>กลาง</td><td>ย้ายทีละ component พร้อมภาพเทียบและตัวนับ motion ซ้ำ</td></tr>
+<tr><td>เพิ่ม engine แล้วซับซ้อนเกินจำเป็น</td><td>กลาง</td><td>จำกัด 4 ไฟล์ ≤ 400 บรรทัด ไม่มี dependency ใหม่</td></tr>
+<tr><td>gesture ใหม่ชนกับ scroll ภายใน</td><td>กลาง</td><td>ทดสอบ nested scroll 4 กรณีต่อ component</td></tr>
+<tr><td>Reduced motion ถดถอย</td><td>ต่ำ</td><td>มี 21 บล็อกอยู่แล้ว รักษาให้ engine อ่านค่าจากที่เดียว</td></tr></table>
+
+<h2>8. Roadmap</h2>
+<table><tr><th>ระยะ</th><th>งาน</th><th>ผลที่คาด</th><th>เกณฑ์ผ่าน</th></tr>
+<tr><td>P0</td><td>เปลี่ยน Tailwind CDN เป็น CSS คอมไพล์ล่วงหน้า</td><td>long task 124ms → 0, recalc 15 → ≤3</td><td>ภาพเทียบ 5 หน้า = 0 พิกเซล, long task = 0</td></tr>
+<tr><td>P1</td><td>Gesture: capture + projection + rubber + detents + destroy</td><td>ลากต่อเนื่องแม้นิ้วออกนอกองค์ประกอบ</td><td>ทดสอบ 8 สถานการณ์ต่อ component</td></tr>
+<tr><td>P1</td><td>ย้าย sheet/drawer ไป WAAPI + lifecycle</td><td>ขัดจังหวะได้ ไม่มี transition ค้าง</td><td>ตัวนับ motion ซ้ำ = 0</td></tr>
+<tr><td>P2</td><td>เปลี่ยน segmented indicator และ progress bar เป็น transform</td><td>ลด layout ต่อเฟรม</td><td>layout count ต่อแอนิเมชัน = 0</td></tr>
+<tr><td>P2</td><td>ยุบ transition ของชีต 6 บล็อกเหลือชุดเดียว</td><td>ลดความเสี่ยงแก้ผิดจุด</td><td>ผู้ชนะ 1 อันต่อ selector</td></tr>
+<tr><td>P3</td><td>Benchmark บน Android จริง + long session</td><td>ยืนยันผลนอก sandbox</td><td>ตัวเลขครบ 6 กลุ่ม</td></tr></table>
+
+<div class="box"><p style="margin:0"><span class="tag u">ยังสรุปไม่ได้</span>สัดส่วนภายใน Tailwind CDN, พฤติกรรมบน Android จริง, และผลของ long session ยังไม่ได้วัด รายงานนี้จึงยืนยันได้เฉพาะสิ่งที่ระบุว่า "ตรวจแล้ว" เท่านั้น</p></div>
+</main></html>
