@@ -1,0 +1,108 @@
+{
+ "investigation": "P0.2 Tailwind CLI regression root cause",
+ "date": "2026-12-09",
+ "baseline": {
+  "file": "Ordivel-v28-45.html",
+  "bytes": 909471,
+  "md5": "3930428a3a0a9e2aec99875e0e58f824",
+  "status": "approved, untouched"
+ },
+ "experiments": [
+  {
+   "id": "A",
+   "file": "Ordivel-v28-45.html",
+   "change": "CDN removed, CDN-compiled CSS embedded (structure: original text/tailwindcss block kept)",
+   "init": true,
+   "sheet": {
+    "open": true,
+    "formH": 732
+   },
+   "diff_vs_A": {
+    "today": 0,
+    "sheet": 0,
+    "form": 0
+   },
+   "console": [
+    "tailwind is not defined"
+   ]
+  },
+  {
+   "id": "C",
+   "file": "Ordivel-v28-47.html",
+   "change": "CDN removed, CLI-minified CSS replaces the text/tailwindcss block",
+   "init": true,
+   "sheet": {
+    "open": true,
+    "formH": 732
+   },
+   "diff_vs_A": {
+    "today": 0,
+    "sheet": 316981,
+    "form": 176885
+   },
+   "console": [
+    "tailwind is not defined"
+   ]
+  },
+  {
+   "id": "B",
+   "file": "Ordivel-v28-49.html",
+   "change": "CDN removed, CLI-minified CSS appended, original text/tailwindcss block preserved",
+   "init": true,
+   "sheet": {
+    "open": true,
+    "formH": 732
+   },
+   "diff_vs_A": {
+    "today": 0,
+    "sheet": 316981,
+    "form": 176885
+   },
+   "console": [
+    "tailwind is not defined"
+   ]
+  }
+ ],
+ "ruled_out": [
+  {
+   "hypothesis": "re.sub replacement escapes corrupted the CSS",
+   "evidence": "2 style blocks, 4 scripts, node --check pass, 0 control chars",
+   "verdict": "disproved"
+  },
+  {
+   "hypothesis": "style block type change breaks JS",
+   "evidence": "no JS reference to text/tailwindcss (1 occurrence = the tag itself); B keeps the block and behaves identically to C",
+   "verdict": "disproved"
+  },
+  {
+   "hypothesis": "sheet fails to open (functional regression)",
+   "evidence": "sheet open=true and form height 732 in A, B and C; earlier 328,847px figure came from a harness whose nav selectors never matched",
+   "verdict": "disproved"
+  },
+  {
+   "hypothesis": "main page visually differs",
+   "evidence": "today diff 0px in clean re-test; earlier 1,501-1,554px was the same harness artifact",
+   "verdict": "disproved"
+  }
+ ],
+ "root_cause": {
+  "statement": "Tailwind CLI purges rules inside @layer blocks using static content detection, while the Play CDN scanned the live DOM at runtime, so classes only applied by JS were dropped",
+  "evidence": [
+   ".ev-scrim rules: v28-45 = 76 occurrences, v28-47 = 30 (46 missing)",
+   "scrim computed style identical in both: rgba(10,12,24,0.42), z-index 23",
+   "all three files initialise and open the sheet; only the sheet/form states differ visually (316,981 / 176,885 px)",
+   "config content = ['../Ordivel-v28-44.html'] only, no safelist"
+  ],
+  "confidence": "high, reproducible"
+ },
+ "remediation": {
+  "action": "add the 240-class runtime inventory to tailwind.config safelist and rebuild",
+  "risk": "low",
+  "not_implemented": true
+ },
+ "untested": [
+  "Firefox",
+  "real Android device",
+  "dialog/toast/dropdown/monthly calendar under CLI build"
+ ]
+}

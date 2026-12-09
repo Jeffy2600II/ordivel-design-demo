@@ -1,0 +1,34 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P0.2 Root Cause</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#111}code{background:#f2f3f7;padding:1px 5px;border-radius:4px}h2{margin-top:34px;border-top:1px solid #e6e8ee;padding-top:18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #e2e5ec;padding:7px 9px;text-align:left}.v{color:#0a7a3d;font-weight:600}.x{color:#b3261e;font-weight:600}</style>
+<h1>P0.2 — Tailwind CLI Regression Root-Cause Investigation</h1>
+<p><b>Baseline ที่อนุมัติ (ไม่ถูกแตะ):</b> <code>Ordivel-v28-45.html</code> 909,471 ไบต์ md5 <code>3930428a3a0a9e2aec99875e0e58f824</code></p>
+<h2>Executive summary</h2>
+<p>ข้อสรุปเดิมที่ว่า CLI ทำให้ Bottom Sheet เปิดไม่ได้ <b>ไม่จริง</b> ทั้งสามไฟล์เปิดชีตได้และฟอร์มสูง 732 เท่ากันหมด ตัวเลข 328,847 และ 1,501 พิกเซลมาจากฮาร์เนสทดสอบของผมเองที่ selector ของแถบนำทางไม่ตรง ทำให้ทุกสถานะถ่ายภาพหน้าเดียวกัน</p>
+<p>ความต่างจริงที่เหลือคือสถานะชีตและฟอร์ม (316,981 และ 176,885 พิกเซล) และต้นเหตุคือ <b>Tailwind CLI ตัดกฎใน <code>@layer</code> ทิ้งตามการสแกนข้อความในไฟล์ ขณะที่ Play CDN สแกน DOM สดตอนรัน</b> คลาสที่ JS ใส่ตอนรันจึงไม่ถูกนับ</p>
+<h2>หลักฐาน</h2>
+<table><tr><th>การตรวจ</th><th>ผล</th></tr>
+<tr><td>กฎที่เกี่ยวกับ .ev-scrim</td><td>v28-45 = 76 จุด, v28-47 = 30 จุด (ขาด 46)</td></tr>
+<tr><td>computed style ของ #scrim</td><td>ทั้งสองไฟล์เท่ากัน rgba(10,12,24,0.42) z 23</td></tr>
+<tr><td>โครงไฟล์ v28-47/48</td><td>2 style, 4 script, node --check ผ่าน, อักขระควบคุม 0</td></tr>
+<tr><td>อ้างถึง text/tailwindcss ใน JS</td><td>0 ครั้ง (ที่เจอ 1 ครั้งคือแท็กเอง)</td></tr>
+<tr><td>tailwind.config ในไฟล์</td><td>content = ['../Ordivel-v28-44.html'] ไม่มี safelist</td></tr></table>
+<h2>สมมติฐานที่ถูกหักล้าง</h2>
+<p class="x">✗ สคริปต์ re.sub ทำ CSS เพี้ยน</p><p class="v">✓ ไฟล์สมบูรณ์ JS ผ่านทั้งหมด</p>
+<p class="x">✗ เปลี่ยน type ของ style block ทำให้ JS พัง</p><p class="v">✓ ไม่มีโค้ดอ้างถึง และไฟล์ B ที่คงบล็อกเดิมไว้ก็ให้ผลเท่ากับ C</p>
+<p class="x">✗ ชีตเปิดไม่ได้ (functional regression)</p><p class="v">✓ open=true และฟอร์ม 732 ทั้ง A, B, C</p>
+<p class="x">✗ หน้าหลักต่าง 1,501 พิกเซล</p><p class="v">✓ ทดสอบใหม่สะอาดได้ 0 พิกเซล</p>
+<h2>ผลทดลอง (ทีละตัวแปร)</h2>
+<table><tr><th>ID</th><th>ไฟล์</th><th>สิ่งที่เปลี่ยน</th><th>init</th><th>ชีต</th><th>ต่างจาก A</th></tr>
+<tr><td>A</td><td>v28-45</td><td>CDN ถอด + ฝัง CSS ที่ CDN คอมไพล์ (คงบล็อกเดิม)</td><td class="v">ผ่าน</td><td class="v">เปิด</td><td>0 / 0 / 0</td></tr>
+<tr><td>C</td><td>v28-47</td><td>CLI ย่อ แทนที่บล็อกเดิม</td><td class="v">ผ่าน</td><td class="v">เปิด</td><td>0 / 316,981 / 176,885</td></tr>
+<tr><td>B</td><td>v28-49</td><td>CLI ย่อ ต่อท้าย คงบล็อกเดิม</td><td class="v">ผ่าน</td><td class="v">เปิด</td><td>0 / 316,981 / 176,885</td></tr></table>
+<p>B กับ C ให้ผลเท่ากันทุกพิกเซล แปลว่าโครงสร้าง style block ไม่ใช่ตัวแปร ตัวแปรเดียวที่เหลือคือเนื้อ CSS ที่ CLI สร้าง</p>
+<h2>สาเหตุที่สรุปได้</h2>
+<p>Play CDN สแกน DOM ที่มีชีวิต จึงเห็นคลาสที่ JS ใส่ตอนเปิดชีตและสร้างกฎให้ ส่วน CLI สแกนเฉพาะข้อความในไฟล์ HTML ทำให้กฎใน <code>@layer</code> ของคลาสเหล่านั้นถูกตัดทิ้งไป 46 กฎในกรณี scrim ผลคือชีตยังเปิดและวางตำแหน่งถูก แต่สไตล์สถานะที่เหลือหาย</p>
+<h2>ข้อเสนอการแก้ (ยังไม่ลงมือ)</h2>
+<p>ใส่รายการ 240 คลาสจาก <code>p01/check-coverage.py</code> ลง <code>safelist</code> ของ tailwind.config แล้ว build ใหม่ จากนั้นรัน regression ชุดเดียวกับ A/B/C ซ้ำ ระดับความเสี่ยงต่ำ แต่ต้องพิสูจน์ด้วยภาพ ไม่ใช่ขนาดไฟล์</p>
+<h2>ความเสี่ยงและสิ่งที่ยังไม่ทดสอบ</h2>
+<ul><li>Firefox ยังไม่ทดสอบ</li><li>อุปกรณ์ Android จริงยังไม่ทดสอบ</li><li>dialog, toast, dropdown, ปฏิทินรายเดือน ยังไม่ทดสอบใต้บิลด์ CLI</li><li>error <code>tailwind is not defined</code> มีอยู่แล้วใน baseline v28-45 จึงไม่ใช่ของใหม่ แต่ควรตามแก้แยก</li></ul>
+<h2>คำแนะนำ</h2>
+<p><b>More investigation required</b> — ห้ามเดินหน้าแทนที่ baseline ด้วยบิลด์ CLI จนกว่าจะเติม safelist และ regression ผ่าน 0 พิกเซลในทุกสถานะ ไม่ใช่แค่หน้าหลัก</p>
+</html>
