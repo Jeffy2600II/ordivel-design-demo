@@ -1,0 +1,48 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P0 Finalization — Visual Verification & Tailwind CLI Build</title>
+<style>body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:28px 20px;color:#0b0f1e;background:#fff}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px}code{background:#f3f4f7;padding:1px 5px;border-radius:5px;font-size:13px}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #eceef3}.ok{color:#0a7c42;font-weight:600}.bad{color:#b3261e;font-weight:600}.k{font-weight:700;font-size:13px;letter-spacing:.3px;color:#5b6377;margin:18px 0 4px}</style>
+<h1>P0 Finalization — Visual Verification &amp; Tailwind CLI Build</h1>
+<p>9 ธันวาคม 2026 · ต่อยอดจาก P0 / P0.1 โดยไม่วิเคราะห์ซ้ำ</p>
+
+<h2>1. Tailwind CLI Build (Phase 2)</h2>
+<p class="k">VERIFIED</p>
+<ul>
+<li>พบสาเหตุที่ CSS แอปปนอยู่ในผลลัพธ์ของ CDN: บล็อก CSS ใหญ่ของแอปเป็น <code>&lt;style type="text/tailwindcss"&gt;</code> จึงถูก Play CDN คอมไพล์ ไม่ใช่ Tailwind utility ล้วน</li>
+<li>CLI: <code>npx tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o dist/tw.css</code> สำเร็จ (478ms) และ <code>--minify</code> (1,113ms)</li>
+<li>input.css = <code>@tailwind base; @tailwind components; @tailwind utilities;</code> + CSS เดิม 270,747 ไบต์ (จำเป็น เพราะเดิม CDN ฉีดไดเรกทีฟให้อัตโนมัติ)</li>
+<li>config: <code>content:['../Ordivel-v28-44.html']</code>, preflight เปิด</li>
+</ul>
+<table><tr><th>ไฟล์</th><th>ขนาด</th><th>หมายเหตุ</th></tr>
+<tr><td>v28-44 (ก่อน P0, CDN)</td><td>558,382</td><td>อ้างอิง</td></tr>
+<tr><td>v28-45 (P0 ที่อนุมัติ)</td><td>909,471</td><td>ฝัง CSS จาก CDN 276,816 (มี CSS แอปซ้ำ)</td></tr>
+<tr><td>v28-47 (CLI + minify)</td><td>412,337</td><td>CSS 199,067</td></tr>
+<tr><td>v28-48 (CLI ไม่ย่อ)</td><td>591,588</td><td>CSS 304,022</td></tr></table>
+<p>CLI ลดขนาดได้ 497,134 ไบต์เทียบ v28-45 และ 146,045 ไบต์เทียบ v28-44</p>
+
+<h2>2. Visual Verification (Phase 1 + Phase 4)</h2>
+<p class="k">VERIFIED — ผลคือยังไม่ผ่าน</p>
+<table><tr><th>สถานะ</th><th>457px</th><th>820px</th></tr>
+<tr><td>Today / Calendar / AI / Stats / Settings</td><td class="bad">1,501–1,554 px</td><td class="bad">1,550 px</td></tr>
+<tr><td>Dialog</td><td class="ok">6–27 px</td><td class="ok">5–11 px</td></tr>
+<tr><td>Bottom Sheet</td><td class="bad">328,847 px</td><td class="bad">838,088 px</td></tr>
+<tr><td>Form</td><td class="bad">240,745 px</td><td class="bad">740,736 px</td></tr></table>
+<p>ตัวเลขชีตและฟอร์มที่ต่างกันมากเกิดจากฝั่ง CLI ไม่เปิดชีตขึ้นมา เท่ากับเป็น functional regression ไม่ใช่แค่ styling ส่วนหน้าหลักต่างราว 1,500 พิกเซล (0.33% ของพื้นที่) ซึ่งเกินกว่า antialiasing</p>
+<p class="k">สรุปการตัดสิน</p>
+<p><span class="bad">ไม่อนุมัติ v28-47 / v28-48 เป็น Final Demo</span> เพราะยังมีทั้งความต่างของภาพและพฤติกรรมเปิดชีตที่ผิดพลาด <b>Final Demo ที่ถูกต้องยังเป็น v28-45</b> ซึ่งผ่านการเทียบ 0 px มาแล้วในรอบก่อน</p>
+
+<h2>3. Benchmark (Phase 3)</h2>
+<table><tr><th>ตัวชี้วัด</th><th>v28-44 (CDN)</th><th>v28-45 (ฝัง)</th><th>v28-47 (CLI)</th></tr>
+<tr><td>Long task ตอนเปิดชีต</td><td>124–171 ms</td><td>ไม่มี</td><td>ไม่มี</td></tr>
+<tr><td>TaskDuration delta</td><td>150.9 ms</td><td>6–20 ms</td><td>6–20 ms</td></tr>
+<tr><td>RecalcStyleCount / LayoutCount</td><td>18 / 2</td><td>18 / 2</td><td>18 / 2</td></tr>
+<tr><td>ขนาดไฟล์</td><td>558,382</td><td>909,471</td><td>412,337</td></tr></table>
+<p>ข้อจำกัด: วัดบน Chromium ใน sandbox, GPU เป็น software rendering, ไม่มีอุปกรณ์ Android จริง และการทดสอบสถานะใช้การเรียก DOM จากสคริปต์ซึ่งล้มเหลวบางสถานะในรอบนี้</p>
+
+<h2>4. Remaining Risks</h2>
+<ul>
+<li>CLI build ยังไม่ผ่านการยืนยันด้วยตา: ต้องหาสาเหตุ 1,500 px ที่หน้าหลักและเหตุที่ชีตไม่เปิด</li>
+<li>สมมติฐานที่ยังไม่พิสูจน์: การเปลี่ยน <code>type="text/tailwindcss"</code> เป็น style ธรรมดาอาจกระทบโค้ดที่อ้างถึงบล็อกนั้น</li>
+<li>สถานะ dialog ผ่านเกือบสนิท (5–27 px) แสดงว่า pipeline ทำงานได้ แต่มีบางส่วนของหน้าหลักที่ยังไม่ตรง</li>
+<li>ยังไม่ได้ทดสอบ Firefox และอุปกรณ์จริง</li>
+</ul>
+<p>ไฟล์ build ทั้งหมด: <code>p0build/tailwind.config.js</code>, <code>p0build/src/input.css</code>, <code>p0build/dist/tw.css</code>, <code>p0build/dist/tw.min.css</code></p>
+</html>

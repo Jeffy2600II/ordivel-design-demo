@@ -1,0 +1,1 @@
+module.exports={content:['../Ordivel-v28-44.html'],theme:{extend:{}},corePlugins:{preflight:true}}
