@@ -1,23 +1,18 @@
 <!doctype html><html lang="th"><meta charset="utf-8"><title>P0.6 Validation</title>
-<style>body{font:16px/1.7 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#111}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ddd;padding:8px;text-align:left;font-size:15px}.p{color:#0a7d33;font-weight:600}.n{color:#8a6d00;font-weight:600}h2{margin-top:28px}</style>
-<h1>P0.6 — Remaining Dialog Validation &amp; Final CLI Build Assessment</h1>
-<p>baseline v28-45 md5 3930428a3a0a9e2aec99875e0e58f824 · candidate v28-50 md5 d63411ee406dfb872ac34f6f16965d86 ทั้งสองไฟล์ไม่ถูกแก้</p>
-<h2>1. Dialog ที่ทดสอบรอบนี้</h2>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:24px}h2{font-size:18px;margin-top:28px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}code{background:#f5f5f5;padding:2px 5px;border-radius:4px}</style>
+<h1>Ordivel P0.6 — Dialog Validation &amp; Final CLI Assessment</h1>
+<p>วันที่ 10 ธันวาคม 2026 · baseline <code>v28-45</code> md5 <code>3930428a3a0a9e2aec99875e0e58f824</code> · candidate <code>v28-50</code> md5 <code>d63411ee406dfb872ac34f6f16965d86</code></p>
+<h2>1. ไดอะล็อกที่ทดสอบแล้ว</h2>
 <table><tr><th>ไดอะล็อก</th><th>ทริกเกอร์จริง</th><th>457px</th><th>820px</th><th>สถานะ</th></tr>
-<tr><td>What's New</td><td>เปิดอัตโนมัติเมื่อโหลดครั้งแรก (localStorage ยังไม่มี WHATS_NEW_KEY)</td><td>0px</td><td>0px</td><td class="p">PASS</td></tr>
-<tr><td>Rename Chat</td><td>promptRename(id) ต้องมีรายการแชทใน CH.list</td><td>-</td><td>-</td><td class="n">NOT TESTED</td></tr></table>
-<p>What's New การ์ด 400×333 ปุ่ม 2 ปุ่ม ข้อความตรงกัน ปิดได้ (data-open กลับเป็น false) ทั้งสองบิลด์</p>
-<p>Rename เข้าไม่ถึงเพราะข้อมูลตัวอย่างไม่มีรายการแชท และไม่พบ data-act=m-rename ในหน้า Today จึงจัดเป็น NOT TESTED ไม่ใช่ FAIL และไม่ใช่หลักฐานว่า CLI ผิด</p>
-<h2>2. Regression ที่มีหลักฐานเดิม</h2>
-<table><tr><th>สถานะ</th><th>ผล</th></tr>
-<tr><td>หน้าหลัก, ชีตเปิด, ชีตปิด, ฟอร์ม, dropdown</td><td class="p">0px ทั้ง 457 และ 820</td></tr>
-<tr><td>Toast / ปฏิทินรายเดือน</td><td>0–11px และ 6–14px เฉพาะเฟรมแอนิเมชันที่ยังไม่นิ่ง</td></tr>
-<tr><td>ยืนยันออกจากระบบ</td><td class="p">0px (P0.5)</td></tr>
-<tr><td>Firefox 155.0</td><td class="p">0px สถานะหลัก</td></tr></table>
-<h2>3. Build reproducibility</h2>
-<p>npx tailwindcss@3.4.17 -c tw.real.cfg.js -i src/input.css -o dist/tw.real.css (cwd work/p0build) · preflight:false · สี bg/surface/ink/muted · rounded-t-sheet / max-w-col / ease-out-expo ครบ · บิลด์สองรอบ md5 49e02fb641324dd5c1fe65538a2c421e เท่ากัน</p>
+<tr><td>ยืนยันออกจากระบบ</td><td><code>au-signout-ask</code> หน้าตั้งค่า</td><td>0 px</td><td>0 px</td><td>PASS</td></tr>
+<tr><td>มีอะไรใหม่</td><td>เปิดเองเมื่อโหลดครั้งแรก</td><td>0 px</td><td>0 px</td><td>PASS</td></tr>
+<tr><td>เปลี่ยนชื่อแชท</td><td>สร้างแชท → <code>ai-hist</code> → <code>ai-opts</code> → <code>ai-rename</code></td><td>0 px</td><td>0 px</td><td>PASS</td></tr></table>
+<p>เปลี่ยนชื่อแชทเปิดได้จริงหลังสร้างแชทผ่าน UI (พิมพ์แล้วกด Enter) การ์ด 328×195 ปุ่ม 2 ปุ่ม ข้อความ "เปลี่ยนชื่อแชท / ยกเลิก / บันทึก" ตรงกันทั้งสองบิลด์</p>
+<h2>2. Regression ที่ยืนยันแล้ว</h2>
+<p>หน้าหลัก ชีตเปิด ชีตปิด ฟอร์ม dropdown = 0 px ทั้ง 457 และ 820 · toast 0–11 px และปฏิทิน 6–14 px เฉพาะเฟรมที่ยังไม่นิ่ง · Firefox 155.0 เทียบเท่า 0 px สถานะหลัก</p>
+<h2>3. ความสามารถทำซ้ำของบิลด์</h2>
+<p><code>npx tailwindcss@3.4.17 -c tw.real.cfg.js -i src/input.css -o dist/tw.real.css</code> ใน <code>work/p0build</code> ให้ md5 <code>49e02fb641324dd5c1fe65538a2c421e</code> เท่ากันสองรอบ · <code>preflight:false</code> และสี/ยูทิลิตี้ครบ</p>
 <h2>4. ข้อจำกัดที่เหลือ</h2>
-<p>Rename Chat ยังไม่ทดสอบ · ไม่มีอุปกรณ์ Android จริง · error tailwind is not defined มีอยู่ทั้งสองบิลด์และอยู่นอกขอบเขต · การทดสอบใช้ Chromium และ Firefox บน sandbox เท่านั้น</p>
-<h2>5. คำแนะนำ</h2>
-<p><b>CONDITIONALLY APPROVED</b> — v28-50 แทน v28-45 ได้ในขอบเขตที่ทดสอบ เพราะทุกสถานะที่เข้าถึงได้ให้ 0 พิกเซลและฟังก์ชันทำงานเท่ากัน เงื่อนไขคงเหลือคือ Rename Chat ที่ยังพิสูจน์ไม่ได้ในสภาพแวดล้อมนี้ และการทดสอบบนอุปกรณ์จริงที่ต้องให้ Master ทำ</p>
-</html>
+<p>ทดสอบบน Chromium และ Firefox บน sandbox เท่านั้น ไม่มีอุปกรณ์จริง · error <code>tailwind is not defined</code> มีอยู่ทั้งสองบิลด์และแยกแก้ต่างหาก · ยังไม่เริ่ม P1</p>
+<h2>5. สรุป</h2>
+<p><strong>CONDITIONALLY APPROVED</strong> — ไดอะล็อกทั้งสามแบบผ่าน 0 px ทั้งสองขนาด ไม่มี visual หรือ functional regression ในขอบเขตที่ทดสอบ v28-50 พร้อมแทน v28-45 เมื่อคุณยืนยันผลบนมือถือของตัวเอง</p>

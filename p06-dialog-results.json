@@ -1,31 +1,32 @@
 {
- "whatsnew": {
+ "rename": {
   "457": {
-   "diff_px": 0
+   "diff": 0,
+   "max": 0
   },
   "820": {
-   "diff_px": 0
+   "diff": 0,
+   "max": 0
   },
-  "card": "400x333",
+  "card": "328x195",
   "reached": true,
-  "closes": true
+  "trigger": "ai-new -> type+Enter -> ai-hist -> ai-opts -> ai-rename"
  },
- "rename": {
-  "status": "NOT TESTED",
-  "reason": "seed data no chat list, m-rename not present"
+ "whatsnew": {
+  "457": {
+   "diff": 0
+  },
+  "820": {
+   "diff": 0
+  },
+  "card": "400x333"
  },
- "build_repro": {
-  "cli": "3.4.17",
-  "md5": "49e02fb641324dd5c1fe65538a2c421e",
-  "stable": true
- },
- "regression": {
-  "today": 0,
-  "sheet": 0,
-  "form": 0,
-  "dropdown": 0,
-  "toast": "0-11 transient",
-  "calendar": "6-14 transient",
-  "firefox": "0 main states"
+ "signout": {
+  "457": {
+   "diff": 0
+  },
+  "820": {
+   "diff": 0
+  }
  }
 }
