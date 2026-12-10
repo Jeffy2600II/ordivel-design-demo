@@ -1,0 +1,41 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.0 Motion Engine Audit</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:24px}h2{font-size:18px;margin-top:30px;border-top:1px solid #eee;padding-top:16px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #eee;padding:7px;text-align:left;vertical-align:top}code{background:#f4f4f5;padding:2px 5px;border-radius:4px;font-size:13px}.v{color:#0a7c3f;font-weight:600}.p{color:#a16207;font-weight:600}.n{color:#666;font-weight:600}</style>
+<h1>Ordivel P1.0 — Motion Engine Audit &amp; Architecture</h1>
+<p>วันที่ 10 ธันวาคม 2026 · อ่านจาก <code>Ordivel-v28-50.html</code> (md5 <code>d63411ee406dfb872ac34f6f16965d86</code>) · ไม่มีการแก้ไฟล์ใดทั้งสิ้น</p>
+<h2>1. Motion Architecture Map</h2>
+<table><tr><th>กลไก</th><th>ที่อยู่จริง</th><th>สถานะ</th></tr>
+<tr><td>Gesture primitive ตัวเดียวใช้ร่วมทุกที่</td><td><code>attachGesture(el,cfg)</code></td><td class="v">VERIFIED</td></tr>
+<tr><td>ค่าคงที่กลาง</td><td><code>const G={SLOP:8,FLING:.55,RATIO:.35,STALE_MS:80}</code></td><td class="v">VERIFIED</td></tr>
+<tr><td>ชีตลาก</td><td><code>attachGesture(sheet,{axis:'y',dir:1,handle:'.ev-grab,h2',size:()=&gt;sheet.offsetHeight,...})</code></td><td class="v">VERIFIED</td></tr>
+<tr><td>Drawer + edge swipe</td><td><code>attachDrawerGestures(root)</code> เรียก attachGesture 2 ครั้ง (axis x, dir -1 และ dir 1)</td><td class="v">VERIFIED</td></tr>
+<tr><td>แอนิเมชันเปิด/ปิด</td><td>CSS transition บน <code>transform</code> ผ่าน <code>data-open</code>; ระหว่างลากตั้ง <code>data-drag=true</code> ให้ transition เป็น none</td><td class="v">VERIFIED</td></tr>
+<tr><td>Scrim</td><td><code>.ev-scrim</code> transition opacity + เขียน <code>scrim.style.opacity</code> ระหว่างลาก</td><td class="v">VERIFIED</td></tr>
+<tr><td>Toast</td><td><code>.ev-toast</code> transition opacity/transform ด้วย <code>--dur-pop-in</code>, ปิดด้วย setTimeout</td><td class="v">VERIFIED</td></tr>
+<tr><td>Dropdown</td><td><code>openPop/closePop</code> + <code>setTimeout(...,260)</code> ก่อน <code>pop.hidden=true</code></td><td class="v">VERIFIED</td></tr>
+<tr><td>Reduced motion</td><td>21 บล็อก <code>prefers-reduced-motion</code></td><td class="v">VERIFIED</td></tr></table>
+<h2>2. Velocity &amp; Momentum</h2>
+<p>วัดความเร็วด้วย EMA: <code>st.v=.6*st.v+.4*((st.delta-st.last)/(now-st.lastT))</code> ต่อ pointermove แล้วตัดสินตอนปล่อยด้วย <code>st.delta&gt;size()*RATIO || v&gt;FLING</code> ถ้าเวลาห่างเกิน <code>STALE_MS=80</code> จะถือความเร็วเป็น 0</p>
+<p><span class="v">VERIFIED</span> ไม่มีการคำนวณตำแหน่งปลายทาง (projection = 0 ครั้งในไฟล์, inertia = 0) การปล่อยนิ้วจึงเป็นการตัดสินแบบเปิด/ปิดเท่านั้น <span class="p">POTENTIAL</span> การลากเร็วแต่ระยะสั้นจึงให้ผลเท่าการลากช้า ถ้า velocity ยังไม่ถึง 0.55</p>
+<h2>3. Elastic Constraints</h2>
+<p><span class="v">VERIFIED</span> ระยะลากถูกจำกัดด้วย <code>st.delta=Math.max(0,d)</code> คือ clamp ธรรมดา ไม่มี elastic/rubber (คำว่า elastic และ rubber ไม่ปรากฏในไฟล์) ไม่มี snap point (detent = 0) ชีตมีสองสถานะคือเปิดกับปิดเท่านั้น</p>
+<h2>4. Interruptible Animation</h2>
+<p><span class="v">VERIFIED</span> <code>onStart</code> ตั้ง <code>data-drag=true</code> ซึ่งทำให้ <code>transition:none</code> ทันที และ <code>onEnd</code> ลบ inline transform พร้อมคืน transition</p>
+<p><span class="p">POTENTIAL</span> ถ้าผู้ใช้แตะระหว่าง transition กำลังวิ่ง การตั้ง transition:none จะทำให้กระโดดไปค่าปลายทางก่อน แล้วค่อยลากจากจุดนั้น ไม่ใช่ retarget จากตำแหน่งที่มองเห็น ยังไม่ได้วัดด้วยกล้องความเร็วสูงหรือเฟรมจริง</p>
+<p><span class="v">VERIFIED</span> ไม่มี <code>transitionend</code> listener เลย (0 ครั้ง) และมี <code>setTimeout</code> 28 ครั้ง เทียบ <code>cancelAnimationFrame</code> 1 ครั้ง → การจบแอนิเมชันอาศัยเวลา ไม่ใช่เหตุการณ์จริง <span class="p">POTENTIAL</span> callback เก่าอาจทำงานทับสถานะใหม่ถ้าเปิด/ปิดเร็วติดกัน</p>
+<h2>5. Unified Motion System (ข้อเสนอ)</h2>
+<p>ไม่รื้อของเดิม เพิ่มชั้นบางๆ 3 ส่วน: (1) <code>motion.config</code> รวมค่า duration/easing ต่อองค์ประกอบ (ชีต/ไดอะล็อก/toast/dropdown แยกค่ากันได้) (2) <code>motion.animate(el, from, to, opts)</code> ห่อ WAAPI เพื่อให้ retarget จากตำแหน่งจริงได้และยกเลิกได้ (3) <code>gesture</code> เดิมต่อยอดด้วย <code>detents</code>, <code>project()</code>, <code>elastic()</code> โดยไม่แตะ API เดิม</p>
+<h2>6. Performance &amp; Accessibility</h2>
+<p><span class="v">VERIFIED</span> ระหว่างลากมีการเรียก layout API 0 ครั้ง (วัดใน P0) และการขยับใช้ transform/opacity เป็นหลัก แต่ยังมี transition ที่ผูก height/width 21 จุดจาก audited เดิม <span class="v">VERIFIED</span> reduced-motion ครอบ 21 บล็อก</p>
+<h2>7. Roadmap</h2>
+<table><tr><th>ลำดับ</th><th>งาน</th><th>เหตุผล</th></tr>
+<tr><td>P1.1</td><td>เพิ่ม momentum projection แบบมีขอบเขตใน attachGesture</td><td>ความรู้สึกต่อเนื่องตอนปล่อยนิ้ว ต้นทุนต่ำ</td></tr>
+<tr><td>P1.2</td><td>เพิ่ม snap point ของชีต (ปิด/กลาง/เต็ม) ด้วย detents</td><td>ลดการตัดสินแบบทวิภาค</td></tr>
+<tr><td>P1.3</td><td>ย้ายการปิดชีต/toast ไปผูกกับ transitionend แทน setTimeout</td><td>ตัด stale callback</td></tr>
+<tr><td>P1.4</td><td>ห่อ WAAPI เพื่อ retarget ขณะแอนิเมชันวิ่ง</td><td>แก้การกระโดดเมื่อแตะระหว่างเปิด</td></tr></table>
+<h2>8. Regression Plan</h2>
+<p>เทียบ v28-50 กับ v28-45 ที่ 457/820 ทุกสถานะที่ P0.4-P0.6 ยืนยันแล้ว (หน้าหลัก, ชีตเปิด/ปิด, ฟอร์ม, dropdown, toast, ปฏิทิน, ไดอะล็อก 3 แบบ) เกณฑ์เดิม 0 พิกเซลในสถานะนิ่ง ห้ามผ่อน และเพิ่มการวัดเฟรมระหว่างลากด้วย</p>
+<h2>9. Risk</h2>
+<p>ความเสี่ยงสูงสุดคือการแตะ motion แล้วกระทบความรู้สึกที่ Master กำหนดไว้ใน v28-9 (นุ่ม ช้าลงเล็กน้อย overshoot แล้วเข้าที่ ไม่ใช่สปริงฟิสิกส์) ทุกข้อเสนอจึงต้องรักษาเส้นโค้งเดิมไว้ และความเสี่ยงรองคือ regression ในสถานะที่ยังไม่ได้ทดสอบ (820 บางองค์ประกอบ)</p>
+<h2>Final Decision</h2>
+<p><strong>Audit complete. Architecture proposed. No implementation yet.</strong></p>
+<p>สรุป: สถาปัตยกรรม motion ปัจจุบันดีกว่าที่คาด เพราะมี primitive กลางตัวเดียวใช้ทั้งชีตและ drawer และตัดสินด้วย velocity จริง จุดที่ขาดชัดเจนคือ momentum projection, snap point, elastic และการผูก lifecycle กับ transitionend ไม่มีข้อบกพร่องระดับวิกฤตที่ยืนยันได้ในขอบเขตนี้ ยืนยันว่าไม่มีไฟล์ใดถูกแก้: v28-50 md5 <code>d63411ee406dfb872ac34f6f16965d86</code> และ v28-45 md5 <code>3930428a3a0a9e2aec99875e0e58f824</code> ยังตรงเดิม</p>
