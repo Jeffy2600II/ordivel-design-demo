@@ -1,0 +1,61 @@
+{
+ "candidate": "v28-51",
+ "baseline": "v28-50",
+ "sheet_h": 403,
+ "cap": 202,
+ "projection_K": 160,
+ "matrix": {
+  "fast_down": {
+   "457": [
+    "closed",
+    "closed"
+   ],
+   "820": [
+    "closed",
+    "closed"
+   ]
+  },
+  "slow_down": {
+   "457": [
+    "closed",
+    "closed"
+   ],
+   "820": [
+    "closed",
+    "closed"
+   ]
+  },
+  "reverse": {
+   "457": [
+    "open",
+    "open"
+   ],
+   "820": [
+    "open",
+    "open"
+   ]
+  },
+  "short_fast": {
+   "457": [
+    "closed",
+    "closed"
+   ],
+   "820": [
+    "closed",
+    "closed"
+   ]
+  },
+  "short_slow": {
+   "457": [
+    "open",
+    "open"
+   ],
+   "820": [
+    "open",
+    "open"
+   ]
+  },
+  "drawer": "NOT TESTED"
+ },
+ "files_modified": false
+}
