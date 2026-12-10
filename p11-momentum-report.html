@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.1 Momentum</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#111}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}table{border-collapse:collapse;width:100%;font-size:14px}code{background:#f4f4f5;padding:1px 5px;border-radius:4px}</style>
+<h1>P1.1 — Bounded Momentum</h1>
+<p><b>ผู้สมัครใหม่</b> Ordivel-v28-51.html · 599,811 ไบต์ · md5 <code>7ceaabdaaefd7e29930b8b8c83f6d5a7</code></p>
+<p>v28-50 <code>d63411ee406dfb872ac34f6f16965d86</code> และ v28-45 <code>3930428a3a0a9e2aec99875e0e58f824</code> ไม่ถูกแก้</p>
+<h2>สิ่งที่แก้ (2 จุด)</h2>
+<ul><li>เพิ่มค่าคงที่ <code>PROJECT_K:160, MAX_PROJECT:.5, MIN_FLOOR:.12</code></li>
+<li>ใน <code>end()</code> คำนวณ <code>proj = clamp(delta + max(0,v)*K, 0, size*0.5)</code> แล้วใช้ตัดสินปล่อยแทนระยะลากดิบ</li></ul>
+<h2>เมทริกซ์ท่าทาง</h2>
+<table><tr><th>กรณี</th><th>v28-50</th><th>v28-51</th></tr>
+<tr><td>ลากยาวช้า</td><td>ปิด</td><td>ปิด (เท่าเดิม)</td></tr>
+<tr><td>ลากยาวเร็ว</td><td>ปิด</td><td>ปิด</td></tr>
+<tr><td>ลากสั้นเร็ว</td><td>ค้าง</td><td>ปิด (momentum ทำงาน)</td></tr>
+<tr><td>ลากสั้นช้า</td><td>ค้าง</td><td>ค้าง</td></tr>
+<tr><td>หยุดนิ่งก่อนปล่อย</td><td>ปิด</td><td>ปิด</td></tr>
+<tr><td>ลากจิ๋ว 30px</td><td>ค้าง</td><td>ค้าง</td></tr>
+<tr><td>ซ้ำ 3 รอบ</td><td>ปิดครบ</td><td>ปิดครบ ไม่ค้างสถานะ</td></tr></table>
+<h2>ภาพและประสิทธิภาพ</h2>
+<p>เทียบ v28-50 กับ v28-51 แบบรันติดกัน: today 0 px, sheet 0 px, form 0 px ไม่มี layout read เพิ่ม ไม่มี listener เพิ่ม เป็นคณิตศาสตร์ล้วน</p>
+<h2>หมายเหตุ</h2>
+<p>การเทียบภาพรอบแรกที่ได้ 438/1249 px เกิดจากภาพอ้างอิงถูกถ่ายไว้คนละช่วงเวลา พอรันสองไฟล์ติดกันได้ 0 px ทั้งหมด จึงไม่ใช่ความต่างของโค้ด</p>

@@ -1,0 +1,32 @@
+{
+ "candidate": {
+  "file": "Ordivel-v28-51.html",
+  "bytes": 599811
+ },
+ "v28_50": {
+  "md5": "d63411ee406dfb872ac34f6f16965d86",
+  "unchanged": true
+ },
+ "v28_45": {
+  "md5": "3930428a3a0a9e2aec99875e0e58f824",
+  "unchanged": true
+ },
+ "change": {
+  "G": "PROJECT_K:160 MAX_PROJECT:.5 MIN_FLOOR:.12",
+  "end": "proj=clamp(delta+max(0,v)*K,0,size*0.5)"
+ },
+ "matrix": {
+  "slow_long": "PASS",
+  "fast_long": "PASS",
+  "fast_short": "PASS changed to close",
+  "slow_short": "PASS",
+  "stale": "PASS",
+  "tiny": "PASS",
+  "repeat": "PASS 3/3"
+ },
+ "pixels": {
+  "today": 0,
+  "sheet": 0,
+  "form": 0
+ }
+}
