@@ -1,0 +1,211 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.3.1 Bottom Sheet Interaction Engine — Specification</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#111}
+h1{font-size:26px}h2{font-size:19px;margin-top:32px;border-top:1px solid #e5e5e5;padding-top:16px}
+h3{font-size:16px;margin-top:20px}code{background:#f4f4f6;padding:1px 5px;border-radius:4px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #ddd;padding:7px 9px;text-align:left;vertical-align:top}
+.k{font-size:13px;color:#555}ul{padding-left:22px}</style>
+<h1>P1.3.1 — Bottom Sheet Interaction Engine</h1>
+<p class="k">Specification only. No source files modified. Baseline v28-51 (md5 7ceaabdaaefd7e29930b8b8c83f6d5a7) and candidates v28-56 / v28-58 / v28-59 / v28-60 untouched. Date 2026-12-11.</p>
+
+<h2>1. Architecture overview</h2>
+<p>Three layers, one owner per concern:</p>
+<table>
+<tr><th>Layer</th><th>Owns</th><th>Must not</th></tr>
+<tr><td><b>GeometryEngine</b></td><td>all measurements and detent numbers</td><td>write DOM, read gesture state</td></tr>
+<tr><td><b>SheetController</b></td><td>logical detent state, physical position <code>pos</code>, the single <code>apply(pos)</code> writer, history integration, focus</td><td>interpret raw pointer events</td></tr>
+<tr><td><b>GestureController</b></td><td>pointer capture, delta, velocity, projected destination, handoff decision</td><td>touch <code>transform</code> or overlay directly</td></tr>
+</table>
+<p>Scrolling stays <b>native</b>. The engine never intercepts wheel/touch on content; it only owns a drag handle plus an optional content-edge zone whose eligibility is decided once at pointerdown from live <code>scrollTop</code>.</p>
+<p><b>Why:</b> every failure in P1.2.x traces to more than one writer or to state read at the wrong moment. Removing shared writes removes the class of bug. <b>Rejected:</b> patching the existing <code>attachGesture</code> closure, because its state object mixes gesture phase with position and is consumed by two components with different semantics.</p>
+
+<h2>2. Component responsibility matrix</h2>
+<table>
+<tr><th>Concern</th><th>Owner</th><th>Readers</th></tr>
+<tr><td>Logical detent</td><td>SheetController.state.detent</td><td>CSS via data attribute, tests</td></tr>
+<tr><td>Physical position <code>pos</code> (px)</td><td>SheetController</td><td>overlay, scrim, tests</td></tr>
+<tr><td>Geometry numbers</td><td>GeometryEngine</td><td>SheetController, GestureController</td></tr>
+<tr><td>Gesture delta / velocity</td><td>GestureController</td><td>SheetController on release only</td></tr>
+<tr><td>Scroll position</td><td>browser (native)</td><td>GestureController at pointerdown</td></tr>
+<tr><td>Overlay opacity</td><td>SheetController.apply()</td><td>nothing writes it</td></tr>
+<tr><td>Animation lifecycle</td><td>SheetController</td><td>GestureController reads phase</td></tr>
+</table>
+
+<h2>3. State model — three dimensions, not one machine</h2>
+<h3>A. Detent state</h3>
+<p><code>closed | content-fit | partial | expanded</code>. <code>content-fit</code> is the sizing outcome where the sheet is short enough that a partial stop adds nothing; it is <b>not</b> a mandatory stop.</p>
+<h3>B. Interaction phase</h3>
+<p><code>idle | dragging | snapping</code>. Only <code>dragging</code> and <code>snapping</code> may write <code>pos</code>, and only through <code>apply()</code>.</p>
+<h3>C. Scroll state</h3>
+<p><code>{container, scrollTop, atTop, atBottom}</code> sampled at pointerdown and on <code>scroll</code> (passive). Never sampled inside a move loop (avoids layout reads per frame).</p>
+<p><b>Interaction rules:</b> detent changes only in <code>idle</code> or on snap completion; <code>dragging</code> freezes the detent label at its previous value and updates it once at release; scroll state never changes detent.</p>
+<p><b>Why three dimensions:</b> a single machine would need 4x3x3 states and would recreate the contradictory-state bug. <b>Rejected:</b> one flat state machine.</p>
+
+<h2>4. State-transition diagram</h2>
+<pre>
+closed --open()--> content-fit|partial        (phase idle -> snapping -> idle)
+content-fit|partial --drag up--> dragging --> expanded|partial   (nearest detent by projection)
+expanded --drag down--> dragging --> partial|closed
+partial --drag down--> dragging --> closed
+snapping --pointerdown--> dragging            (interrupt: cancel animation, seed pos from live transform)
+dragging --release--> snapping --> idle
+closed: pos = closedPos, overlay opacity 0, overlay pointer-events none
+</pre>
+<p>Any transition writes exactly one call to <code>apply()</code> per frame at most.</p>
+<h2>5. Geometry formulas and detent resolution</h2>
+<pre>
+vh        = visualViewport?.height ?? innerHeight        // excludes keyboard on modern mobile
+safeTop   = env(safe-area-inset-top) read once per measure
+gap       = 8px (visual breathing room above the sheet)
+availH    = vh - safeTop - gap                          // "available height"
+contentH  = sheet.scrollHeight of the content region     // measured with height:auto
+maxSheetH = min(contentH, availH)                       // long content caps here
+pos = 0 at expanded; increasing pos moves the sheet down
+expandedPos  = 0
+partialPos   = clamp(maxSheetH - availH * partialRatio, 0, maxSheetH)   // visible = availH*ratio
+closedPos    = maxSheetH + 16
+</pre>
+<h3>Detent resolution</h3>
+<ul>
+<li><b>content-fit:</b> when <code>maxSheetH &lt; availH * (partialRatio + fitTolerance)</code> the sheet is compact; the only open detent is <code>content-fit</code> at <code>pos 0</code> and <code>partial</code> is dropped.</li>
+<li><b>Dedup:</b> any two detents within <b>1px</b> collapse to one; the label keeps the higher-priority name (expanded &gt; partial &gt; content-fit).</li>
+<li><b>Long content:</b> <code>maxSheetH = availH</code>; expanded stays expanded after release because the nearest-detent rule compares against absolute positions, never against content length.</li>
+<li><b>Dynamic content:</b> a <code>ResizeObserver</code> on the content region re-measures and re-resolves detents; if the sheet is <code>idle</code>, <code>apply()</code> moves it to the nearest still-valid detent in one frame with transitions disabled; if <code>dragging</code>, the new geometry is stored and used at release; if <code>snapping</code>, the running transition is retargeted once.</li>
+</ul>
+<p><b>Partial policies</b> (configurable, default <code>viewport-ratio 0.5</code>): <code>viewport-ratio</code>, <code>max-visible-px</code>, <code>content-aware</code> (partial = content that fits without scroll, capped by ratio), <code>component-detents</code> (explicit list).</p>
+<p><b>Why:</b> the P1.2.x bug was <code>partial = sheetHeight - vh*0.5</code> with sheetHeight already content-driven, so partial collapsed to 0 for every compact sheet. Separating <code>contentH</code> from <code>availH</code> fixes that by construction.</p>
+
+<h2>6. Gesture lifecycle</h2>
+<pre>
+pointerdown  -> eligibility: target inside .sheet-handle  OR  (scrollTop === 0 AND dy &gt; 0 within edge zone)
+             -> setPointerCapture, record origin (clientY), seed pos0 = current pos (from apply cache)
+pointermove  -> dy = clientY - originY; nextPos = clamp(pos0 + dy, 0, closedPos)
+             -> apply(nextPos) once per rAF; velocity sampled from the same dy series
+pointerup    -> v = staleGate(ema) ; proj = nextPos + v * PROJECT_K (signed)
+             -> pick nearest detent to proj; snapping = true; apply(target); transitionend or 220ms timeout -> idle
+pointercancel-> treat as release with v = 0
+</pre>
+<p><b>One coordinate convention:</b> everything is <i>sheet-space pixels</i> where 0 = expanded and positive = downward. Gesture delta is converted once, at <code>pos0 + dy</code>; no other place mixes relative and absolute values.</p>
+<p><b>Momentum:</b> keep EMA (<code>v = .6v + .4*(dd/dt)</code>), <code>STALE_MS = 80</code>, <code>PROJECT_K = 160</code>, and a cap of <code>0.5 * maxSheetH</code> applied to the <i>projection only</i>, never to the raw position.</p>
+<p><b>Stale callbacks:</b> a monotonically increasing <code>opToken</code> is captured at every phase entry; <code>apply()</code> ignores any call whose token is older than the current one. This is the structural fix for "release snaps back".</p>
+
+<h2>7. Scroll handoff decision model</h2>
+<table>
+<tr><th>Approach</th><th>Reliability</th><th>Complexity</th><th>Verdict</th></tr>
+<tr><td>1. Dedicated drag handle only</td><td>very high — ownership decided at pointerdown, never changes mid-gesture</td><td>low</td><td><b>Recommended</b></td></tr>
+<tr><td>2. Handle + content-edge zone</td><td>high if the zone is only eligible when <code>scrollTop === 0</code> at pointerdown</td><td>medium</td><td><b>Recommended addition</b>, restricted as stated</td></tr>
+<tr><td>3. Fully coordinated</td><td>low on iOS/Android — native scroll cannot be taken over mid-touch</td><td>high</td><td>Rejected</td></tr>
+</table>
+<p><b>Browser arbitration, stated honestly:</b> once the browser has begun a native scroll for a touch sequence, JavaScript cannot take that gesture over; <code>preventDefault()</code> on a passive listener is ignored, and a non-passive listener that calls it kills scrolling for that element. Therefore the engine decides ownership <b>once</b>, at pointerdown, from live <code>scrollTop</code>:</p>
+<ul>
+<li>touch starts on the handle → sheet drag, <code>touch-action:none</code> on the handle only.</li>
+<li>touch starts on content with <code>scrollTop &gt; 0</code> → native scroll, engine ignores it.</li>
+<li>touch starts on content with <code>scrollTop === 0</code> and movement downward → sheet drag for that gesture (the content cannot scroll up anyway, so nothing is stolen).</li>
+<li>touch starts on content and moves upward → native scroll; the sheet is <b>not</b> expanded by content gestures. Expansion requires the handle or the explicit expand control.</li>
+<li>At <code>expanded</code> with <code>pos 0</code>, further upward movement on the handle is clamped; content scrolling handles the rest.</li>
+</ul>
+<p>Interactive elements are excluded by <code>closest('button, a, input, textarea, select, label, [role="button"]')</code> check in the eligibility function.</p>
+<p><b>Why not claim seamless handoff:</b> it is not achievable with native scrolling in one continuous touch; the spec therefore makes ownership explicit and predictable instead of pretending to switch mid-gesture.</p>
+<h2>8. Overlay synchronization model</h2>
+<p>One formula, one writer:</p>
+<pre>
+progress = 1 - (pos / closedPos)                 // 0 closed, 1 fully expanded
+opacity  = clamp(progress, 0, 1) * maxOpacity    // maxOpacity from token, default 1
+overlay.hidden = (pos >= closedPos)
+overlay.style.pointerEvents = progress &gt; 0.02 ? 'auto' : 'none'
+</pre>
+<p>Written only inside <code>apply()</code>. CSS keeps <code>.ev-scrim{opacity:0}</code> as the initial value and nothing else; the rules <code>[data-open="true"]{opacity:1}</code> are removed. During drag the overlay follows the finger because <code>pos</code> changes; during snap it follows the transition because <code>apply()</code> is called with the target and the CSS transition animates opacity with the same easing and duration as the transform.</p>
+<p><b>Why derived from position:</b> a binary open/closed flag cannot express three resting positions and produced the "overlay visible while closed" and "overlay dimmed at partial" defects. <b>Rejected:</b> separate overlay state machine.</p>
+
+<h2>9. Animation lifecycle</h2>
+<p><b>Chosen:</b> CSS transitions for snapping, driven by a single class toggle (<code>.is-snapping</code>) plus inline <code>transform</code> and <code>opacity</code>. Duration and easing come from existing tokens (<code>--dur-sheet-*</code>, <code>--ease-*</code> from v28-9).</p>
+<p><b>Interruption:</b> on <code>pointerdown</code> while <code>snapping</code>, read the computed transform once, write it inline, remove <code>.is-snapping</code>, bump <code>opToken</code>, and continue as a drag from that exact pixel. The stale <code>transitionend</code> is ignored by token check.</p>
+<p><b>WAAPI rejected for now:</b> it solves retargeting elegantly but adds a second animation system next to CSS transitions, and the existing easing tokens would have to be duplicated. It stays a documented upgrade path if retargeting proves necessary.</p>
+<p><b>Reduced motion:</b> when <code>prefers-reduced-motion: reduce</code>, duration tokens collapse to 1ms via the existing media query; snapping becomes instant but positions stay identical.</p>
+
+<h2>10. CSS ownership model</h2>
+<table>
+<tr><th>Property</th><th>Owner</th><th>Rule</th></tr>
+<tr><td><code>transform</code></td><td>JavaScript only</td><td>no CSS selector may set sheet transform, including <code>[data-open]</code></td></tr>
+<tr><td><code>height</code> / <code>max-height</code></td><td>CSS</td><td>one block: <code>height:auto; max-height:var(--sheet-max-h)</code>; <code>--sheet-max-h</code> set by GeometryEngine in px</td></tr>
+<tr><td><code>overflow</code></td><td>CSS</td><td>sheet <code>overflow:hidden</code> once; content region <code>overflow-y:auto; overscroll-behavior:contain</code> once</td></tr>
+<tr><td><code>touch-action</code></td><td>CSS</td><td><code>none</code> on <code>.sheet-handle</code>; <code>pan-y</code> on content region; nothing else</td></tr>
+<tr><td><code>transition</code></td><td>CSS class</td><td>only under <code>.ev-sheet.is-snapping</code></td></tr>
+<tr><td>overlay opacity</td><td>JavaScript only</td><td>no <code>[data-open]</code> opacity rule</td></tr>
+</table>
+<p><b>Consolidation rule:</b> exactly one <code>.ev-sheet</code> block, one <code>.ev-sheet-body</code> block, one <code>.ev-scrim</code> block. Every duplicate declaration found in P1.3.0 is deleted, not overridden. This alone removes the <code>overflow:hidden!important</code> vs <code>overflow:visible!important</code> conflict that currently breaks internal scrolling.</p>
+
+<h2>11. History and lifecycle integration</h2>
+<ul>
+<li>Opening pushes one history entry tagged <code>{sheet:true, token:n}</code>.</li>
+<li>Closing via UI calls <code>history.back()</code> <b>and</b> immediately runs the local close animation; the controller does not wait for <code>popstate</code>.</li>
+<li><code>popstate</code> only informs the controller: if the popped token equals the current sheet token and phase is <code>idle</code>, run close; if the token is stale, ignore.</li>
+<li>Reopening before a close finishes increments the token, so the pending <code>popstate</code> from the old entry cannot close the new sheet.</li>
+<li>If <code>history.back()</code> is not available (file:// direct open), close locally and skip history entirely.</li>
+</ul>
+<p><b>Why:</b> <code>history.back()</code> is asynchronous and unordered relative to animation; treating it as the source of truth is what allows a stale callback to overwrite a newer state.</p>
+
+<h2>12. Accessibility</h2>
+<ul>
+<li><code>role="dialog" aria-modal="true"</code> plus <code>aria-labelledby</code> on the title; the sheet is <code>inert</code> while closed.</li>
+<li>Escape closes the top layer only; a visible close button always exists so dragging is never the only way out.</li>
+<li>Focus moves to the first focusable element on open and returns to the opener on close; a focus trap covers Tab/Shift+Tab.</li>
+<li>Reduced motion honoured through the existing media query; scroll remains native so screen readers keep standard behaviour.</li>
+<li>Handle has <code>role="slider"</code> semantics with <code>aria-valuetext</code> of the current detent and keyboard up/down to change detent.</li>
+</ul>
+<h2>13. Failure and recovery scenarios</h2>
+<table>
+<tr><th>Scenario</th><th>Behaviour</th></tr>
+<tr><td>Release during an active snap</td><td>token bump; new gesture seeds from computed transform; old transitionend ignored</td></tr>
+<tr><td>Content resizes while dragging</td><td>geometry cached, applied at release; no jump mid-drag</td></tr>
+<tr><td>Viewport resize / keyboard</td><td><code>visualViewport.resize</code> re-measures; if idle, one-frame reposition with transitions off; if snapping, retarget once</td></tr>
+<tr><td>Detent becomes invalid</td><td>resolver drops it and picks nearest valid; label updated in the same call</td></tr>
+<tr><td>Stale popstate</td><td>ignored by token mismatch</td></tr>
+<tr><td>Rapid open/close x5</td><td>each transition owns a token; only the newest writes position</td></tr>
+<tr><td>Pointer cancelled (OS gesture)</td><td>treated as release with v=0; snaps to nearest detent</td></tr>
+</table>
+
+<h2>14. Implementation sequence (dependency aware)</h2>
+<table>
+<tr><th>#</th><th>Phase</th><th>Depends on</th><th>Independently testable</th></tr>
+<tr><td>1</td><td>CSS consolidation (one block per component, remove <code>[data-open]</code> transform/opacity rules)</td><td>—</td><td>yes — pixel regression vs v28-51</td></tr>
+<tr><td>2</td><td>GeometryEngine (measure, detents, dedup)</td><td>1</td><td>yes — unit-style assertions in console</td></tr>
+<tr><td>3</td><td>SheetController (state, <code>apply()</code>, tokens)</td><td>2</td><td>yes — programmatic pos sweeps</td></tr>
+<tr><td>4</td><td>GestureController (handle, capture, projection)</td><td>3</td><td>yes — drag matrix</td></tr>
+<tr><td>5</td><td>Scroll Coordinator (eligibility, handoff)</td><td>4</td><td>partly — needs real touch</td></tr>
+<tr><td>6</td><td>Overlay sync (derived from pos)</td><td>3</td><td>yes — opacity sampling</td></tr>
+<tr><td>7</td><td>Animation lifecycle (snap, interrupt)</td><td>3,4</td><td>yes — interrupt tests</td></tr>
+<tr><td>8</td><td>History integration</td><td>3</td><td>yes — rapid open/close</td></tr>
+<tr><td>9</td><td>Accessibility</td><td>3,7</td><td>yes — keyboard pass</td></tr>
+<tr><td>10</td><td>Integration + regression (Drawer, dialogs, toast, all pages)</td><td>all</td><td>integration only</td></tr>
+</table>
+<p>Each phase ships as a separate candidate file; no phase is promoted without the previous phase's evidence.</p>
+
+<h2>15. Test and acceptance matrix</h2>
+<table>
+<tr><th>#</th><th>Case</th><th>Pass condition</th></tr>
+<tr><td>1</td><td>Compact content</td><td>opens at content-fit; no empty area; partial dropped</td></tr>
+<tr><td>2</td><td>Medium content</td><td>opens at partial; expanded reachable by handle drag</td></tr>
+<tr><td>3</td><td>Long content</td><td>expanded reaches availH; content scrolls; stays expanded after release</td></tr>
+<tr><td>4</td><td>Detent dedup</td><td>no two detents within 1px; labels consistent with position</td></tr>
+<tr><td>5</td><td>Up / down drag</td><td>follows finger 1:1; release lands on nearest detent</td></tr>
+<tr><td>6</td><td>Direction reversal</td><td>destination follows final position and signed velocity</td></tr>
+<tr><td>7</td><td>Interrupted snap</td><td>no jump; drag continues from live pixel</td></tr>
+<tr><td>8</td><td>Rapid open/close x5</td><td>no stale state; final detent matches last input</td></tr>
+<tr><td>9</td><td>Internal scrolling</td><td>native scroll works from any scrollTop; controls stay usable</td></tr>
+<tr><td>10</td><td>Scroll → drag handoff</td><td>only at scrollTop 0, decided at pointerdown, no jump</td></tr>
+<tr><td>11</td><td>Overlay sync</td><td>opacity = 1 - pos/closedPos at every sample; hidden when closed</td></tr>
+<tr><td>12</td><td>Viewport resize / keyboard</td><td>re-measure without visual jump</td></tr>
+<tr><td>13</td><td>Drawer regression</td><td>edge open, drag close, reverse, 3 cycles unchanged</td></tr>
+<tr><td>14</td><td>Dialogs / toast / dropdown</td><td>0px vs v28-51 on the states already certified in P0.5–P0.6</td></tr>
+<tr><td>15</td><td>Reduced motion</td><td>instant snap, identical final positions</td></tr>
+</table>
+<p class="k">Automated coverage: Chromium 457 and 820 with mouse simulation. Physical touch, iOS Safari and Android Chrome remain untested by this agent and must be validated by the owner on a real device before any promotion.</p>
+
+<h2>16. Verified limitations vs design recommendations</h2>
+<p><b>Verified from source (P1.3.0):</b> contradictory overflow/height/touch-action/transition declarations; <code>partial</code> derived from content height; <code>blocked</code> computed once at gesture start; four transform writers; binary overlay rule; <code>data-detent</code> contradicting physical position.</p>
+<p><b>Design recommendations (not yet validated in a browser):</b> handle-only drag eligibility, token-based invalidation, <code>visualViewport</code> measurement, ResizeObserver retargeting, <code>role="slider"</code> handle semantics.</p>
+<p><b>Unresolved risks:</b> iOS Safari rubber-band at content top may steal the downward gesture before the engine sees it; <code>visualViewport</code> behaviour during keyboard animation differs across browsers; a 220ms timeout fallback for <code>transitionend</code> may fire early on very slow devices.</p>
+
+<h2>17. Browser compatibility notes</h2>
+<p>Pointer Events with <code>setPointerCapture</code> are supported in all target browsers. <code>touch-action</code> is honoured on iOS Safari 13+ and Android Chrome. <code>overscroll-behavior</code> is not supported on older iOS Safari (before 16), so the engine must not rely on it alone; the eligibility rule at pointerdown is the primary protection. <code>ResizeObserver</code> and <code>visualViewport</code> are available in current Chrome, Firefox and Safari; both require a fallback to <code>window.innerHeight</code> and a <code>resize</code> listener.</p>
+<p class="k">Specification ends. No implementation performed. Awaiting independent review.</p>
