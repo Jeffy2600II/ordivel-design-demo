@@ -1,0 +1,30 @@
+{
+ "candidate": "v28-51",
+ "reference": "v28-50",
+ "drawer_w": 330,
+ "threshold_px": 115,
+ "trigger": "edge swipe from left edge on AI page",
+ "results": {
+  "457": {
+   "opened": "true",
+   "fast_close": "closed",
+   "slow_close": "closed",
+   "short_fast": "closed",
+   "short_slow": "open",
+   "reverse": "open",
+   "cycles": 3
+  },
+  "820": {
+   "opened": "true",
+   "fast_close": "closed",
+   "slow_close": "closed",
+   "short_fast": "closed",
+   "short_slow": "open",
+   "reverse": "open",
+   "cycles": 3
+  }
+ },
+ "identical": true,
+ "mouse_simulation": true,
+ "files_modified": false
+}
