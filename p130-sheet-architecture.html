@@ -1,0 +1,33 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.3.0 Bottom Sheet Architecture Audit</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:880px;margin:40px auto;padding:0 20px;color:#111}h2{margin-top:30px;border-top:1px solid #e5e5e5;padding-top:16px}code{background:#f4f4f5;padding:1px 5px;font-size:13px}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top}.v{color:#0a7d32;font-weight:600}.h{color:#a35f00;font-weight:600}</style>
+<h1>P1.3.0 — Bottom Sheet Architecture Investigation</h1>
+<p>ตรวจเฉพาะ <code>Ordivel-v28-60.html</code> เทียบ <code>v28-51</code> ไม่มีการแก้ไฟล์ ไม่สร้างผู้สมัครใหม่</p>
+<h2>A. เรขาคณิต</h2>
+<p><code>sheetGeom()</code>: <code>vh = visualViewport.height || innerHeight</code>, <code>h = sheet.offsetHeight</code>, <code>partial = clamp(h - vh*0.5, 0, h)</code></p>
+<p><span class="v">VERIFIED</span> CSS กำหนด <code>height:auto!important; max-height:92dvh!important</code> ดังนั้น h คือความสูงเนื้อหา ไม่ใช่ความสูงจอ ค่า partial จึงเป็นผลต่าง ไม่ใช่ระดับความสูงอิสระ เมื่อเนื้อหา 403px และ vh 980/1180 จะได้ partial = 0 เท่ากับ expanded</p>
+<p><span class="v">VERIFIED</span> ไม่มี ResizeObserver และไม่มี listener ของ visualViewport ตำแหน่งเปิดคำนวณครั้งเดียวตอน <code>pushLayer</code> ถ้าเนื้อหาเปลี่ยนระหว่างเปิด ค่าจะค้างจนกว่าจะมี gesture ใหม่</p>
+<p><span class="h">HYPOTHESIS</span> สูตรไม่หัก safe-area จึงอาจถูก home indicator ทับ ยังไม่ได้ทดสอบบนอุปกรณ์จริง</p>
+<p>ค่าคงที่ที่ฝังอยู่: <code>vh*0.5</code>, <code>92dvh</code> (3 จุด), <code>90dvh</code>, <code>--sheet-max-h</code></p>
+<h2>B. วัฏจักร gesture</h2>
+<p>สถานะเดียว <code>st{track,on,a0,c0,last,lastT,v,delta,blocked}</code> · เริ่มที่ <code>begin()</code> เก็บ a0/c0 และ <code>blocked = gScrolledAway(...)</code> · <code>move()</code> ใช้ SLOP 8, EMA <code>v=.6v+.4(Δd/Δt)</code>, delta เป็น signed เฉพาะเมื่อมี detents · <code>end()</code> ตัด v เป็น 0 ถ้าเงียบเกิน STALE_MS 80 แล้ว <code>proj = clamp(delta + v*160, 0, sz)</code> เลือก detent จาก <code>origin + proj</code></p>
+<p><span class="v">VERIFIED</span> หน่วยไม่ตรงกัน: <code>delta</code> เป็นระยะจากจุดเริ่มลาก แต่ detents เป็นตำแหน่งสัมบูรณ์ (0, partial, h) ต้องอาศัย <code>sheetOrigin</code> ชดเชย ซึ่งเป็นสาเหตุที่ v28-58 ย้อนทิศแล้วไปผิด detent</p>
+<p><span class="v">VERIFIED</span> มีสี่ที่เขียน transform ของชีต: <code>sheetSet()</code>, <code>onMove</code>, <code>popLayer()</code> ที่ล้างเป็นค่าว่าง และ CSS <code>.ev-sheet[data-open="true"]{transform:...}</code></p>
+<h2>C. การเลื่อนภายใน (ต้นเหตุหลักที่ฟิลด์รายงาน)</h2>
+<p><span class="v">VERIFIED</span> ตัวเลื่อนคือ <code>.ev-sheet &gt; .ev-sheet-body</code> ที่มี <code>overflow-y:auto!important; min-height:0!important; overscroll-behavior:contain</code></p>
+<p><span class="v">VERIFIED</span> CSS ขัดกันเอง: <code>.ev-sheet{overflow:hidden!important}</code> กับ <code>.ev-sheet{overflow:visible!important}</code> และ <code>.ev-sheet-body{overflow:hidden}</code> กับ <code>overflow-y:auto!important</code> ผลขึ้นกับลำดับในไฟล์เท่านั้น</p>
+<p><span class="v">VERIFIED</span> <code>.ev-sheet h2{touch-action:none}</code> และ handle คือ <code>.ev-grab,h2</code> จึงเลื่อนจากหัวชีตไม่ได้</p>
+<p><span class="v">VERIFIED</span> <code>blocked</code> ถูกคำนวณครั้งเดียวใน <code>begin()</code> ไม่คำนวณใหม่ระหว่างลาก แม้ผู้ใช้เลื่อนเนื้อหาถึงขอบบนแล้วก็ตาม จึงไม่มีการส่งต่อจาก scroll ไป drag กลางท่า</p>
+<h2>D. สถานะ</h2>
+<p>data-open 23 จุด · data-drag 9 · data-detent 2 · data-resize 3 · ตัวแปร sheetOrigin, SHEET, sheetMode, LAYERS</p>
+<p><span class="v">VERIFIED</span> เกิดสถานะขัดกันจริง: <code>data-detent="partial"</code> ขณะตำแหน่งเป็น expanded (partial=0) เห็นได้ในผลทดสอบ v28-60</p>
+<p><span class="h">HYPOTHESIS</span> <code>closeTop()</code> เรียก <code>history.back()</code> แล้วปิดจริงใน popstate ซึ่งเป็น asynchronous ถ้าเริ่มท่าทีใหม่ก่อน callback ทำงาน <code>popLayer</code> อาจล้าง transform ทับสถานะใหม่</p>
+<h2>E. Overlay และอนิเมชัน</h2>
+<p><span class="v">VERIFIED</span> โมเดลไบนารี: <code>.ev-scrim[data-open="true"]{opacity:1}</code> ขณะที่ <code>sheetSet()</code> เขียน opacity ตามตำแหน่งเป็น inline จึงมีสองผู้เขียนค่าเดียวกัน</p>
+<p><span class="v">VERIFIED</span> กฎ transition ของ .ev-sheet และ .ev-scrim ซ้ำกัน 4-5 บล็อกด้วย duration/easing ต่างกัน ตัวที่ชนะขึ้นกับลำดับไฟล์</p>
+<h2>ต้นเหตุเรียงตามความรุนแรง</h2>
+<table><tr><th>#</th><th>ต้นเหตุ</th><th>ระดับ</th></tr><tr><td>1</td><td>CSS ทับซ้อนหลายบล็อก (overflow/height/touch-action/transition)</td><td>Critical</td></tr><tr><td>2</td><td>เรขาคณิตคิดครั้งเดียว ผูกกับความสูงเนื้อหา</td><td>Critical</td></tr><tr><td>3</td><td>blocked คำนวณครั้งเดียว ไม่มี handoff กลางท่า</td><td>High</td></tr><tr><td>4</td><td>หลายแหล่งความจริงของตำแหน่ง</td><td>High</td></tr><tr><td>5</td><td>Overlay สองโมเดลชนกัน</td><td>Medium</td></tr><tr><td>6</td><td>ปิดผ่าน history.back แบบ async</td><td>Medium</td></tr></table>
+<h2>สถาปัตยกรรมที่เสนอ</h2>
+<p>ตัวควบคุมเดียว <code>SheetController</code> ถือ <code>pos</code> หน่วย px เป็นความจริงเดียว มี state machine ชัด (<code>closed|opening|partial|expanded|dragging|snapping|closing</code>) คำนวณ detent จาก <code>min(h, vh*ratio)</code> และตัดค่าซ้ำทิ้ง มี ResizeObserver + visualViewport listener คำนวณ handoff ใหม่ทุกเฟรมจาก <code>scrollTop</code> จริง ใช้ handle เฉพาะที่มี touch-action:none ส่วนเนื้อหาใช้ native scroll ล้วน ไม่ผูก listener และให้ overlay อ่านจาก <code>pos</code> ผู้เขียนคนเดียว</p>
+<h2>ลำดับที่แนะนำ</h2>
+<p>1) รวมกฎ CSS ของชีตให้เหลือชุดเดียว 2) แยก geometry module 3) แทนที่ตัวแปรสถานะด้วย state machine 4) ย้าย handoff ไปคิดทุกเฟรม 5) ผูก overlay กับ pos 6) ปิดชีตแบบ synchronous แล้วค่อย sync history</p>
+<p>ยังไม่ได้ทดสอบบนอุปกรณ์จริงทุกข้อ ข้อที่เป็น HYPOTHESIS ต้องตรวจก่อน implement</p>
