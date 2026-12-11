@@ -1,0 +1,20 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.2 Snap Points</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px}code{background:#f4f4f5;padding:1px 5px;border-radius:4px}</style>
+<h1>P1.2 — Configurable Snap Points</h1>
+<p>ผู้สมัคร <code>Ordivel-v28-53.html</code> · ฐานที่อนุมัติ <code>Ordivel-v28-51.html</code> · ไม่มีการแก้ไฟล์เดิม</p>
+<h2>สิ่งที่ทำ</h2>
+<p>เพิ่ม engine เลือก detent ใน <code>attachGesture</code> แบบกำหนดค่าได้ด้วย <code>cfg.detents</code> (ค่าปกติ 0..1 คูณความสูงจริงขององค์ประกอบ ไม่ใช่พิกเซลตายตัว) ใช้ <code>proj</code> จาก P1.1 เป็นตัวเลือกจุดใกล้สุด แล้วเรียก <code>cfg.onSnap(index, px, pts, proj)</code> ถ้าไม่ได้ตั้ง detents จะเดินเส้นทาง <code>onEnd</code> เดิมทั้งหมด</p>
+<h2>ผลทดลองที่ล้มเหลว (เก็บไว้เป็นหลักฐาน)</h2>
+<p>v28-52 ที่ผูก <code>detents:[0,1]</code> เข้ากับชีตโดยตรง ทำให้ชีตไม่ปิดเลยทุกกรณี (10/10 ค้างเปิด) เพราะเส้นทาง onSnap ไปแทน onEnd เดิม จึงไม่นำมาเป็นผู้สมัคร และเลือกเดินทางที่คงพฤติกรรมเดิม</p>
+<h2>เมทริกซ์ผลทดสอบ v28-53 เทียบ v28-51</h2>
+<table><tr><th>กรณี</th><th>457</th><th>820</th></tr>
+<tr><td>ลากลง 320px เร็ว</td><td>ตรงกัน ปิด</td><td>ตรงกัน ปิด</td></tr>
+<tr><td>ลากลง 320px ช้า</td><td>ตรงกัน ปิด</td><td>ตรงกัน ปิด</td></tr>
+<tr><td>ลากสั้น 70px เร็ว</td><td>ตรงกัน ปิด</td><td>ตรงกัน ปิด</td></tr>
+<tr><td>ลากสั้น 70px ช้า</td><td>ตรงกัน ค้าง</td><td>ตรงกัน ค้าง</td></tr>
+<tr><td>ลากลงแล้วย้อนขึ้น</td><td>ตรงกัน ค้าง</td><td>ตรงกัน ค้าง</td></tr>
+<tr><td>Drawer edge + ลากปิด + ย้อนกลับ + วน 3 รอบ</td><td>ตรงกันทุกกรณี</td><td>ตรงกันทุกกรณี</td></tr></table>
+<h2>สถานะ detent</h2>
+<p>Closed และ Expanded ทำงานตามเดิม · Partial พร้อมใช้เชิงโครงสร้างแต่ยังไม่เปิด เพราะชีตมีสถานะ CSS สองจุดเท่านั้น การเปิด detent กลางจะเปลี่ยนจุดพักของชีตซึ่งเป็นการตัดสินใจด้าน UX ต้องให้ Master อนุมัติก่อน</p>
+<h2>ข้อจำกัด</h2>
+<p>การเทียบภาพพิกเซลในรอบนี้เทียบกับภาพที่จับไว้ต่างช่วงเวลา จึงได้ 521/516/1476 พิกเซล ซึ่งเป็นอาการเดิมที่พิสูจน์แล้วใน P1.1 ว่าเป็นอาร์ติแฟกต์ของการจับภาพคนละรอบ ไม่ใช่สไตล์ต่าง · โค้ดที่เปลี่ยนไม่มี CSS/DOM · ยังไม่ได้ทดสอบสัมผัสจริงบนมือถือ</p>
