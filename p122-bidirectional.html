@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.2.2 Bidirectional Sheet</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px}code{background:#f4f4f5;padding:1px 5px;border-radius:4px}</style>
+<h1>P1.2.2 — Bidirectional Bottom Sheet Gesture</h1>
+<p>ผู้สมัคร <code>Ordivel-v28-58.html</code> · ฐานที่อนุมัติ <code>Ordivel-v28-51.html</code> · v28-51, v28-56, v28-45 ไม่ถูกแก้</p>
+<h2>สิ่งที่เปลี่ยน</h2>
+<p>เปิด tracking สองทิศเฉพาะเมื่อ gesture มี <code>detents</code> (ชีต) โดย gesture อื่นและ drawer ยังใช้เงื่อนไข <code>d&gt;0</code> เดิม เพิ่ม signed delta และ signed velocity เฉพาะเส้นทาง detent ยังคง EMA และ STALE_MS เดิม เพิ่ม <code>origin</code> ให้ detent คิดจากตำแหน่งจริงของชีต และ clamp การลากขึ้นไม่ให้ทะลุขอบบน</p>
+<h2>ผลทดสอบ 457 และ 820</h2>
+<table><tr><th>กรณี</th><th>ผล</th></tr>
+<tr><td>เปิด → Partial</td><td>PASS</td></tr>
+<tr><td>Partial → ลากขึ้น → Expanded</td><td>PASS</td></tr>
+<tr><td>Expanded → ลากลงช้า → Partial</td><td>PASS</td></tr>
+<tr><td>ลากขึ้นเร็ว</td><td>PASS (Expanded)</td></tr>
+<tr><td>ลากลงช้า</td><td>PASS (Partial)</td></tr>
+<tr><td>ลากลงแรง → ปิด</td><td>PASS</td></tr>
+<tr><td>ย้อนทิศก่อนปล่อย</td><td>FAIL ได้ Expanded แทน Partial</td></tr>
+<tr><td>Internal scroll / handoff</td><td>NOT TESTED</td></tr>
+<tr><td>Drawer regression</td><td>NOT TESTED รอบนี้ (ไม่มี detents จึงไม่เข้าเส้นทางใหม่)</td></tr></table>
+<h2>ข้อบกพร่องที่พบ</h2>
+<p>กรณีย้อนทิศ ค่า origin ถูกอ่านหลัง onMove เขียน transform แล้ว จึงได้ 0 แทนตำแหน่งตั้งต้น ผมพยายามแก้ใน v28-59 ด้วยการจับ origin ตอน onStart แต่ผลกลับแย่ลง (ลากขึ้นไม่ขยายและชีตปิดค้าง) จึงไม่ส่ง v28-59 และรายงาน v28-58 พร้อมข้อบกพร่องนี้ตามจริง</p>
+<h2>ข้อจำกัด</h2>
+<p>ทดสอบด้วยเมาส์จำลองบน Chromium ไม่ใช่สัมผัสจริง และยังไม่ได้ทดสอบ scroll coordination ตามสเปกข้อ 4</p>
