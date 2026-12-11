@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.2.1 Three-State Sheet</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px}code{background:#f4f4f5;padding:1px 5px;border-radius:4px}</style>
+<h1>P1.2.1 — Adaptive Three-State Bottom Sheet</h1>
+<p>ผู้สมัคร <code>Ordivel-v28-56.html</code> · ฐานที่อนุมัติ <code>Ordivel-v28-51.html</code> · v28-45 และ v28-51 ไม่ถูกแก้</p>
+<h2>สิ่งที่ทำได้จริง</h2>
+<p>ชีตเปิดมาที่ Partial 50% ได้แล้ว วัดได้ <code>translateY(202px)</code> จากความสูงชีต 403px ที่ทั้ง 457 และ 820 และปัดลงจาก Partial แล้วปิดได้ถูกต้อง</p>
+<h2>สิ่งที่ยังทำไม่ได้ และเหตุผลจากโค้ด</h2>
+<p>Partial → Expanded ยังใช้ไม่ได้ เพราะ <code>attachGesture</code> เปิด tracking เฉพาะเมื่อ <code>d&gt;0</code> (ทิศปัดลงเพื่อปิด) การปัดขึ้นจึงถูกยกเลิกการติดตามตั้งแต่ต้น ไม่ใช่บั๊กที่เกิดจาก detent แต่เป็นข้อจำกัดของ gesture เดิม การเปิดให้ติดตามทิศลบต้องแก้เงื่อนไขทิศทางซึ่งอยู่นอกขอบเขต "รักษาพฤติกรรมเดิม" และต้องให้ Master ตัดสิน</p>
+<h2>สิ่งที่แก้ไประหว่างทาง</h2>
+<p>เพดาน momentum 50% เดิมทำให้ค่า proj ไม่มีทางไปถึง detent ปิด ผมจึงปล่อยเพดานเป็นความสูงเต็มเมื่อมีการตั้ง detents และปิด content-fit เป็นค่าเริ่มต้นตามสเปกข้อ 7</p>
+<h2>เมทริกซ์</h2>
+<table><tr><th>กรณี</th><th>ผล</th></tr>
+<tr><td>เปิด → Partial 50%</td><td>PASS (457, 820)</td></tr>
+<tr><td>Partial → ปัดลง → Closed</td><td>PASS</td></tr>
+<tr><td>Partial → ปัดขึ้น → Expanded</td><td>FAIL (gesture ไม่ติดตามทิศขึ้น)</td></tr>
+<tr><td>Expanded → Partial</td><td>NOT TESTED (ไปไม่ถึง Expanded)</td></tr>
+<tr><td>Internal scroll / scroll handoff</td><td>NOT TESTED</td></tr>
+<tr><td>Dynamic content / resize</td><td>NOT TESTED</td></tr>
+<tr><td>Drawer regression</td><td>NOT TESTED รอบนี้ (โค้ด drawer ไม่ถูกแก้)</td></tr></table>
+<h2>ข้อสรุป</h2>
+<p>ยังไม่พร้อมอนุมัติ ต้องตัดสินก่อนว่าจะเปิดให้ gesture ติดตามทิศขึ้นได้หรือไม่ ถ้าอนุมัติ ผมจะแก้เงื่อนไขทิศทางให้รองรับสองทิศพร้อมทดสอบ scroll handoff ต่อ</p>
