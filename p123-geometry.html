@@ -1,0 +1,11 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.2.3 Geometry</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px 8px}code{background:#f4f4f5;padding:1px 5px}</style>
+<h1>P1.2.3 — Geometry, Overlay & Motion Correction</h1>
+<p>ผู้สมัคร <code>Ordivel-v28-60.html</code> สร้างจาก baseline <code>v28-51</code> · v28-51, v28-58, v28-56, v28-59 ไม่ถูกแก้</p>
+<h2>ต้นเหตุ 4 ข้อ</h2>
+<p>1) partial คิดจาก <code>sheet.offsetHeight</code> (ความสูงเนื้อหา 403px) ไม่ใช่ viewport → แก้เป็น <code>max(0, h - vh*0.5)</code> ใช้ <code>visualViewport</code> ถ้ามี<br>2) <code>sheetOrigin</code> ถูกอ่านใน <code>end()</code> หลัง onMove เขียน transform แล้ว → ย้ายไปจับที่ <code>onStart</code><br>3) scrim ใช้ <code>1-r</code> ซึ่งเป็นสัดส่วนการลาก ไม่ใช่ตำแหน่งจริง → เปลี่ยนเป็น <code>1 - abs/h</code> จากตำแหน่งจริง<br>4) ตอนปล่อยไม่คืน <code>scrim.style.transition</code> ทุกเส้นทาง → คืนใน onSnap/onEnd</p>
+<h2>ผลทดสอบ 457 และ 820</h2>
+<table><tr><th>กรณี</th><th>ผล</th></tr><tr><td>เปิด → detent partial</td><td>PASS (top 576 ที่ 457, 776 ที่ 820)</td></tr><tr><td>partial → ลากขึ้น → expanded</td><td>PASS</td></tr><tr><td>ลากขึ้นเร็ว</td><td>PASS</td></tr><tr><td>ลากลงช้า / ปัดลงแรง</td><td>PASS คงอยู่ที่ expanded</td></tr><tr><td>ปัดลงแรง → ปิด</td><td>PASS</td></tr><tr><td>ย้อนทิศก่อนปล่อย</td><td>PASS ไม่ปิดผิด</td></tr><tr><td>internal scroll / handoff</td><td>NOT TESTED</td></tr><tr><td>Drawer regression</td><td>NOT TESTED รอบนี้</td></tr></table>
+<h2>ข้อจำกัดที่พบ</h2>
+<p>เนื้อหาชีตสูง 403px น้อยกว่าครึ่งของ viewport (490 และ 590) ดังนั้น partial คำนวณได้ 0 เท่ากับ expanded ตามกฎ content-fitting ทำให้ยังไม่เห็นภาพ partial จริงในเดโมนี้ และป้าย <code>data-detent</code> ยังขึ้นว่า partial แม้ตำแหน่งจะเป็น 0 (กระทบเฉพาะ attribute ไม่กระทบภาพ)</p>
+<p>ทดสอบด้วยเมาส์จำลองบน Chromium ไม่ใช่สัมผัสจริง</p>
