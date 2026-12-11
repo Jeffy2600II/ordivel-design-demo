@@ -1,0 +1,195 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.3.1.2 Spec v3</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:920px;margin:40px auto;padding:0 22px;color:#111}h1{font-size:24px}h2{font-size:18px;margin-top:30px;border-top:1px solid #e5e5e5;padding-top:14px}pre{background:#f6f7f9;padding:12px;border-radius:10px;overflow:auto;font-size:13.5px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #e2e2e2;padding:6px 8px;text-align:left;vertical-align:top}.k{font-size:12px;letter-spacing:.06em;color:#666}</style>
+<h1>P1.3.1.2 Bottom Sheet Specification v3</h1>
+<p class="k">SUPERSEDES v2 · DOCUMENTATION ONLY · NO SOURCE CHANGED</p>
+<p>Three layers and the handle-only gesture model are preserved. This revision fixes units, history protocol, viewport coordinates, long content rules and the safe-area probe.</p>
+
+<h2>1. Change log</h2>
+<table><tr><th>ID</th><th>Section</th><th>Correction</th></tr>
+<tr><td>C1</td><td>5</td><td>Content bands rewritten in px only. <code>partialRatio + fitSlackPx</code> was dimensionally invalid.</td></tr>
+<tr><td>C2</td><td>5</td><td><code>minPartialPx</code> now has a defined role as the floor of <code>partialPx</code>.</td></tr>
+<tr><td>C3</td><td>5</td><td>Equality boundaries fixed with half-open intervals so no height is unassigned.</td></tr>
+<tr><td>C4</td><td>9</td><td>History protocol no longer reads the popped entry from <code>event.state</code>. It uses a local open stack plus destination state.</td></tr>
+<tr><td>C5</td><td>9</td><td>Abandon fallback cannot close a newer instance: tokens are checked against the live stack, not against time alone.</td></tr>
+<tr><td>C6</td><td>6</td><td>Layout viewport and visual viewport separated. <code>offsetTop</code> moves the origin only, never <code>availH</code>.</td></tr>
+<tr><td>C7</td><td>5.4</td><td>Long content opening, expansion, persistence and resize behaviour stated explicitly.</td></tr>
+<tr><td>C8</td><td>6.4</td><td>Safe-area probe specified: fixed, zero size, not display none, with fallback.</td></tr>
+<tr><td>C9</td><td>12</td><td>Acceptance test 3 rewritten to match C7.</td></tr>
+</table>
+
+<h2>2. Units and symbols</h2>
+<pre>
+layoutW, layoutH   px   window.innerWidth, window.innerHeight (layout viewport)
+vvW, vvH           px   visualViewport.width, .height (may shrink when keyboard opens)
+vvTop, vvLeft      px   visualViewport.offsetTop, .offsetLeft (origin shift)
+safeTop, safeBottom px  measured from probe (section 6.4)
+gap                px   breathing space under the sheet, default 0
+availH             px   vvH - safeTop - gap           (a HEIGHT, no origin terms)
+bottomInset        px   max(0, layoutH - (vvTop + vvH)) (how far the visible bottom sits above layout bottom)
+sheetH             px   rendered sheet height
+Hc                 px   natural content height (scrollHeight of the content container)
+partialPx          px   resolved partial visible height
+expandedPos        px   0
+closedPos          px   sheetH + 8
+pos                px   current translateY, 0 expanded, positive downward
+partialRatio        1   dimensionless ratio, default 0.5
+minPartialPx       px   default 120
+fitSlackPx         px   default 8
+</pre>
+<p>Rule: a formula may only add or compare quantities of the same unit. <code>partialRatio</code> multiplies a px value and never appears in a sum with px terms.</p>
+<h2>3. Geometry resolution (all px)</h2>
+<pre>
+availH     = max(0, vvH - safeTop - gap)
+partialRaw = availH * partialRatio
+partialPx  = min(availH, max(minPartialPx, partialRaw))      // minPartialPx is the floor
+expandedPx = 0
+closedPx   = sheetH + 8
+visibleAtPartial = min(sheetH, availH - partialPx)           // never negative
+</pre>
+<p>If <code>availH &lt; minPartialPx</code> the floor is itself clamped by <code>availH</code>, so <code>partialPx == availH</code>. That makes partial equal expanded and the dedup rule removes partial, leaving a two-state sheet. This is the documented behaviour on very short viewports, not an error.</p>
+
+<h2>4. Content bands (mutually exclusive, half-open)</h2>
+<pre>
+B1 Compact      Hc &lt;= partialPx
+B2 Marginal     partialPx &lt;  Hc &lt;= partialPx + fitSlackPx
+B3 Medium       partialPx + fitSlackPx &lt; Hc &lt;= availH
+B4 Long         Hc &gt; availH
+</pre>
+<table><tr><th>Band</th><th>Initial open</th><th>Expanded target</th><th>Internal scroll</th><th>sizingOutcome</th></tr>
+<tr><td>B1</td><td>Hc (content fit)</td><td>Hc</td><td>none needed</td><td>fit</td></tr>
+<tr><td>B2</td><td>partialPx</td><td>min(Hc, availH)</td><td>yes, at most 8px at open</td><td>partial</td></tr>
+<tr><td>B3</td><td>partialPx</td><td>min(Hc, availH)</td><td>yes</td><td>partial</td></tr>
+<tr><td>B4</td><td>partialPx</td><td>availH</td><td>yes</td><td>partial</td></tr>
+</table>
+<p>Equality cases are assigned exactly once: <code>Hc == partialPx</code> is B1, <code>Hc == partialPx + 8</code> is B2, <code>Hc == availH</code> is B3. Because B2 and B3 never auto-expand, requirement 5 holds by construction rather than by a special case.</p>
+<p>In B1 the sheet opens at its content height, so there is no empty area, and partial is removed by dedup because it would sit above the expanded position.</p>
+
+<h2>5. Detent set resolution and dedup</h2>
+<pre>
+candidates = [expandedPx, partialPx, closedPx]
+sort ascending, then drop any candidate within 1px of the previous kept value
+labels resolve from pos after the snap completes:
+  pos &lt;= 1                       -> expanded
+  |pos - partialPx| &lt;= 1         -> partial
+  pos &gt;= closedPx - 1            -> closed
+otherwise                          -> label of the nearest kept detent
+</pre>
+<p>This removes the v2 contradiction where <code>content-fit</code> and <code>expanded</code> collided at pos 0. <code>content-fit</code> is no longer a detent label at all. It is reported as <code>sizingOutcome = fit</code> alongside <code>detent = expanded</code>, and both may be true at once without conflict.</p>
+
+<h2>6. Viewport coordinate model</h2>
+<pre>
+fixed containing block  = layout viewport (origin at its top-left)
+visible region (layout coords) = [vvTop, vvTop + vvH]
+sheet is anchored with: bottom: bottomInset px
+  bottomInset = max(0, layoutH - (vvTop + vvH))
+pos is measured in the sheet's own space: 0 when expanded, increasing downward
+screenTop_layout = (layoutH - bottomInset) - sheetH + pos
+</pre>
+<p><code>vvTop</code> never enters <code>availH</code>. It only shifts the anchor so the sheet's bottom edge tracks the visible bottom when the keyboard or pinch zoom moves the visual viewport. Adding <code>vvTop</code> to a height is the double count this revision removes.</p>
+
+<h2>6.4 Safe-area probe</h2>
+<pre>
+&lt;div id="saProbe" aria-hidden="true"&gt;&lt;/div&gt;
+#saProbe{position:fixed;top:0;left:0;width:0;height:0;
+         padding-top:env(safe-area-inset-top,0px);
+         padding-bottom:env(safe-area-inset-bottom,0px);
+         visibility:hidden;pointer-events:none;contain:strict}
+read: parseFloat(getComputedStyle(probe).paddingTop) || 0
+</pre>
+<p>Not <code>display:none</code> because that yields no computed padding. Zero size plus <code>contain:strict</code> keeps it out of layout. If the element is missing or the value is NaN, <code>safeTop = 0</code> and the sheet uses <code>gap = 8px</code> instead, so content never touches the notch.</p>
+<h2>7. Long content behaviour (C7)</h2>
+<table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Initial detent for B4</td><td>partial, always. Never auto-expands on open.</td></tr>
+<tr><td>Expanding</td><td>handle drag upward, or the explicit expand control. Handle only, per section 8.</td></tr>
+<tr><td>After release at expanded</td><td>stays expanded. Snap completes to pos 0 and detent becomes expanded. No timer collapses it.</td></tr>
+<tr><td>Does native scrolling change detent</td><td>No. Scroll state is independent and never writes pos or detent.</td></tr>
+<tr><td>Content or viewport changes while expanded</td><td>re-measure. If detent is expanded, set pos = 0 without animation. If partial, set pos = new partialPx without animation. Never animate on resize, because that is what produces the reported jump.</td></tr>
+<tr><td>Content shrinks below partialPx while open</td><td>band becomes B1. Keep the current pos, clamp it to the new closedPx, and set sizingOutcome fit. Do not move the sheet under the user's finger.</td></tr>
+</table>
+
+<h2>8. Gesture model, unchanged</h2>
+<pre>
+drag source        = handle only ([data-sheet-handle])
+handle CSS         = touch-action: none
+content CSS        = touch-action: pan-y, native scrolling, no listeners
+release destination = nearest kept detent to (pos0 + dy + v * 160ms), clamped to [0, closedPx]
+velocity            = EMA 0.6/0.4 on signed dy, zeroed when idle &gt; 80ms
+</pre>
+<p>No mid-gesture ownership transfer exists in this design, so no claim of seamless handoff is made. Buttons and inputs are never inside the handle, so a gesture cannot start on them.</p>
+
+<h2>9. History protocol v3 (C4, C5)</h2>
+<pre>
+state kept by the controller (not by history):
+  sheetInstanceId  integer, increments on every open
+  openStack        array of {instanceId, entryToken}
+  closingEntryToken string|null
+  closeOrigin      'ui' | 'back' | 'programmatic' | null
+</pre>
+<p>The invalid v2 check is replaced. <code>event.state</code> describes the destination entry, so the controller compares the destination against its own stack instead of guessing which entry was exited.</p>
+<table><tr><th>Case</th><th>Event sequence</th><th>Owner</th></tr>
+<tr><td>Open</td><td><code>open()</code> then <code>history.pushState({sheetEntry:t})</code>, push {instanceId,t} onto openStack</td><td>controller</td></tr>
+<tr><td>UI close</td><td>set <code>closingEntryToken=t</code>, <code>closeOrigin='ui'</code>, call <code>history.back()</code>. On popstate: if destination has no <code>sheetEntry</code> equal to t and stack top token is t, close and pop.</td><td>controller</td></tr>
+<tr><td>Browser Back</td><td>popstate arrives with destination state. If destination <code>sheetEntry</code> is absent or differs from stack top token, close the top instance only when its instanceId equals <code>sheetInstanceId</code>.</td><td>controller</td></tr>
+<tr><td>Programmatic close</td><td><code>closeOrigin='programmatic'</code>, close locally first, then reconcile history if the entry is still present</td><td>controller</td></tr>
+<tr><td>Reopen during close animation</td><td>new instanceId, new token pushed. A stale popstate carries an older token that no longer matches stack top, so it is ignored</td><td>controller</td></tr>
+<tr><td>Rapid repeated close</td><td>second call is a no-op while <code>closingEntryToken</code> is non null</td><td>controller</td></tr>
+<tr><td>popstate missing after 250ms</td><td>close locally, mark token abandoned, remove it from openStack. A late popstate cannot close a newer instance because the token is no longer on the stack</td><td>controller</td></tr>
+<tr><td>Forward after close</td><td>destination may carry an old <code>sheetEntry</code>. openStack is empty, so nothing is closed and nothing is opened. The sheet stays closed until the user acts</td><td>controller</td></tr>
+<tr><td>Multi entry back jump</td><td>destination token matches no stack entry: close the live instance, then clear every stack entry (documented recovery, not a silent repair)</td><td>controller</td></tr>
+</table>
+<p>Limitation stated plainly: because <code>popstate</code> never identifies the exited entry, a back jump that skips several entries is resolved by the recovery rule above rather than by exact bookkeeping. This is the simplest strategy that cannot close a newer sheet.</p>
+
+<h2>10. State dimensions and owners</h2>
+<table><tr><th>Dimension</th><th>Values</th><th>Writer</th></tr>
+<tr><td>detent</td><td>closed, partial, expanded</td><td>SheetController, resolved from pos after snap</td></tr>
+<tr><td>phase</td><td>idle, dragging, snapping</td><td>GestureController on pointer events, SheetController on transitionend</td></tr>
+<tr><td>scroll</td><td>{scrollTop, atTop, container}</td><td>passive scroll listener, read only by GestureController at pointerdown</td></tr>
+<tr><td>sizingOutcome</td><td>fit, partial, full</td><td>GeometryEngine at measure time</td></tr>
+<tr><td>pos</td><td>px number</td><td>apply() only</td></tr>
+</table>
+<p>Every transition has exactly one owner. Nothing else may write <code>pos</code>, the transform, or overlay opacity.</p>
+
+<h2>11. Consistency audit result</h2>
+<table><tr><th>Finding</th><th>Action</th></tr>
+<tr><td><code>minPartialPx</code> declared but unused (v2)</td><td>now the floor in section 3</td></tr>
+<tr><td><code>fitSlackPx</code> added to a ratio (v2)</td><td>bands rewritten in px only</td></tr>
+<tr><td><code>content-fit</code> as detent colliding with expanded (v2)</td><td>removed, replaced by sizingOutcome</td></tr>
+<tr><td>Acceptance test 3 ambiguous for long content (v2)</td><td>rewritten below</td></tr>
+<tr><td><code>offsetTop</code> mentioned but unused (v2)</td><td>used only as an anchor shift in section 6</td></tr>
+<tr><td>220ms fixed fallback (v1)</td><td>duration + 120ms margin (v2, kept)</td></tr>
+</table>
+
+<h2>12. Acceptance matrix (revised)</h2>
+<table><tr><th>#</th><th>Case</th><th>Pass</th></tr>
+<tr><td>1</td><td>B1 compact</td><td>opens at Hc, empty area 0, partial absent from detent set</td></tr>
+<tr><td>2</td><td>B2 marginal (+8px)</td><td>opens at partialPx, scrolls at most 8px, no expansion</td></tr>
+<tr><td>3</td><td>B4 long</td><td>opens at partialPx, expands to availH on handle drag, stays expanded after release, content scrolls internally</td></tr>
+<tr><td>4</td><td>Hc == partialPx exactly</td><td>classified B1, opens at Hc, no duplicate detent</td></tr>
+<tr><td>5</td><td>Hc == availH exactly</td><td>classified B3, expanded equals availH</td></tr>
+<tr><td>6</td><td>availH &lt; minPartialPx</td><td>partial equals availH, dedup leaves two states, no crash</td></tr>
+<tr><td>7</td><td>Drag up from partial</td><td>reaches expanded, label expanded</td></tr>
+<tr><td>8</td><td>Drag down from expanded</td><td>returns to partial</td></tr>
+<tr><td>9</td><td>Drag down from partial</td><td>closes</td></tr>
+<tr><td>10</td><td>Direction reversal</td><td>destination follows final position and signed velocity</td></tr>
+<tr><td>11</td><td>Gesture on a button</td><td>button activates, sheet does not move</td></tr>
+<tr><td>12</td><td>Native scroll at top</td><td>content scrolls, pos unchanged</td></tr>
+<tr><td>13</td><td>Interrupted snap</td><td>drag continues from live pixel</td></tr>
+<tr><td>14</td><td>Open close x5</td><td>final state matches last input</td></tr>
+<tr><td>15</td><td>Overlay sync</td><td>opacity equals formula at every sample</td></tr>
+<tr><td>16</td><td>Back during snap</td><td>single close, no stuck state</td></tr>
+<tr><td>17</td><td>Reopen during close</td><td>old token cannot close new instance</td></tr>
+<tr><td>18</td><td>Late popstate after abandon</td><td>ignored, newer instance unaffected</td></tr>
+<tr><td>19</td><td>Keyboard open close</td><td>bottomInset tracks visible bottom, no double count</td></tr>
+<tr><td>20</td><td>Resize while expanded</td><td>pos stays 0, no animation, no jump</td></tr>
+<tr><td>21</td><td>Content shrinks while open</td><td>band recomputed, pos clamped, no jump</td></tr>
+<tr><td>22</td><td>Reduced motion</td><td>instant snap, identical final positions</td></tr>
+<tr><td>23</td><td>Drawer regression</td><td>edge open, drag close, reverse, 3 cycles unchanged</td></tr>
+<tr><td>24</td><td>Dialog, toast, dropdown</td><td>0px versus v28-51 on certified states</td></tr>
+<tr><td>25</td><td>Escape and focus</td><td>focus trapped, Escape closes, focus restored</td></tr>
+</table>
+
+<h2>13. Verified, decided, unverified</h2>
+<p><b>Verified from source:</b> v28-60 computes partial from content height; blocked is computed once at begin; four writers touch the sheet transform; <code>data-detent</code> can read partial while pos is 0.</p>
+<p><b>Design decisions in v3:</b> px-only bands; sizingOutcome replaces content-fit detent; handle-only drag; open stack history protocol; origin shift separated from height.</p>
+<p><b>Unverified risks:</b> iOS Safari rubber-band near the handle; <code>visualViewport</code> event timing during the keyboard animation; whether 120ms margin suffices on slow devices; safe-area probe accuracy in Firefox desktop. None tested by this agent.</p>
+<p class="k">END OF v3 · NO SOURCE FILE MODIFIED · AWAITING APPROVAL</p>
