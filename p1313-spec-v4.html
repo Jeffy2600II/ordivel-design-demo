@@ -1,0 +1,155 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.3.1.3 Spec v4</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:940px;margin:40px auto;padding:0 22px;color:#111;line-height:1.75}
+h1{font-size:24px}h2{font-size:18px;margin-top:30px;border-top:1px solid #e5e5e5;padding-top:18px}
+pre{background:#f6f7f9;padding:14px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{border:1px solid #e2e4e8;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}.k{font-weight:600;color:#0b5}</style>
+<h1>P1.3.1.3 — Bottom Sheet Specification v4</h1>
+<p>Supersedes v3. Documentation only. No source file, baseline, or candidate was modified.</p>
+<h2>Change log</h2>
+<table><tr><th>#</th><th>Defect in v3</th><th>Correction in v4</th></tr>
+<tr><td>C1</td><td><code>partialPx</code> used as both visible height and translateY</td><td>split into <code>partialVisibleH</code> and <code>partialPos = sheetH - partialVisibleH</code></td></tr>
+<tr><td>C2</td><td>bands B1..B4 overlap when <code>availH &lt; minPartialPx</code></td><td>decision procedure with explicit Partial-available / Partial-unavailable policies, mutually exclusive and exhaustive</td></tr>
+<tr><td>C3</td><td><code>safeBottom</code> read but unused; anchor undefined</td><td>one anchor equation, safeBottom counted once, dimensional check shown</td></tr>
+<tr><td>C4</td><td>stale popstate could close a newer sheet</td><td>pendingClose carries instanceId; opening a new sheet clears it; ambiguous popstate closes nothing</td></tr>
+<tr><td>C5</td><td>visible/position confusion in overlay progress</td><td>progress derived from <code>pos</code> and <code>closedPos</code> only</td></tr>
+</table>
+
+<h2>1. Coordinate convention</h2>
+<pre>
+pos         px, 0 = fully expanded (sheet top at its top anchor)
+pos &gt; 0     sheet moves downward, visible height shrinks
+expandedPos = 0
+closedPos   = sheetH + closeOvershootPx        (overshoot default 16px, keeps shadow off screen)
+visibleH(pos) = clamp(sheetH - pos, 0, sheetH)
+</pre>
+<p>All geometry in px. Ratios appear only inside <code>partialVisibleH</code>, never added to a px value.</p>
+
+<h2>2. Geometry variables (all px)</h2>
+<pre>
+layoutH  = window.innerHeight
+vvH      = visualViewport?.height ?? layoutH
+vvTop    = visualViewport?.offsetTop ?? 0
+safeTop  = probePaddingTop    (px, fallback 0)
+safeBot  = probePaddingBottom (px, fallback 0)
+gap      = 8
+
+topAnchorY    = vvTop + safeTop + gap
+bottomAnchorY = vvTop + vvH - safeBot
+availH        = max(0, bottomAnchorY - topAnchorY)
+bottomInset   = max(0, layoutH - bottomAnchorY)        // CSS bottom value
+
+contentH = measured natural content height
+sheetH   = min(contentH, availH)                        // rendered height
+partialVisibleH = min(availH, max(minPartialPx, availH * partialRatio))
+partialPos      = sheetH - partialVisibleH              // px, may be negative
+</pre>
+<p>safeBot is subtracted exactly once, inside <code>availH</code>, and once inside <code>bottomAnchorY</code>. Because <code>availH</code> is derived from the same two anchors, it is not subtracted twice. <code>bottomInset</code> positions the element; it never feeds back into <code>availH</code>.</p>
+
+<h2>3. Numerical examples</h2>
+<table><tr><th>Case</th><th>Inputs</th><th>Derivation</th><th>Result</th></tr>
+<tr><td>E1 sheet taller than partial</td><td>availH 900, contentH 1400, ratio 0.5, minPartialPx 120</td><td>sheetH = min(1400,900)=900; partialVisibleH = min(900, max(120,450))=450; partialPos = 900-450</td><td>partialPos 450, visible at partial 450, expanded visible 900, closedPos 916</td></tr>
+<tr><td>E2 compact content</td><td>availH 900, contentH 300</td><td>sheetH = 300; partialVisibleH = 450; partialPos = 300-450 = -150</td><td>partialPos clamped out, Partial unavailable, opens fit at pos 0, visible 300, no empty space</td></tr>
+<tr><td>E3 short viewport</td><td>availH 180, contentH 400</td><td>sheetH = min(400,180)=180; partialVisibleH = min(180, max(120,90))=120; partialPos = 180-120 = 60</td><td>partialPos 60 &gt; 0, Partial survives as a thin 120px strip, expanded visible 180, closedPos 196</td></tr>
+<tr><td>E4 collapse at short viewport</td><td>availH 100, contentH 400</td><td>sheetH = 100; partialVisibleH = min(100, max(120,50)) = 100; partialPos = 0</td><td>partialPos 0 means dedup with expanded, Partial unavailable, sheet opens full at pos 0 with internal scroll</td></tr>
+</table>
+<h2>4. Content bands (mutually exclusive, exhaustive)</h2>
+<p>The procedure below replaces the v3 bands. It first asks whether Partial physically exists, then classifies content inside the surviving policy. No content height can satisfy two branches.</p>
+<pre>
+STEP 1  compute availH, sheetH, partialVisibleH, partialPos
+STEP 2  if partialPos &lt;= 0  -&gt; Partial UNAVAILABLE  -&gt; policy S
+        else                 -&gt; Partial AVAILABLE    -&gt; policy P
+STEP 3  classify by contentH inside the chosen policy
+</pre>
+<table><tr><th>Policy</th><th>Band</th><th>Condition (px, half open)</th><th>Open at</th><th>Detents kept</th><th>Sizing outcome</th></tr>
+<tr><td rowspan="2">S, Partial unavailable</td><td>S1</td><td>contentH &lt;= availH</td><td>pos 0</td><td>expanded, closed</td><td>fit</td></tr>
+<tr><td>S2</td><td>contentH &gt; availH</td><td>pos 0</td><td>expanded, closed</td><td>full</td></tr>
+<tr><td rowspan="3">P, Partial available</td><td>P1</td><td>contentH &lt;= partialVisibleH + fitSlackPx</td><td>partialPos</td><td>expanded, partial, closed</td><td>partial</td></tr>
+<tr><td>P2</td><td>partialVisibleH + fitSlackPx &lt; contentH &lt;= availH</td><td>partialPos</td><td>expanded, partial, closed</td><td>partial</td></tr>
+<tr><td>P3</td><td>contentH &gt; availH</td><td>partialPos</td><td>expanded, partial, closed</td><td>full</td></tr>
+</table>
+<p><b>Boundary rules.</b> <code>contentH == partialVisibleH + 8</code> belongs to P1, not P2. <code>contentH == availH</code> belongs to P2 when Partial is available and to S1 when it is not. <code>partialPos == 0</code> means Partial is unavailable, so S applies even if contentH is small. Equality is always assigned to the lower band, so no height is unassigned.</p>
+<p><b>Why P1 exists.</b> Content exceeding the visible partial area by at most 8px stays at Partial and scrolls. It never triggers expansion, which was the reported device defect.</p>
+<p><b>Normal viewport unchanged.</b> When Partial is available, bands P1..P3 reproduce the v3 intent exactly. Only the previously ambiguous short-viewport region moves into S.</p>
+
+<h2>5. Detent table and labels</h2>
+<table><tr><th>Detent</th><th>Position source</th><th>Kept when</th><th>Label resolution</th></tr>
+<tr><td>expanded</td><td>expandedPos = 0</td><td>always</td><td>pos within 1px of 0</td></tr>
+<tr><td>partial</td><td>partialPos = sheetH - partialVisibleH</td><td>only if partialPos &gt; 1px</td><td>pos within 1px of partialPos</td></tr>
+<tr><td>closed</td><td>closedPos = sheetH + 16</td><td>always</td><td>pos &gt;= sheetH - 1</td></tr>
+</table>
+<p>Dedup threshold is 1px. Label is derived from <code>pos</code> after the snap completes, never from the detent index that was requested. This removes the v28-60 defect where <code>data-detent</code> read partial while the sheet sat at pos 0.</p>
+
+<h2>6. Overlay model</h2>
+<pre>
+progress = 1 - (pos / closedPos)          // 0 closed, 1 fully expanded
+opacity  = clamp(progress, 0, 1) * maxOpacity   (maxOpacity default 0.42, existing token)
+pointerEvents = progress &gt; 0.02 ? 'auto' : 'none'
+</pre>
+<p>Derived from <code>pos</code> and <code>closedPos</code> only. <code>partialVisibleH</code> never appears here, which fixes the v3 unit confusion. One writer: <code>apply()</code>.</p>
+
+<h2>7. Safe area probe</h2>
+<pre>
+probe: position:fixed; top:0; left:0; width:0; height:0;
+       padding-top: env(safe-area-inset-top);
+       padding-bottom: env(safe-area-inset-bottom);
+       visibility:hidden; pointer-events:none; contain:strict;
+read: parseFloat(getComputedStyle(probe).paddingTop) || 0
+</pre>
+<p>Not <code>display:none</code>, because that yields uncomputed padding. Zero size and <code>contain:strict</code> keep it out of layout. Fallback chain: probe value, else 0, and the gap still applies so the sheet never touches the physical edge.</p>
+
+<h2>8. History operation lifecycle (race safe)</h2>
+<pre>
+controller state:
+  instanceId      integer, +1 on every open
+  opSeq           integer, +1 on every history navigation request
+  pendingClose    {opSeq, instanceId, entryToken} | null
+  openStack       [{instanceId, entryToken}]
+</pre>
+<table><tr><th>Case</th><th>Sequence</th><th>Rule that prevents closing a newer sheet</th></tr>
+<tr><td>Open</td><td>instanceId+1, pendingClose = null, pushState, push stack</td><td>opening always invalidates any pending close of the previous instance</td></tr>
+<tr><td>UI close</td><td>opSeq+1, pendingClose = {opSeq, instanceId, token}, history.back()</td><td>pendingClose carries the instance it belongs to</td></tr>
+<tr><td>Browser Back</td><td>popstate arrives with no pendingClose</td><td>close only if stack top instanceId == instanceId and destination state has no matching sheetEntry</td></tr>
+<tr><td>A closes, B opens, then A's popstate arrives</td><td>B open cleared pendingClose and bumped instanceId</td><td>popstate sees no pendingClose for the current instance, destination has no sheetEntry for B, so nothing is closed. B survives</td></tr>
+<tr><td>Rapid close twice</td><td>second call sees pendingClose != null</td><td>no-op</td></tr>
+<tr><td>popstate missing</td><td>250ms timer on the pendingClose opSeq</td><td>close locally only if pendingClose.opSeq and instanceId still match current; then clear</td></tr>
+<tr><td>Late popstate after fallback</td><td>arrives with no matching pendingClose</td><td>ignored, because matching requires the exact opSeq that was already retired</td></tr>
+<tr><td>Forward navigation</td><td>destination may carry an old sheetEntry</td><td>openStack empty, so nothing closes and nothing opens</td></tr>
+</table>
+<p><b>Documented limitation.</b> <code>popstate</code> does not identify the exited entry. When attribution is ambiguous the controller does nothing rather than guessing. The user can always close with the handle or Escape. This trades a possible stuck-open sheet, which is recoverable, for a wrongly closed newer sheet, which is not.</p>
+
+<h2>9. Acceptance matrix (v4)</h2>
+<table><tr><th>#</th><th>Case</th><th>Pass</th></tr>
+<tr><td>1</td><td>E1 normal, content 1400</td><td>opens at pos 450, visible 450, expands to 0, scrolls</td></tr>
+<tr><td>2</td><td>E2 compact 300</td><td>opens pos 0, visible 300, Partial absent, no empty area</td></tr>
+<tr><td>3</td><td>E3 short viewport 180</td><td>Partial present at pos 60, visible 120</td></tr>
+<tr><td>4</td><td>E4 collapse 100</td><td>Partial absent, opens pos 0, scrolls</td></tr>
+<tr><td>5</td><td>contentH == partialVisibleH + 8</td><td>band P1, stays partial, scroll at most 8px</td></tr>
+<tr><td>6</td><td>contentH == availH, partial available</td><td>band P2, expand reaches 0</td></tr>
+<tr><td>7</td><td>contentH == availH, partial unavailable</td><td>band S1, single open state</td></tr>
+<tr><td>8</td><td>data-detent after snap</td><td>always equals label derived from pos, never a stale index</td></tr>
+<tr><td>9</td><td>Overlay at pos 0 / partialPos / closedPos</td><td>1.0 / 1 - partialPos/closedPos / 0.0</td></tr>
+<tr><td>10</td><td>Keyboard opens</td><td>bottomInset grows, availH shrinks, no double subtraction, pos clamped without animation</td></tr>
+<tr><td>11</td><td>A closes, B opens, A popstate late</td><td>B stays open</td></tr>
+<tr><td>12</td><td>popstate never arrives</td><td>closes once at 250ms, no second close later</td></tr>
+<tr><td>13</td><td>Rapid double close</td><td>one close</td></tr>
+<tr><td>14</td><td>Back during snap</td><td>single close, no stuck phase</td></tr>
+<tr><td>15</td><td>Drag up from partial</td><td>reaches 0, label expanded</td></tr>
+<tr><td>16</td><td>Drag down from expanded</td><td>returns to partialPos</td></tr>
+<tr><td>17</td><td>Drag down from partial</td><td>closes</td></tr>
+<tr><td>18</td><td>Direction reversal</td><td>destination follows final position and signed velocity</td></tr>
+<tr><td>19</td><td>Gesture on button</td><td>button activates, sheet static</td></tr>
+<tr><td>20</td><td>Native scroll anywhere in content</td><td>scrolls, pos unchanged</td></tr>
+<tr><td>21</td><td>Resize while expanded</td><td>pos stays 0, no animation</td></tr>
+<tr><td>22</td><td>Content shrinks while open</td><td>band recomputed, pos clamped, no jump</td></tr>
+<tr><td>23</td><td>Reduced motion</td><td>instant snap, identical final positions</td></tr>
+<tr><td>24</td><td>Drawer regression</td><td>edge open, drag close, reverse, 3 cycles unchanged</td></tr>
+<tr><td>25</td><td>Escape and focus</td><td>Escape closes, focus restored</td></tr>
+</table>
+
+<h2>10. Verified, decided, unverified</h2>
+<p><b>Verified from source:</b> v28-60 computed partial from content height; its detent label could read partial at pos 0; four writers touched the sheet transform.</p>
+<p><b>Design decisions:</b> split visible height from position; two-policy band procedure; single anchor equation with safeBottom counted once; pendingClose carrying instanceId; ambiguous popstate closes nothing.</p>
+<p><b>Unverified risks:</b> iOS rubber-band behaviour near the handle; visualViewport event timing during the keyboard animation; probe accuracy in Firefox desktop; whether 120ms transition margin is sufficient on slow devices. None tested by this agent.</p>
+<p class="k">END OF v4 · DOCUMENTATION ONLY · AWAITING APPROVAL</p>
