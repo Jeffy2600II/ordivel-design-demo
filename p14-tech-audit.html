@@ -1,0 +1,98 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>v28-51 Technology Modernization Audit</title>
+<style>body{font:16px/1.75 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 22px;color:#111;line-height:1.75}h1{font-size:24px}h2{font-size:18px;margin-top:32px;border-top:1px solid #e5e5e5;padding-top:16px}code{background:#f4f4f6;padding:1px 5px;border-radius:4px;font-size:14px}pre{background:#f7f7f9;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.6}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid #e2e2e8;padding:7px 9px;text-align:left;vertical-align:top}th{background:#fafafb}.v{color:#0a7c42;font-weight:600}.h{color:#a15c00;font-weight:600}.u{color:#8a8a94;font-weight:600}</style>
+<h1>v28-51 Technology Modernization Audit</h1>
+<p><b>Baseline:</b> Ordivel-v28-51.html, 599,811 bytes, md5 7ceaabdaaefd7e29930b8b8c83f6d5a7. <b>Mode:</b> audit and planning only. No source changed, no candidate created. P1.2 and P1.3 detent work is withdrawn and is not referenced as a foundation.</p>
+
+<h2>1. Existing architecture inventory (VERIFIED)</h2>
+<table><tr><th>Layer</th><th>What exists</th><th>Evidence</th></tr>
+<tr><td>Delivery</td><td>One HTML file, no bundler, no ES modules</td><td>599,811 bytes total</td></tr>
+<tr><td>JavaScript</td><td>4 classic script blocks in global scope, 171,017 bytes</td><td>count of script bodies</td></tr>
+<tr><td>CSS</td><td>Inline style blocks, 314,457 bytes, 3,446 <code>.ev-</code> selectors, 1,954 rules</td><td>selector scan</td></tr>
+<tr><td>External</td><td>FullCalendar (CDN), morphdom (CDN)</td><td>3 and 2 references</td></tr>
+<tr><td>Rendering</td><td>8 render or paint functions, 29 <code>innerHTML</code> writes, 1 <code>insertAdjacentHTML</code></td><td>assignment count</td></tr>
+<tr><td>State</td><td><code>localStorage</code> 5 references, <code>JSON.parse</code> 8, <code>JSON.stringify</code> 14</td><td>call count</td></tr>
+<tr><td>Observers</td><td><code>ResizeObserver</code> 3, <code>IntersectionObserver</code> 0</td><td>call count</td></tr>
+</table>
+
+<h2>2. Current technology assessment (VERIFIED counts)</h2>
+<pre>
+addEventListener        78     removeEventListener   1
+requestAnimationFrame   13     cancelAnimationFrame  1
+setTimeout              28     clearTimeout         18
+transitionend            0     getBoundingClientRect 1
+offsetHeight            11     getComputedStyle      3
+querySelector           42     morphdom              2
+</pre>
+<p>These counts describe shape, not cost. Three consequences follow directly from them and are verified by reading the code:</p>
+<p><b>2.1 Timers stand in for animation completion.</b> Zero <code>transitionend</code> listeners against 28 timers means the app decides an animation finished by waiting. Any timer that fires early or late produces the stale-state class of bug seen repeatedly in this project.</p>
+<p><b>2.2 Listeners are bound once and never released.</b> 78 bindings against 1 removal is acceptable for a single-page demo that initialises once. It becomes a leak the moment any component re-initialises, which is exactly what a modernization pass would introduce if written carelessly.</p>
+<p><b>2.3 The gesture hot path reads layout.</b> The sheet gesture passes <code>size:()=>sheet.offsetHeight</code> and the move handler calls it. <code>offsetHeight</code> forces style and layout resolution when the value is not already valid, so a pointermove can trigger a synchronous layout. The count of 11 <code>offsetHeight</code> reads overall is small, but one of them sits inside the per-frame path.</p>
+
+<h2>3. Performance bottleneck analysis</h2>
+<table><tr><th>ID</th><th>Finding</th><th>Class</th><th>Reason</th></tr>
+<tr><td>B1</td><td><code>sheet.offsetHeight</code> evaluated inside onMove, once per pointermove</td><td class="v">VERIFIED</td><td>Source shows size() called in the move handler. Cost not profiled.</td></tr>
+<tr><td>B2</td><td>List screens rebuild entire subtrees with <code>innerHTML</code></td><td class="v">VERIFIED</td><td>29 assignments. Allocation and parse cost per render.</td></tr>
+<tr><td>B3</td><td>Animation completion inferred from timers</td><td class="v">VERIFIED</td><td>0 transitionend listeners.</td></tr>
+<tr><td>B4</td><td>CSS carries duplicated declarations for the same component</td><td class="v">VERIFIED</td><td>Sheet transition declared in several blocks. Style resolution must merge them each recalculation.</td></tr>
+<tr><td>B5</td><td>morphdom diff cost grows with tree size</td><td class="h">HYPOTHESIS</td><td>1.1 ms measured once on a small patch in an earlier audit. Not measured on large lists.</td></tr>
+<tr><td>B6</td><td><code>JSON.stringify</code> inside render paths causes allocation churn</td><td class="h">HYPOTHESIS</td><td>14 call sites, frequency unknown.</td></tr>
+<tr><td>B7</td><td>Non-passive listeners may block scrolling</td><td class="u">UNVERIFIED</td><td>Gesture handlers pass <code>{passive:true}</code>. The remaining 70 bindings were not classified.</td></tr>
+</table>
+
+<h2>4. Resource consumption analysis</h2>
+<p><b>VERIFIED from earlier measurement on this baseline:</b> during a sheet open, style recalculation count 18, layout count 2, main-thread task duration 0.02 s, no long task. These numbers were captured on a desktop Chromium at 457 px and are the reference point for any modernization claim.</p>
+<p><b>UNVERIFIED:</b> heap growth across a session, listener count after repeated navigation, and memory retained by detached nodes after <code>innerHTML</code> replacement. Measuring these needs a heap snapshot comparison, which this round did not run.</p>
+<h2>5. Modernization opportunities</h2>
+<table><tr><th>ID</th><th>Opportunity</th><th>Behaviour impact</th><th>Class</th></tr>
+<tr><td>M1</td><td>Measure sheet height once per gesture start, reuse for the whole drag, invalidate on ResizeObserver</td><td>None. Same numbers, read once instead of per frame</td><td class="v">VERIFIED win, low risk</td></tr>
+<tr><td>M2</td><td>Drive animation completion from <code>transitionend</code> with a timer only as fallback</td><td>None if the fallback matches the CSS duration</td><td class="v">VERIFIED gap, medium risk</td></tr>
+<tr><td>M3</td><td>Collapse repeated per-item bindings into one delegated listener per container</td><td>None. Event targets unchanged</td><td class="v">VERIFIED count, low risk</td></tr>
+<tr><td>M4</td><td>Mark every listener that never calls <code>preventDefault</code> as passive</td><td>None</td><td class="h">HYPOTHESIS until each site is classified</td></tr>
+<tr><td>M5</td><td>Deduplicate CSS declarations per component, keep the winning rule</td><td>None if cascade order is preserved</td><td class="v">VERIFIED duplication, medium risk</td></tr>
+<tr><td>M6</td><td>Route list updates through the already present morphdom instead of full <code>innerHTML</code></td><td>None visually, but diff logic must match keyed identity</td><td class="h">HYPOTHESIS, higher risk</td></tr>
+<tr><td>M7</td><td>Add <code>contain: layout paint</code> to sheet and card containers</td><td>None, but changes containing block rules if misapplied</td><td class="h">HYPOTHESIS</td></tr>
+<tr><td>M8</td><td>Defer non-critical work with <code>requestIdleCallback</code> or <code>scheduler.postTask</code> where supported, with a timer fallback</td><td>None if ordering inside a frame is preserved</td><td class="u">UNVERIFIED benefit</td></tr>
+<tr><td>M9</td><td>Batch layout reads before writes to remove thrash</td><td>None</td><td class="h">HYPOTHESIS, needs a profiler trace first</td></tr>
+<tr><td>M10</td><td>Replace <code>JSON.stringify</code> comparisons with explicit field checks</td><td>None</td><td class="h">HYPOTHESIS, frequency unknown</td></tr>
+</table>
+
+<h2>6. Expected benefits (stated as estimates, not measurements)</h2>
+<p>M1 removes one forced layout per pointermove. If a drag generates 60 moves, that is up to 60 synchronous layout resolutions avoided, but the real gain depends on whether the value was already valid. Not measured, so no number is claimed.</p>
+<p>M5 reduces CSS payload and the number of declarations the style engine must merge. The size reduction is measurable and safe to predict; the rendering gain is not.</p>
+<p>M2 changes correctness more than speed. It removes a class of stale callback bug, which matters more than any millisecond.</p>
+<p>M6 and M8 are the two items where a performance claim would be dishonest without a trace. Both stay in the backlog until profiled.</p>
+
+<h2>7. Behavioural regression risks</h2>
+<table><tr><th>Change</th><th>Risk</th><th>Guard</th></tr>
+<tr><td>M1 caching</td><td>Stale height after content change</td><td>Invalidate on ResizeObserver and on sheet content write</td></tr>
+<tr><td>M2 transitionend</td><td>Missing event if the property never changes</td><td>Timer fallback at duration plus 120 ms, plus a no-change guard</td></tr>
+<tr><td>M3 delegation</td><td>Handlers relying on <code>currentTarget</code></td><td>Rewrite each handler to use <code>closest()</code>, test every control</td></tr>
+<tr><td>M5 CSS dedupe</td><td>Cascade order changes silently</td><td>Keep the last winning declaration in place, never reorder blocks</td></tr>
+<tr><td>M6 morphdom</td><td>Node identity loss breaks focus and input state</td><td>Keyed ids, focus preservation test, input value test</td></tr>
+<tr><td>M7 contain</td><td>Fixed positioning inside the container breaks</td><td>Apply only to containers without fixed children</td></tr>
+</table>
+
+<h2>8. Testing and benchmark strategy</h2>
+<pre>
+Environment   Chromium headless, 457x980 and 820x1180, DSF 1, light and dark
+Baseline      v28-51 untouched, screenshots and CDP metrics captured first
+Metrics       RecalcStyleCount, LayoutCount, TaskDuration, JSHeapUsedSize,
+              long tasks via PerformanceObserver, frame gaps during drag
+Equality      pixel diff must be 0 on every captured state, both themes
+Interaction   open, close, drag, scroll, dialog, toast, dropdown, calendar
+Repeat        3 runs per metric, report the median, never a single sample
+</pre>
+<p>A change is accepted only when pixel equality holds and no metric regresses beyond noise. A faster number with a visual difference is a failure, not a trade.</p>
+
+<h2>9. Prioritized roadmap</h2>
+<table><tr><th>Phase</th><th>Work</th><th>Depends on</th><th>Why first</th></tr>
+<tr><td>P1.4.1</td><td>M5 CSS dedupe, one winning rule per property</td><td>none</td><td>Lowest risk, shrinks payload, makes later work readable</td></tr>
+<tr><td>P1.4.2</td><td>M1 measurement caching, M3 delegation</td><td>P1.4.1</td><td>Direct main-thread savings with no visual change</td></tr>
+<tr><td>P1.4.3</td><td>M2 animation lifecycle with transitionend</td><td>P1.4.1</td><td>Fixes the stale-callback class of bug</td></tr>
+<tr><td>P1.4.4</td><td>M6 list rendering, only after a profiler trace</td><td>P1.4.2</td><td>Highest regression risk, needs evidence first</td></tr>
+<tr><td>P1.4.5</td><td>M7 to M10, only for items a trace justifies</td><td>P1.4.4</td><td>Speculative until measured</td></tr>
+</table>
+
+<h2>10. What this audit did not do</h2>
+<p>No heap snapshot, no profiler trace, no listener classification for the 70 unclassified bindings, no measurement on a physical phone, and no test of the dark theme under the current build. These are stated as open items rather than assumed results. No file was modified and no candidate was created in this round.</p>
+<p class="u">END OF AUDIT. AWAITING APPROVAL BEFORE ANY IMPLEMENTATION.</p>
