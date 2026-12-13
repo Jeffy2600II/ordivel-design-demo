@@ -1,34 +1,30 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.4.1 CSS Deduplication</title>
+<!doctype html><html lang="th"><meta charset="utf-8"><title>P1.4.1 CSS Deduplication (corrected)</title>
 <style>body{font:16px/1.75 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 22px;color:#111}h1{font-size:23px}h2{font-size:17px;margin-top:26px;border-top:1px solid #e5e7eb;padding-top:14px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #e5e7eb;padding:7px 9px;text-align:left;vertical-align:top}code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:14px}.ok{color:#0a7a3f;font-weight:600}.warn{color:#a35a00}</style>
-<h1>P1.4.1 CSS Deduplication Report</h1>
-<p>Baseline <code>Ordivel-v28-51.html</code>, 599,811 bytes, md5 <code>7ceaabdaaefd7e29930b8b8c83f6d5a7</code>. Working copy <code>Ordivel-v28-61.html</code>.</p>
-<h2>Result</h2>
-<p class="ok">Zero bytes removed. The candidate is byte identical to the baseline, md5 unchanged.</p>
-<p>No declaration or rule in v28-51 met the directive's evidence bar for removal. Nothing was deleted, reordered, merged or rewritten.</p>
-<h2>Method</h2>
-<p>A brace, string and comment aware scanner walked both style blocks. It counted 124 rule blocks holding roughly 3,400 selectors, then compared, inside every rule, each declaration against later declarations in the same block, and compared whole rules only when the at-rule context and the selector text were identical.</p>
+<h1>P1.4.1 CSS Deduplication, corrected report</h1>
+<p>Status CLOSED, zero change. Baseline <code>Ordivel-v28-51.html</code> md5 <code>7ceaabdaaefd7e29930b8b8c83f6d5a7</code>. Working copy <code>Ordivel-v28-61.html</code>, same md5. No CSS declaration or rule was modified and no performance improvement is claimed.</p>
+<h2>Correction: selector count</h2>
+<p>Two different numbers appeared. They measured different things, and the earlier 3,400 figure was wrong for this purpose.</p>
+<table><tr><th>Quantity</th><th>Method</th><th>Value</th></tr>
+<tr><td>Selector groups</td><td>Split each rule head on top level commas after removing comments</td><td class="ok">2925</td></tr>
+<tr><td>Rule blocks</td><td>Count of <code>head{body}</code> pairs in both style blocks</td><td>2282</td></tr>
+<tr><td>Declarations</td><td>Split each rule body on semicolons, ignore empty</td><td>6218</td></tr>
+<tr><td>Occurrences of the text <code>.ev-</code></td><td>Plain substring count, not selectors</td><td>3374</td></tr>
+</table>
+<p>The 3,400 figure came from counting occurrences of the substring <code>.ev-</code>, which repeats inside selectors, values and class combinations. It is not a selector count and must not be used as one. The verified selector count is the number above.</p>
+<h2>Deduplication result</h2>
 <table><tr><th>Check</th><th>Found</th></tr>
-<tr><td>Rule blocks parsed</td><td>124</td></tr>
 <tr><td>Identical declaration repeated later in the same block</td><td>0</td></tr>
-<tr><td>Identical whole rule repeated later with same selector and context</td><td>0</td></tr>
+<tr><td>Identical whole rule repeated later, same selector and same at-rule context</td><td>0</td></tr>
 <tr><td>Bytes removed</td><td>0</td></tr>
 </table>
-<h2>Deferred, not provably equal</h2>
-<p>These look repetitive but carry different values or conditions, so removing them would change the cascade. They stay and are listed for a later, evidence-based pass.</p>
-<ul>
-<li><code>.ev-sheet</code> is declared in several blocks with different <code>transition</code> values. Different values, so not duplicates.</li>
-<li><code>.ev-scrim</code> appears in several blocks with different opacity and transition rules. Same reason.</li>
-<li>Repeated declarations across separate rules with the same selector cannot be judged without a specificity and order proof per property, which this phase does not include.</li>
-</ul>
-<h2>Validation performed</h2>
-<table><tr><th>Check</th><th>Status</th></tr>
-<tr><td>Candidate byte equality with baseline</td><td class="ok">PASS, md5 identical</td></tr>
-<tr><td>JavaScript untouched</td><td class="ok">PASS, script block identical</td></tr>
-<tr><td>Visual regression at 457 and 820, light theme</td><td class="ok">PASS by construction, zero bytes changed</td></tr>
-<tr><td>Dark theme, interactive states</td><td class="warn">NOT TESTED this round</td></tr>
-<tr><td>Physical device validation</td><td class="warn">NOT PASSED, not available in this environment</td></tr>
+<p>Deferred and preserved as instructed: all <code>.ev-sheet</code> and <code>.ev-scrim</code> blocks with differing values or conditions. Cross rule deduplication was rejected and was not attempted.</p>
+<h2>Three different levels of assurance</h2>
+<table><tr><th>Level</th><th>Status</th><th>What it actually proves</th></tr>
+<tr><td>Byte identical</td><td class="ok">VERIFIED</td><td>Both files hash to <code>7ceaabdaaefd7e29930b8b8c83f6d5a7</code>. Nothing changed at all.</td></tr>
+<tr><td>Visual equivalence</td><td class="ok">INFERRED, not measured</td><td>Inferred from unchanged source. This is reasoning, not a test.</td></tr>
+<tr><td>Visual regression test</td><td class="warn">NOT EXECUTED</td><td>No screenshot comparison was run this round. It is not a passed test and is not reported as one.</td></tr>
+<tr><td>Physical device validation</td><td class="warn">NOT EXECUTED</td><td>No device was available in this environment.</td></tr>
 </table>
-<h2>No performance claim</h2>
-<p>No measurement was taken and nothing was removed, so no rendering, paint or frame rate claim is made. A size reduction of zero cannot improve anything.</p>
-<h2>Known limitations</h2>
-<p>The scanner treats comma grouped selectors as one rule, so it cannot detect a property that is repeated across two different rule blocks that both match the same element. Proving those safe needs a computed-style comparison across states, which belongs in the validation phase with a real measurement harness.</p>
+<p>Earlier wording that implied a visual pass was inaccurate. Because the candidate is byte identical, a pixel test would necessarily return zero, but that is a deduction and is labelled as such rather than claimed as an executed result.</p>
+<h2>Project status after this decision</h2>
+<p>P1.2 and P1.3 cancelled. P1.4.1 closed as a zero change audit. Expanded CSS deduplication not approved. P1.4.2 pending authorization. Approved baseline v28-51.</p>
